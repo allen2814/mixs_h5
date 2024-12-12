@@ -76,7 +76,7 @@
   <van-toast
     :forbidClick="true"
     :duration="1000"
-    style=" width: 307px; height: 160px; border-radius: 10.34px; opacity: 1;background: rgb(51 51 51 / 100%)"
+    style="width: 307px; height: 160px; border-radius: 10.34px; opacity: 1; background: rgb(51 51 51 / 100%)"
     v-model:show="show"
   >
     <template #message>
@@ -97,7 +97,7 @@
       justify-content: center;
       width: 100%;
       height: 15px;
-      opacity: 1;
+      opacity: 0.5;
       background: linear-gradient(
         90deg,
         rgb(255 240 199 / 100%) 0%,
@@ -106,7 +106,6 @@
         rgb(237 196 119 / 100%) 100%
       );
       background-clip: text;
-      color: rgb(255 255 255 / 100%);
 
       /** 文本1 */
       font-size: 10px;
@@ -136,8 +135,6 @@
         rgb(237 196 119 / 100%) 100%
       );
       background-clip: text;
-
-      /** 文本1 */
       font-size: 42px;
       font-weight: 700;
       letter-spacing: 0;
