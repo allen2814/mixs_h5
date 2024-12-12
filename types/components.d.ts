@@ -24,7 +24,11 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink'];
     RouterView: typeof import('vue-router')['RouterView'];
     VanButton: typeof import('vant/es')['Button'];
+    VanField: typeof import('vant/es')['Field'];
+    VanImage: typeof import('vant/es')['Image'];
     VanNavBar: typeof import('vant/es')['NavBar'];
+    VanPopup: typeof import('vant/es')['Popup'];
+    VanToast: typeof import('vant/es')['Toast'];
     VarButton: typeof import('@varlet/ui')['_ButtonComponent'];
     VarSpace: typeof import('@varlet/ui')['_SpaceComponent'];
   }

@@ -1,91 +1,208 @@
-<template>
-  <header class="header">
-    <img src="https://cdn.jsdelivr.net/gh/fonghehe/picture/vue-h5-template/logo.png" /><span> {{ $t('title') }}</span>
-  </header>
-  <div class="intro-header">
-    <div>{{ $t('introduction') }}</div>
-    <a href="https://github.com/sunniejs/vue-h5-template.git">
-      <Github />
-    </a>
-  </div>
-  <nut-cell-group :title="$t('home.support')" class="supportList">
-    <nut-cell v-for="(item, index) in cellList" :key="index" :title="item">
-      <template #icon>
-        <Check />
-      </template>
-    </nut-cell>
-  </nut-cell-group>
-  <nut-cell-group :title="$t('home.cssMultiLanguage')" class="supportList">
-    <nut-cell>
-      <div :class="['btn-confirm', locale]"></div>
-    </nut-cell>
-  </nut-cell-group>
-  <div class="btn-wrap">
-    <nut-button shape="square" size="small" type="default" @click="changeLang('zh-cn')">
-      {{ $t('language.zh') }}
-    </nut-button>
-    <nut-button shape="square" size="small" type="default" @click="changeLang('en-us')">
-      {{ $t('language.en') }}
-    </nut-button>
-  </div>
-  {{ getUserInfo }}
-</template>
-
 <script lang="ts" setup name="HomePage">
-  import { computed } from 'vue';
-  import { useUserStore } from '@/store/modules/user';
-  import { setLang } from '@/i18n';
-  import { useI18n } from 'vue-i18n';
-  import { Github, Check } from '@nutui/icons-vue';
+  import { codePost } from '@/api';
+  import { codeRegex, phoneRegex } from '@/utils/regx';
+  import 'vant/es/toast/style/index';
 
-  const { locale } = useI18n();
-
-  let cellList = ['vue3', 'vite', 'vue-router', 'axios', 'Pinia', 'vue-i18n', 'postcss-px-to-viewport', 'varlet / vant / nutUI', 'eruda'];
-  const userStore = useUserStore();
-  const getUserInfo = computed(() => {
-    const { name = '' } = userStore.getUserInfo || {};
-    return name;
+  const submitData = reactive({
+    phone: '',
+    code: '',
   });
+  const show = ref(false);
+  const message = ref('');
+  const submit = async () => {
+    if (!submitData.phone && !submitData.code) {
+      show.value = true;
+      message.value = '请输入手机号和兑换码';
+      return;
+    }
+    if (!phoneRegex.test(submitData.phone)) {
+      show.value = true;
+      message.value = '请输入有效的手机号';
+      return;
+    }
+    if (!codeRegex.test(submitData.code)) {
+      show.value = true;
+      message.value = '请输入有效的兑换码';
+      return;
+    }
+    try {
+      const res = await codePost(submitData);
+      if (res.code === 200) {
+        message.value = '已成功兑换';
+        show.value = true;
+        return;
+      }
+    } catch (error) {
+      message.value = '兑换码已失效';
+      show.value = true;
+    }
+  };
+  const toastClick = () => {
+    show.value = false;
+  };
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isAndroid = /Android/i.test(navigator.userAgent);
 
-  const changeLang = (type) => {
-    setLang(type);
+  const goToApp = () => {
+    const appIntent = 'bunnyu://h5/work_detail/';
+    const appScheme = 'https://apple.zuidie.net/h5/work_detail/';
+
+    if (isIOS) {
+      window.location.href = appScheme;
+      setTimeout(() => {
+        window.location.href = 'https://apps.apple.com/cn/app/%E5%85%94u/id6479624182';
+      }, 2000);
+    } else if (isAndroid) {
+      window.location.href = appIntent;
+      setTimeout(() => {
+        window.location.href = 'https://app.zuidie.net/android/app-release.last.apk';
+      }, 2000);
+    }
   };
 </script>
+
+<template>
+  <div class="code-page">
+    <div class="title">兔U.引领广播剧潮流</div>
+    <img class="icon" src="@/assets/images/code-logo.png" alt="兔U" />
+    <div class="page-title">会员兑换中心</div>
+    <div class="input-div">
+      <van-field class="input" v-model="submitData.phone" name="phone" placeholder="要兑换的手机号码" />
+      <van-field class="input" v-model="submitData.code" name="code" placeholder="请输入您的兑换码" />
+      <van-button class="button" block @click="submit">立即兑换</van-button>
+    </div>
+    <img class="toapp" @click="goToApp" src="@/assets/images/code-toapp.png" alt="去听剧" />
+  </div>
+  <van-toast
+    :forbidClick="true"
+    :duration="1000"
+    style=" width: 307px; height: 160px; border-radius: 10.34px; opacity: 1;background: rgb(51 51 51 / 100%)"
+    v-model:show="show"
+  >
+    <template #message>
+      <div class="text">{{ message }}</div>
+      <van-button class="toast-btn" block @click="toastClick">确认</van-button>
+    </template>
+  </van-toast>
+</template>
 <style lang="scss">
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 20px;
-    font-size: 40px;
+  .code-page {
+    position: relative;
+    height: 100%;
+    padding-top: 47px;
+    background-image: url('@/assets/images/code-background.png');
 
-    img {
-      width: 90px;
-      height: 90px;
+    .title {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      height: 15px;
+      opacity: 1;
+      background: linear-gradient(
+        90deg,
+        rgb(255 240 199 / 100%) 0%,
+        rgb(237 196 119 / 100%) 42.05%,
+        rgb(255 242 212 / 100%) 71.99%,
+        rgb(237 196 119 / 100%) 100%
+      );
+      background-clip: text;
+      color: rgb(255 255 255 / 100%);
+
+      /** 文本1 */
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 24px;
+      line-height: 14.37px;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .icon {
+      width: 36px;
+      height: 26px;
+      margin-top: 28px;
+      margin-left: 36px;
+    }
+
+    .page-title {
+      width: 252px;
+      height: 61px;
+      margin-left: 26px;
+      opacity: 1;
+      background: linear-gradient(
+        90deg,
+        rgb(255 240 199 / 100%) 0%,
+        rgb(237 196 119 / 100%) 42.05%,
+        rgb(255 242 212 / 100%) 71.99%,
+        rgb(237 196 119 / 100%) 100%
+      );
+      background-clip: text;
+
+      /** 文本1 */
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 60.35px;
+      text-align: left;
+      vertical-align: top;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .input-div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 186px;
+      margin-top: 40px;
+
+      .input {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        width: 335px;
+        height: 45px;
+        border-radius: 8px;
+        opacity: 1;
+        background: rgb(51 47 44 / 60%);
+
+        .van-field__control {
+          color: rgb(255 255 255 / 100%) !important;
+        }
+      }
+
+      .button {
+        width: 335px;
+        height: 45px;
+        border: 0;
+        border-radius: 120px;
+        background: rgb(156 114 72 / 100%);
+        color: rgb(255 255 255 / 100%);
+      }
+    }
+
+    .toapp {
+      position: absolute;
+      right: 5px;
+      bottom: 300px;
     }
   }
 
-  .intro-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-    font-size: 16px;
+  .text {
+    color: rgb(255 255 255 / 100%);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 34.75px;
   }
 
-  .supportList {
-    margin: 0 16px;
-
-    .nut-cell-group__title {
-      margin-top: 30px;
-    }
-  }
-
-  .btn-wrap {
-    margin: 20px;
-  }
-
-  .btn-confirm {
-    @include main-lang-bg(302px, 82px, '/@/assets/button', 'confirm.png');
+  .toast-btn {
+    width: 283px;
+    height: 37px;
+    margin-top: 32px;
+    border: 0;
+    border-radius: 36px;
+    background: rgb(156 114 72 / 100%);
   }
 </style>

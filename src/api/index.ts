@@ -9,3 +9,11 @@ export function loginPassword() {
     data: { name: '123' },
   });
 }
+
+/**
+ * 兑换码兑换
+ * @returns UseAxiosReturn
+ */
+export function codePost(data) {
+  return http.post('/api/promotion/redeem/exchange', data);
+}

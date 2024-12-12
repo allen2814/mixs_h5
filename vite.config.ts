@@ -36,9 +36,14 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       ],
     },
     server: {
-      host: true,
-      hmr: true,
-      https: true,
+      proxy: {
+        '/api': {
+          target: 'http://dev.backend.xiread.cn',
+          changeOrigin: true,
+          ws: true,
+          rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
+        },
+      },
     },
     plugins: createVitePlugins(viteEnv, isProduction),
     build: {
