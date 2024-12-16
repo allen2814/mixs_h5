@@ -17,3 +17,11 @@ export function loginPassword() {
 export function codePost(data) {
   return http.post('/api/promotion/redeem/exchange', data);
 }
+
+/**
+ * 手机号查验
+ * @returns UseAxiosReturn
+ */
+export function phoneGet(params) {
+  return http.get('/api/promotion/redeem/phone', { params });
+}

@@ -1,7 +1,6 @@
 <script lang="ts" setup name="HomePage">
-  import { codePost } from '@/api';
+  import { codePost, phoneGet } from '@/api';
   import { codeRegex, phoneRegex } from '@/utils/regx';
-  import 'vant/es/toast/style/index';
 
   const submitData = reactive({
     phone: '',
@@ -9,15 +8,11 @@
   });
   const show = ref(false);
   const message = ref<unknown>('');
+  const errorToApp = ref<boolean>(false);
   const submit = async () => {
     if (!submitData.phone && !submitData.code) {
       show.value = true;
       message.value = '请输入手机号和兑换码';
-      return;
-    }
-    if (!phoneRegex.test(submitData.phone)) {
-      show.value = true;
-      message.value = '请输入有效的手机号';
       return;
     }
     if (!codeRegex.test(submitData.code)) {
@@ -38,7 +33,24 @@
     }
   };
   const toastClick = () => {
+    if (errorToApp.value) {
+      goToApp();
+    }
     show.value = false;
+  };
+  const onBlur = async () => {
+    if (!phoneRegex.test(submitData.phone)) {
+      show.value = true;
+      message.value = '请输入有效的手机号';
+      return;
+    }
+    try {
+      await phoneGet({ phone: submitData.phone });
+    } catch (error) {
+      errorToApp.value = true;
+      show.value = true;
+      message.value = error;
+    }
   };
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const isAndroid = /Android/i.test(navigator.userAgent);
@@ -67,23 +79,25 @@
     <img class="icon" src="@/assets/images/code-logo.png" alt="兔U" />
     <div class="page-title">会员兑换中心</div>
     <div class="input-div">
-      <van-field class="input" v-model="submitData.phone" name="phone" placeholder="要兑换的手机号码" />
+      <van-field class="input" v-model="submitData.phone" name="phone" placeholder="要兑换的手机号码" @blur="onBlur" />
       <van-field class="input" v-model="submitData.code" name="code" placeholder="请输入您的兑换码" />
       <van-button class="button" block @click="submit">立即兑换</van-button>
     </div>
     <img class="toapp" @click="goToApp" src="@/assets/images/code-toapp.webp" alt="去听剧" />
   </div>
-  <van-toast
-    :forbidClick="true"
-    :duration="1000"
-    style="width: 307px; height: 160px; border-radius: 10.34px; opacity: 1; background: rgb(51 51 51 / 100%)"
+  <van-dialog
     v-model:show="show"
+    title=""
+    :showConfirmButton="false"
+    style="width: 307px; height: 160px; border-radius: 10.34px; opacity: 1; background: rgb(51 51 51 / 100%)"
   >
-    <template #message>
-      <div class="text">{{ message }}</div>
-      <van-button class="toast-btn" block @click="toastClick">确认</van-button>
+    <template #default>
+      <div class="text-default">
+        <div class="text">{{ message }}</div>
+        <van-button class="toast-btn" block @click="toastClick">确认</van-button>
+      </div>
     </template>
-  </van-toast>
+  </van-dialog>
 </template>
 <style lang="scss">
   .code-page {
@@ -188,12 +202,20 @@
     }
   }
 
-  .text {
-    color: rgb(255 255 255 / 100%);
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: 0;
-    line-height: 34.75px;
+  .text-default {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 24px;
+
+    .text {
+      color: rgb(255 255 255 / 100%);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 34.75px;
+    }
   }
 
   .toast-btn {
