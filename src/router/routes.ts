@@ -1,11 +1,11 @@
 export const routes = [
   {
     path: '/',
-    redirect: '/code',
+    redirect: '/',
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
-        path: 'code',
+        path: '/',
         component: () => import('@/views/home/index.vue'),
         meta: {
           title: 'tabbar.home',
