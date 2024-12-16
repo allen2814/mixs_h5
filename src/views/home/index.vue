@@ -8,7 +8,7 @@
     code: '',
   });
   const show = ref(false);
-  const message = ref('');
+  const message = ref<unknown>('');
   const submit = async () => {
     if (!submitData.phone && !submitData.code) {
       show.value = true;
@@ -32,9 +32,9 @@
         show.value = true;
         return;
       }
-    } catch (error) {
-      message.value = '兑换码已失效';
+    } catch (error: unknown) {
       show.value = true;
+      message.value = error;
     }
   };
   const toastClick = () => {
@@ -44,19 +44,19 @@
   const isAndroid = /Android/i.test(navigator.userAgent);
 
   const goToApp = () => {
-    const appIntent = 'bunnyu://h5/work_detail/';
-    const appScheme = 'https://apple.zuidie.net/h5/work_detail/';
+    const appIntent = 'bunnyu://h5';
+    const appScheme = 'https://apple.zuidie.net/h5';
 
     if (isIOS) {
       window.location.href = appScheme;
       setTimeout(() => {
-        window.location.href = 'https://apps.apple.com/cn/app/%E5%85%94u/id6479624182';
-      }, 2000);
+        window.location.href = 'https://apps.apple.com/cn/app';
+      }, 1000);
     } else if (isAndroid) {
       window.location.href = appIntent;
       setTimeout(() => {
         window.location.href = 'https://app.zuidie.net/android/app-release.last.apk';
-      }, 2000);
+      }, 1000);
     }
   };
 </script>
@@ -71,7 +71,7 @@
       <van-field class="input" v-model="submitData.code" name="code" placeholder="请输入您的兑换码" />
       <van-button class="button" block @click="submit">立即兑换</van-button>
     </div>
-    <img class="toapp" @click="goToApp" src="@/assets/images/code-toapp.png" alt="去听剧" />
+    <img class="toapp" @click="goToApp" src="@/assets/images/code-toapp.webp" alt="去听剧" />
   </div>
   <van-toast
     :forbidClick="true"
@@ -182,7 +182,9 @@
     .toapp {
       position: absolute;
       right: 5px;
-      bottom: 300px;
+      bottom: 260px;
+      width: 92px;
+      height: 80px;
     }
   }
 

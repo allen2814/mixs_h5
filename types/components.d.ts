@@ -11,8 +11,6 @@ declare module 'vue' {
     NutAvatar: typeof import('@nutui/nutui')['Avatar'];
     NutButton: typeof import('@nutui/nutui')['Button'];
     NutCard: typeof import('@nutui/nutui')['Card'];
-    NutCell: typeof import('@nutui/nutui')['Cell'];
-    NutCellGroup: typeof import('@nutui/nutui')['CellGroup'];
     NutForm: typeof import('@nutui/nutui')['Form'];
     NutFormItem: typeof import('@nutui/nutui')['FormItem'];
     NutGrid: typeof import('@nutui/nutui')['Grid'];
@@ -25,9 +23,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView'];
     VanButton: typeof import('vant/es')['Button'];
     VanField: typeof import('vant/es')['Field'];
-    VanImage: typeof import('vant/es')['Image'];
     VanNavBar: typeof import('vant/es')['NavBar'];
-    VanPopup: typeof import('vant/es')['Popup'];
     VanToast: typeof import('vant/es')['Toast'];
     VarButton: typeof import('@varlet/ui')['_ButtonComponent'];
     VarSpace: typeof import('@varlet/ui')['_SpaceComponent'];

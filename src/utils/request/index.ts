@@ -19,8 +19,7 @@ service.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
     if (res.code !== 200) {
-      showToast(res.msg);
-      return Promise.reject(res.msg || 'Error');
+      return Promise.reject(res.message || 'Error');
     } else {
       return res;
     }
