@@ -67,7 +67,7 @@
     } else if (isAndroid) {
       window.location.href = appIntent;
       setTimeout(() => {
-        window.location.href = 'https://app.zuidie.net/android/app-release.last.apk';
+        window.location.href = 'https://h5.mixs.cn/download';
       }, 1000);
     }
   };
