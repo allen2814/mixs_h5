@@ -178,7 +178,7 @@
         opacity: 1;
         background: rgb(51 47 44 / 60%);
 
-        ::after {
+        &::after {
           content: none;
         }
 
