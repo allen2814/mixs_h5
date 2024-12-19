@@ -99,7 +99,7 @@
     </template>
   </van-dialog>
 </template>
-<style lang="scss">
+<style lang="scss" scoped>
   .code-page {
     position: relative;
     height: 100%;
@@ -177,6 +177,10 @@
         border-radius: 8px;
         opacity: 1;
         background: rgb(51 47 44 / 60%);
+
+        ::after {
+          content: none;
+        }
 
         .van-field__control {
           color: rgb(255 255 255 / 100%) !important;
