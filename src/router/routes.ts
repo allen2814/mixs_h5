@@ -6,7 +6,7 @@ export const routes = [
     children: [
       {
         path: '/',
-        component: () => import('@/views/home/index.vue'),
+        component: () => import('@/views/redeem-code/index.vue'),
         meta: {
           title: 'tabbar.home',
           keepAlive: true,

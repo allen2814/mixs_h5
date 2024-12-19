@@ -25,7 +25,6 @@ declare module 'vue' {
     VanDialog: typeof import('vant/es')['Dialog'];
     VanField: typeof import('vant/es')['Field'];
     VanNavBar: typeof import('vant/es')['NavBar'];
-    VanToast: typeof import('vant/es')['Toast'];
     VarButton: typeof import('@varlet/ui')['_ButtonComponent'];
     VarSpace: typeof import('@varlet/ui')['_SpaceComponent'];
   }
