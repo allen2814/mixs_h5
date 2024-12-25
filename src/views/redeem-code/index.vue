@@ -57,7 +57,7 @@
 
   const goToApp = () => {
     const appIntent = 'bunnyu://h5';
-    const appScheme = 'https://apple.zuidie.net/h5';
+    const appScheme = 'https://apple.zuidie.net';
 
     if (isIOS) {
       let link = document.createElement('a');
