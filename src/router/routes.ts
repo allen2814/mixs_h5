@@ -8,7 +8,15 @@ export const routes = [
         path: '/redeem-code',
         component: () => import('@/views/redeem-code/index.vue'),
         meta: {
-          title: 'tabbar.home',
+          title: 'redeem-code',
+          keepAlive: true,
+        },
+      },
+      {
+        path: '/year2025-12306',
+        component: () => import('@/views/year2025/index.vue'),
+        meta: {
+          title: 'year2025',
           keepAlive: true,
         },
       },

@@ -1,6 +1,7 @@
 <script lang="ts" setup name="HomePage">
   import { codePost, phoneGet } from '@/api';
   import { codeRegex, phoneRegex } from '@/utils/regx';
+  import { goToApp } from '@/utils/toApp';
 
   const submitData = reactive({
     phone: '',
@@ -52,38 +53,19 @@
       message.value = error;
     }
   };
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const isAndroid = /Android/i.test(navigator.userAgent);
-
-  const goToApp = () => {
-    const appIntent = 'bunnyu://h5';
-    const appScheme = 'https://apple.zuidie.net/h5';
-
-    if (isIOS) {
-      window.location.href = appScheme;
-      setTimeout(() => {
-        window.location.href = 'https://apps.apple.com/cn/app';
-      }, 1000);
-    } else if (isAndroid) {
-      window.location.href = appIntent;
-      setTimeout(() => {
-        window.location.href = 'https://h5.mixs.cn/download';
-      }, 1000);
-    }
-  };
 </script>
 
 <template>
   <div class="code-page">
     <div class="title">兔U.引领广播剧潮流</div>
-    <img class="icon" src="@/assets/images/code-logo.png" alt="兔U" />
+    <img class="icon" src="@/assets/images/redeem-code/code-logo.png" alt="兔U" />
     <div class="page-title">会员兑换中心</div>
     <div class="input-div">
       <van-field class="input" v-model="submitData.phone" name="phone" placeholder="要兑换的手机号码" @blur="onBlur" />
       <van-field class="input" v-model="submitData.code" name="code" placeholder="请输入您的兑换码" />
       <van-button class="button" block @click="submit">立即兑换</van-button>
     </div>
-    <img class="toapp" @click="goToApp" src="@/assets/images/code-toapp.webp" alt="去听剧" />
+    <img class="toapp" @click="goToApp" src="@/assets/images/redeem-code/code-toapp.webp" alt="去听剧" />
   </div>
   <van-dialog
     v-model:show="show"
@@ -104,7 +86,7 @@
     position: relative;
     height: 100%;
     padding-top: 47px;
-    background-image: url('@/assets/images/code-background.png');
+    background-image: url('@/assets/images/redeem-code/code-background.png');
 
     .title {
       display: flex;
