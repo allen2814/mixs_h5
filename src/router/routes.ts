@@ -13,7 +13,7 @@ export const routes = [
         },
       },
       {
-        path: '/year2025-12306',
+        path: '/year2025_12306',
         component: () => import('@/views/year2025/index.vue'),
         meta: {
           title: 'year2025',

@@ -12,7 +12,7 @@
   .year2025-page {
     display: flex;
     position: relative;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
     width: 100%;
     height: 100%;
