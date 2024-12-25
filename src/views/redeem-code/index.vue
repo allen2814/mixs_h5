@@ -187,8 +187,8 @@
           content: none;
         }
 
-        .van-field__control {
-          color: rgb(255 255 255 / 100%) !important;
+        :deep(.van-field__control) {
+          color: #fff !important;
         }
       }
 
