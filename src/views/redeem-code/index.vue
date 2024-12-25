@@ -62,7 +62,7 @@
     if (isIOS) {
       window.location.href = appScheme;
       setTimeout(() => {
-        window.location.href = 'https://apps.apple.com/cn/app';
+        window.location.href = 'https://apps.apple.com/cn/app/%E5%85%94u/id6479624182';
       }, 1000);
     } else if (isAndroid) {
       window.location.href = appIntent;
