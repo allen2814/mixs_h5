@@ -116,7 +116,7 @@
       justify-content: center;
       width: 100%;
       height: 15px;
-      opacity: 0.5;
+      opacity: 1;
       background: linear-gradient(
         90deg,
         rgb(255 240 199 / 100%) 0%,
