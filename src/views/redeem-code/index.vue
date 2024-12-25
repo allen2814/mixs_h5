@@ -60,13 +60,18 @@
     const appScheme = 'https://apple.zuidie.net/h5';
 
     if (isIOS) {
-      window.location.href = appScheme;
-      setTimeout(() => {
-        window.location.href = 'https://apps.apple.com/cn/app/%E5%85%94u/id6479624182';
-      }, 1000);
+      let link = document.createElement('a');
+      link.href = appScheme;
+      link.click();
+      window.location.href = 'https://apps.apple.com/cn/app/%E5%85%94u/id6479624182';
     } else if (isAndroid) {
-      window.location.href = appIntent;
+      let intentUrl = appIntent;
+      let iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = intentUrl;
+      document.body.appendChild(iframe);
       setTimeout(() => {
+        document.body.removeChild(iframe);
         window.location.href = 'https://h5.mixs.cn/download';
       }, 1000);
     }
