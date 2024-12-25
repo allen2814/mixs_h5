@@ -36,6 +36,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       ],
     },
     server: {
+      port: 8080,
       proxy: {
         '/api': {
           target: 'http://dev.backend.xiread.cn',
