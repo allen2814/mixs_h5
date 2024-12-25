@@ -3,20 +3,24 @@
 </script>
 
 <template>
-  <div class="code-page">
+  <div class="year2025-page">
+    <img class="bg" src="@/assets/images/year2025/background.jpg" alt="兔U" />
     <div class="toapp" @click="goToApp"> </div>
   </div>
 </template>
 <style lang="scss" scoped>
-  .code-page {
+  .year2025-page {
     display: flex;
     position: relative;
+    align-items: end;
     justify-content: center;
     width: 100%;
     height: 100%;
-    background-image: url('@/assets/images/year2025/background.jpg');
-    background-repeat: no-repeat;
-    background-size: contain;
+
+    .bg {
+      width: 100%;
+      height: 100%;
+    }
 
     .toapp {
       position: absolute;
