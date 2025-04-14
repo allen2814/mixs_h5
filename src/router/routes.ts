@@ -1,9 +1,17 @@
 export const routes = [
   {
     path: '/',
-    redirect: '/',
+    redirect: '/cv',
     component: () => import('@/layout/basic/index.vue'),
     children: [
+      {
+        path: '/cv',
+        component: () => import('@/views/cv/index.vue'),
+        meta: {
+          title: 'cv',
+          keepAlive: true,
+        },
+      },
       {
         path: '/redeem-code',
         component: () => import('@/views/redeem-code/index.vue'),
