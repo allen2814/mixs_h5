@@ -84,8 +84,6 @@
 </template>
 
 <style lang="scss" scoped>
-
-
   // 定义共用的变量和混合
   $primary-color: #6dc075;
   $background-color: #fdf9d1;
