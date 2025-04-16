@@ -16,7 +16,7 @@
 
   const handleItemClick = () => {
     if (props.item.url) {
-      goToApp(props.item.url);
+      goToApp(props.item.url, false);
     }
   };
 </script>

@@ -18,7 +18,7 @@
 
   const handleItemClick = (work: WorkItem) => {
     if (work.url) {
-      goToApp(work.url);
+      goToApp(work.url, false);
     }
   };
 </script>
