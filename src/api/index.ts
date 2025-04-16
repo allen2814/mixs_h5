@@ -25,3 +25,11 @@ export function codePost(data) {
 export function phoneGet(params) {
   return http.get('/api/promotion/redeem/phone', { params });
 }
+
+/**
+ * 获取CV列表
+ * @returns UseAxiosReturn
+ */
+export function getCVList() {
+  return http.get('/basic-api/album/cvShow/detail');
+}

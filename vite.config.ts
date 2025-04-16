@@ -39,7 +39,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       port: 8080,
       proxy: {
         '/api': {
-          target: 'http://dev.backend.xiread.cn',
+          target: 'http://dev.manage.xiread.cn',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/api`), ''),

@@ -1,8 +1,8 @@
 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isAndroid = /Android/i.test(navigator.userAgent);
-export const goToApp = () => {
-  const appIntent = 'bunnyu://h5';
-  const appScheme = 'https://apple.zuidie.net';
+export const goToApp = (url?: string) => {
+  const appIntent = url || 'bunnyu://h5';
+  const appScheme = url || 'https://apple.zuidie.net';
 
   if (isIOS) {
     const link = document.createElement('a');
