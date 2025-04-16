@@ -43,7 +43,7 @@
 
     .image-card-img {
       width: 102px;
-      height: 127px;
+      height: 102px;
       margin-right: 20px;
     }
 
