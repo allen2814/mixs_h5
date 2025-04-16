@@ -6,7 +6,7 @@
   import CommentGallery from './component/CommentGallery.vue';
   import type { WorkItem } from './component/WorksGallery.vue';
   import { getCVList } from '@/api';
-  import logo from '@/assets/images/logo.png';
+  import logo from '@/assets/logo.png';
 
   // 添加CommentItem类型定义
   interface CommentItem {
