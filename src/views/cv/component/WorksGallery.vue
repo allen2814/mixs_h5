@@ -75,6 +75,7 @@
   .work-title {
     margin-top: 5px;
     color: #424242;
+    font-weight: bold;
   }
 
   .work-role {
