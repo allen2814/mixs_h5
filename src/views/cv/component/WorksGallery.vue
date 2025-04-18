@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-  import { goToApp } from '@/utils/toApp';
-
   export interface WorkItem {
-    id: number;
+    album_id: number;
     title: string;
     image?: string;
     role?: string;
@@ -10,6 +8,8 @@
     date?: string;
     last_sound?: string;
     url?: string;
+    sound_id?: number;
+    description?: string;
   }
 
   defineProps<{
@@ -18,17 +18,17 @@
 
   const handleItemClick = (work: WorkItem) => {
     if (work.url) {
-      goToApp(work.url, false);
+      window.navigateToPage('/work_detail', { id: work.album_id });
     }
   };
 </script>
 
 <template>
   <div class="works-gallery">
-    <div v-for="work in works" :key="work.id" @click="handleItemClick(work)" class="work-wrapper">
+    <div v-for="work in works" :key="work.album_id" @click="handleItemClick(work)" class="work-wrapper">
       <img :src="work.image" alt="work-image" class="work-item" />
       <div class="work-title">{{ work.title }}</div>
-      <div class="work-title">{{ work.role }}</div>
+      <div class="work-role">{{ work.role }}</div>
     </div>
   </div>
 </template>
@@ -55,13 +55,13 @@
   .work-item {
     width: 80px;
     height: 80px;
+    border-radius: 8px;
   }
 
-  .work-title {
+  .work-title,
+  .work-role {
     max-width: 80px;
-    margin-top: 5px;
     overflow: hidden;
-    color: #424242;
     font-family: Inter;
     font-size: 12px;
     font-style: normal;
@@ -70,5 +70,15 @@
     line-height: normal;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .work-title {
+    margin-top: 5px;
+    color: #424242;
+  }
+
+  .work-role {
+    margin-top: 6px;
+    color: #949494;
   }
 </style>

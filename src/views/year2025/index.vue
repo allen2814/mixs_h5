@@ -5,7 +5,7 @@
 <template>
   <div class="year2025-page">
     <img class="bg" src="@/assets/images/year2025/background.jpg" alt="兔U" />
-    <div class="toapp" @click="goToApp"> </div>
+    <div class="toapp" @click="goToApp()"> </div>
   </div>
 </template>
 <style lang="scss" scoped>

@@ -37,8 +37,8 @@
 
   // 将API数据转换为组件所需格式，确保保留url属性
   const transformLeadAlbumData = (data: any[]): WorkItem[] => {
-    return data.map((item, index) => ({
-      id: item.album_id || index,
+    return data.map((item) => ({
+      ...item,
       title: item.name || '',
       image: item.cover || logo,
       role: item.cv || '',
@@ -158,7 +158,7 @@
           </div>
           <!-- 只有当新闻数据大于1条时才渲染第二层 -->
           <template v-else-if="section.type === 'news' && section.hot_album_data && section.hot_album_data.length > 1">
-            <div v-for="(item, index) in section.hot_album_data.slice(1)" :key="item.id" class="news-item-container">
+            <div v-for="(item, index) in section.hot_album_data.slice(1)" :key="item.album_id" class="news-item-container">
               <div class="section-second news-item">
                 <NewsGallery :item="item" />
               </div>

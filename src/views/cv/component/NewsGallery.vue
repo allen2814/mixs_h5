@@ -1,13 +1,13 @@
 <script lang="ts" setup>
-  import { goToApp } from '@/utils/toApp';
-
   interface NewsItem {
+    album_id?: number;
     image?: string;
     title?: string;
     description?: string;
     role?: string;
     date?: string;
     url?: string;
+    sound_id?: number;
   }
 
   const props = defineProps<{
@@ -16,7 +16,7 @@
 
   const handleItemClick = () => {
     if (props.item.url) {
-      goToApp(props.item.url, false);
+      window.navigateToPage('/work_detail', { id: props.item.album_id });
     }
   };
 </script>
@@ -27,7 +27,6 @@
     <div class="image-card-content">
       <div class="image-card-title">{{ item.title }}</div>
       <div class="image-card-role">角色：{{ item.role }}</div>
-      <div class="image-card-description">简介：{{ item.description }}</div>
       <div class="image-card-date">更新至：{{ item.date }}</div>
     </div>
   </div>
@@ -45,6 +44,7 @@
       width: 102px;
       height: 102px;
       margin-right: 20px;
+      border-radius: 8px;
     }
 
     .image-card-content {
@@ -56,7 +56,6 @@
 
       /* 所有文本内容的共同样式 */
       .image-card-title,
-      .image-card-description,
       .image-card-role,
       .image-card-date {
         overflow: hidden;
@@ -74,25 +73,17 @@
         white-space: nowrap;
       }
 
-      .image-card-description,
       .image-card-role,
       .image-card-date {
         margin-bottom: 10px;
-        color: #424242;
+        color: #949494;
         font-size: 12px;
         font-weight: 400;
       }
 
       .image-card-role {
+        margin-bottom: 40px;
         white-space: nowrap;
-      }
-
-      .image-card-description {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
       }
 
       .image-card-date {
