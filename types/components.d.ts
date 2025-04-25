@@ -7,14 +7,19 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    BasicModal: (typeof import('./../src/components/Modal/src/BasicModal.vue'))['default'];
-    ImageCard: (typeof import('./../src/components/ImageCard.vue'))['default'];
-    NutTabbar: (typeof import('@nutui/nutui'))['Tabbar'];
-    NutTabbarItem: (typeof import('@nutui/nutui'))['TabbarItem'];
-    RouterLink: (typeof import('vue-router'))['RouterLink'];
-    RouterView: (typeof import('vue-router'))['RouterView'];
-    VanNavBar: (typeof import('vant/es'))['NavBar'];
-    WorkCard: (typeof import('./../src/components/WorkCard.vue'))['default'];
-    WorksGallery: (typeof import('./../src/components/WorksGallery.vue'))['default'];
+    BasicModal: typeof import('./../src/components/Modal/src/BasicModal.vue')['default']
+    ImageCard: (typeof import('./../src/components/ImageCard.vue'))['default']
+    NutButton: typeof import('@nutui/nutui')['Button']
+    NutTabbar: typeof import('@nutui/nutui')['Tabbar']
+    NutTabbarItem: typeof import('@nutui/nutui')['TabbarItem']
+    RouterLink: typeof import('vue-router')['RouterLink']
+    RouterView: typeof import('vue-router')['RouterView']
+    VanButton: typeof import('vant/es')['Button']
+    VanLoading: typeof import('vant/es')['Loading']
+    VanNavBar: typeof import('vant/es')['NavBar']
+    VarButton: typeof import('@varlet/ui')['_ButtonComponent']
+    VarSpace: typeof import('@varlet/ui')['_SpaceComponent']
+    WorkCard: (typeof import('./../src/components/WorkCard.vue'))['default']
+    WorksGallery: (typeof import('./../src/components/WorksGallery.vue'))['default']
   }
 }
