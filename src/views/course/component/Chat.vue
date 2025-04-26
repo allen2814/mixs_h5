@@ -1,5 +1,5 @@
 <script setup name="CoursePage" lang="tsx">
-  import { ref, reactive, onMounted, nextTick } from 'vue';
+  import { ref, reactive, onMounted, nextTick, computed } from 'vue';
 
   // 类型定义，提高可维护性
   type Question = {
@@ -177,7 +177,20 @@
     }
   };
 
+  // 判断是否回答了所有问题
+  const allQuestionsAnswered = computed(() => {
+    // 检查是否所有必答问题都已回答
+    // 这里我们排除最后一个问题，因为它看起来是提示信息而不是需要回答的问题
+    const requiredQuestions = questions.slice(0, questions.length - 1);
+    return requiredQuestions.every((q) => questionAnswers[q.id] !== undefined);
+  });
+
   const startConsultation = () => {
+    // 确保所有问题都已回答
+    if (!allQuestionsAnswered.value) {
+      return;
+    }
+
     // 获取所有问题的答案
     const answers = Object.entries(questionAnswers).map(([questionId, answer]) => {
       const question = questions.find((q) => q.id === parseInt(questionId));
@@ -248,7 +261,15 @@
 
     <!-- 咨询按钮 -->
     <div class="start-consultation">
-      <van-button round class="consult-button" @click="startConsultation"> 立即咨询 </van-button>
+      <van-button
+        round
+        class="consult-button"
+        @click="startConsultation"
+        :disabled="!allQuestionsAnswered"
+        :class="{ 'disabled-button': !allQuestionsAnswered }"
+      >
+        立即咨询
+      </van-button>
     </div>
   </div>
 </template>
@@ -441,5 +462,10 @@
     line-height: 34.75px;
     text-align: left;
     vertical-align: top;
+
+    &.disabled-button {
+      background: rgb(252 72 57 / 50%);
+      cursor: not-allowed;
+    }
   }
 </style>
