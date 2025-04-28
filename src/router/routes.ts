@@ -21,10 +21,18 @@ export const routes = [
         },
       },
       {
-        path: '/year2025_12306',
-        component: () => import('@/views/year2025/index.vue'),
+        path: '/year2025_5_1',
+        component: () => import('@/views/year2025/year2025_5_1.vue'),
         meta: {
-          title: 'year2025',
+          title: 'year2025_5_1',
+          keepAlive: true,
+        },
+      },
+      {
+        path: '/year2025_12306',
+        component: () => import('@/views/year2025/year2025_12306.vue'),
+        meta: {
+          title: 'year2025_12306',
           keepAlive: true,
         },
       },
