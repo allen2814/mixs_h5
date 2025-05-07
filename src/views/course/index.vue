@@ -4,10 +4,13 @@
 
 <template>
   <div class="course-container">
-    <img src="@/assets/images/course/courseTitle.png" alt="course" class="course-title" />
+    <img src="@/assets/images/course/courseTitle.jpg" alt="course" class="course-title" />
     <Chat />
-    <img src="@/assets/images/course/courseContent.png" alt="course" class="course-content" />
-    <img src="@/assets/images/course/courseFooter.png" alt="course" class="course-footer" />
+    <img src="@/assets/images/course/courseContent1.jpg" alt="course" />
+    <img src="@/assets/images/course/courseContent2.jpg" alt="course" class="course-content" />
+    <img src="@/assets/images/course/courseContent3.jpg" alt="course" class="course-content" />
+    <img src="@/assets/images/course/courseContent4.jpg" alt="course" class="course-content" />
+    <img src="@/assets/images/course/courseFooter.jpg" alt="course" class="course-footer" />
   </div>
 </template>
 
@@ -17,6 +20,10 @@
 
     img {
       width: 100%;
+    }
+
+    .course-content {
+      margin-top: -5px;
     }
 
     .course-footer {
