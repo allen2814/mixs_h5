@@ -1,5 +1,12 @@
 <script setup name="CoursePage" lang="tsx">
   import Chat from './component/Chat.vue';
+  import { useRoute } from 'vue-router';
+  import { getWeChatEnvironment } from '@/api';
+
+  const route = useRoute();
+  onMounted(async () => {
+    await getWeChatEnvironment(route.query);
+  });
 </script>
 
 <template>
