@@ -1,17 +1,19 @@
 <script setup name="CoursePage" lang="tsx">
+  import { getWeChatWorkLink, submitWeChatWorkForm } from '@/api';
   import { ref, reactive, onMounted, nextTick, computed } from 'vue';
 
   // 类型定义，提高可维护性
   type Question = {
     id: number;
+    key: string;
     question: string;
-    options: string[];
+    options: Array<{ value: string; label: string }>;
   };
 
   type ChatMessage = {
     type: 'question' | 'answer';
     content: string;
-    options?: string[];
+    options?: Array<{ value: string; label: string }>;
     questionId?: number;
   };
 
@@ -19,48 +21,70 @@
   const questions: Question[] = [
     {
       id: 1,
+      key: 'question_a',
       question: '您的年龄是？点击下方按钮即可',
-      options: ['18~30', '31~45', '46~60', '60+'],
+      options: [
+        { value: 'a', label: '18~30' },
+        { value: 'b', label: '31~45' },
+        { value: 'c', label: '46~60' },
+        { value: 'd', label: '60+' },
+      ],
     },
     {
       id: 2,
+      key: 'question_b',
       question: '您的性别是？',
-      options: ['男', '女'],
+      options: [
+        { value: 'a', label: '男' },
+        { value: 'b', label: '女' },
+      ],
     },
     {
       id: 3,
+      key: 'question_c',
       question: '您平常喜欢的网文类型是？',
-      options: ['言情', '纯爱', '年代', '悬疑', '影视原著', '其他'],
+      options: [
+        { value: 'a', label: '言情' },
+        { value: 'b', label: '纯爱' },
+        { value: 'c', label: '年代' },
+        { value: 'd', label: '悬疑' },
+        { value: 'e', label: '影视原著' },
+        { value: 'f', label: '其他' },
+      ],
     },
     {
       id: 5,
+      key: '',
       question: '已收到您的反馈，恭喜您获得免费申领活动名额，点击下方添加客服立即领取!',
       options: [],
     },
   ];
 
   // 当前显示的问题索引
-  const currentQuestionIndex = ref(0);
-
+  const currentQuestionIndex = ref<number>(0);
   // 聊天消息列表
   const chatMessages = reactive<ChatMessage[]>([]);
-
-  const isShow = ref(false);
-
+  const isShow = ref<boolean>(false);
   // 新增：聊天容器的引用
   const chatContainerRef = ref<HTMLDivElement | null>(null);
-
   // 显示用户选择的临时状态
   const tempUserSelection = reactive({
     isShow: false,
     text: '',
   });
-
   // 记录每个问题的回答，用于跟踪哪个问题已回答
   const questionAnswers = reactive<Record<number, string>>({});
+  // 企微表单跳转链接数据
+  const weWorkLink = reactive<{ link: string; state: string }>({ link: '', state: '' });
+
+  const getWeWorkLink = async () => {
+    const res = await getWeChatWorkLink();
+    Object.assign(weWorkLink, res.data);
+  };
 
   // 初始化第一个问题
   onMounted(() => {
+    getWeWorkLink();
     setTimeout(() => {
       isShow.value = true;
       // 添加第一个问题到聊天记录
@@ -76,42 +100,35 @@
       options: question.options,
       questionId: question.id,
     });
-
     // 使用 nextTick 等待 DOM 更新后再滚动
     nextTick(() => scrollToBottom());
   };
 
   // 选择选项
-  const selectedItem = (item: string, questionId: number) => {
+  const selectedItem = (option: { value: string; label: string }, questionId: number) => {
     // 显示用户选择
     tempUserSelection.isShow = true;
-    tempUserSelection.text = item;
-
+    tempUserSelection.text = option.label;
     // 存储或更新问题的回答
-    questionAnswers[questionId] = item;
-
+    questionAnswers[questionId] = option.value;
     // 检查这个问题是否已经有了回答(即是否是更改答案)
     const existingAnswerIndex = chatMessages.findIndex((msg) => msg.type === 'answer' && msg.questionId === questionId);
-
     setTimeout(() => {
       if (existingAnswerIndex !== -1) {
         // 更新现有回答
-        chatMessages[existingAnswerIndex].content = item;
+        chatMessages[existingAnswerIndex].content = option.label;
       } else {
         // 添加新回答
         chatMessages.push({
           type: 'answer',
-          content: item,
+          content: option.label,
           questionId,
         });
-
         // 处理下一个问题
         handleNextQuestion();
       }
-
       // 清除临时显示
       tempUserSelection.isShow = false;
-
       // 使用 nextTick 等待 DOM 更新后再滚动
       nextTick(() => scrollToBottom());
     }, 300);
@@ -122,35 +139,29 @@
       requestAnimationFrame(() => {
         const container = chatContainerRef.value!;
         const scrollTarget = container.scrollHeight;
-
         // 使用平滑滚动
         const currentPosition = container.scrollTop;
         const distance = scrollTarget - currentPosition;
-
         // 如果距离很短，直接滚动，避免动画延迟感
         if (distance < 200) {
           container.scrollTop = scrollTarget;
           return;
         }
-
         // 如果距离较长，使用平滑滚动效果
         const duration = 300; // 毫秒
         const startTime = performance.now();
-
         function scrollAnimation(currentTime: number) {
           const elapsedTime = currentTime - startTime;
           if (elapsedTime >= duration) {
             container.scrollTop = scrollTarget;
             return;
           }
-
           // 使用缓动函数计算滚动位置
           const progress = elapsedTime / duration;
           const easeProgress = easeOutCubic(progress);
           container.scrollTop = currentPosition + distance * easeProgress;
           requestAnimationFrame(scrollAnimation);
         }
-
         requestAnimationFrame(scrollAnimation);
       });
     }
@@ -169,7 +180,6 @@
         // 检查下一个问题是否已添加
         const nextQuestionId = questions[currentQuestionIndex.value].id;
         const nextQuestionAdded = chatMessages.some((msg) => msg.type === 'question' && msg.questionId === nextQuestionId);
-
         if (!nextQuestionAdded) {
           addQuestionToChat(questions[currentQuestionIndex.value]);
         }
@@ -185,21 +195,29 @@
     return requiredQuestions.every((q) => questionAnswers[q.id] !== undefined);
   });
 
-  const startConsultation = () => {
+  const startConsultation = async () => {
     // 确保所有问题都已回答
     if (!allQuestionsAnswered.value) {
       return;
     }
 
-    // 获取所有问题的答案
-    const answers = Object.entries(questionAnswers).map(([questionId, answer]) => {
+    // 创建提交数据对象
+    const formData: Record<string, string> = {};
+
+    // 遍历所有问题答案，提取key和value
+    Object.entries(questionAnswers).forEach(([questionId, answer]) => {
       const question = questions.find((q) => q.id === parseInt(questionId));
-      return {
-        question: question?.question || '',
-        answer,
-      };
+      if (question && question.key) {
+        formData[question.key] = answer;
+      }
     });
-    console.log('用户回答:', answers);
+    // 提交带有问题键值对的数据
+    await submitWeChatWorkForm({
+      ...formData,
+      ...(weWorkLink as any),
+    });
+    const link = weWorkLink.link as string;
+    window.location.href = link;
   };
 </script>
 
@@ -227,11 +245,11 @@
               <div
                 class="consultation-step-content-item"
                 v-for="item in message.options || []"
-                :key="item"
+                :key="item.value"
                 @click="selectedItem(item, message.questionId!)"
-                :class="{ 'selected': questionAnswers[message.questionId!] === item }"
+                :class="{ 'selected': questionAnswers[message.questionId!] === item.value }"
               >
-                {{ item }}
+                {{ item.label }}
               </div>
             </div>
           </div>
