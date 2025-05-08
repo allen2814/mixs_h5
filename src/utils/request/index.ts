@@ -18,10 +18,10 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
-    if (res.code !== 200) {
-      return Promise.reject(res.message || 'Error');
-    } else {
+    if (res.code === 200 || res.code === 0) {
       return res;
+    } else {
+      return Promise.reject(res.message || 'Error');
     }
   },
   (error: AxiosError) => {

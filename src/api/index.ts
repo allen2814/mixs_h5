@@ -33,3 +33,27 @@ export function phoneGet(params) {
 export function getCVList() {
   return http.get('/basic-api/album/cvShow/detail');
 }
+
+/**
+ * 获取企微表单跳转链接
+ * @returns UseAxiosReturn
+ */
+export function getWeChatWorkLink() {
+  return http.get('/api/wework/link');
+}
+
+/**
+ * 提交企微表单
+ * @returns UseAxiosReturn
+ */
+export function submitWeChatWorkForm(data) {
+  return http.post('/api/wework/form', data);
+}
+
+/**
+ * 获取检测链接传参
+ * @returns UseAxiosReturn
+ */
+export function getWeChatEnvironment(params) {
+  return http.get('/admin/surrender/wechat_record', { params });
+}
