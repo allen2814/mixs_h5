@@ -11,9 +11,6 @@ export function ConfigImageminPlugin() {
       optimizationLevel: 7,
       interlaced: false,
     },
-    mozjpeg: {
-      quality: 20,
-    },
     optipng: {
       optimizationLevel: 7,
     },
