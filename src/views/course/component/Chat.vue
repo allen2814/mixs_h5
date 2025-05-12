@@ -53,6 +53,16 @@
       ],
     },
     {
+      id: 4,
+      key: 'question_d',
+      question: '您的写作基础是？',
+      options: [
+        { value: 'a', label: '新手' },
+        { value: 'b', label: '有经验' },
+        { value: 'c', label: '已发表作品' },
+      ],
+    },
+    {
       id: 5,
       key: '',
       question: '已收到您的反馈，恭喜您获得免费申领活动名额，点击下方添加客服立即领取!',
