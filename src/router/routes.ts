@@ -37,6 +37,14 @@ export const routes = [
         },
       },
       {
+        path: '/year2025_5_20',
+        component: () => import('@/views/year2025/year2025_5_20.vue'),
+        meta: {
+          title: 'year2025_5_20',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/year2025_12306',
         component: () => import('@/views/year2025/year2025_12306.vue'),
         meta: {
