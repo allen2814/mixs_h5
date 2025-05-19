@@ -30,15 +30,15 @@
         { value: 'd', label: '60+' },
       ],
     },
-    {
-      id: 2,
-      key: 'question_b',
-      question: '您的性别是？',
-      options: [
-        { value: 'a', label: '男' },
-        { value: 'b', label: '女' },
-      ],
-    },
+    // {
+    //   id: 2,
+    //   key: 'question_b',
+    //   question: '您的性别是？',
+    //   options: [
+    //     { value: 'a', label: '男' },
+    //     { value: 'b', label: '女' },
+    //   ],
+    // },
     {
       id: 3,
       key: 'question_c',
