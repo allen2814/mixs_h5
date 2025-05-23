@@ -13,9 +13,7 @@
   <div class="course-container">
     <img src="@/assets/images/course/courseTitle.jpg" alt="course" class="course-title" />
     <Chat />
-    <img src="@/assets/images/course/courseContent1.jpg" alt="course" />
     <img src="@/assets/images/course/courseContent2.jpg" alt="course" class="course-content" />
-    <img src="@/assets/images/course/courseContent3.jpg" alt="course" class="course-content" />
     <img src="@/assets/images/course/courseContent4.jpg" alt="course" class="course-content" />
     <img src="@/assets/images/course/courseFooter.jpg" alt="course" class="course-footer" />
   </div>
