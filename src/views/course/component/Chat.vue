@@ -291,7 +291,13 @@
               <!-- 输入类型的问题 -->
               <template v-else-if="!message.options">
                 <div class="input-container">
-                  <van-field v-model="inputValue" placeholder="请输入您的回答" :rules="[{ required: true, message: '请输入内容' }]" />
+                  <van-field
+                    v-model="inputValue"
+                    placeholder="请输入您的回答"
+                    :rules="[{ required: true, message: '请输入内容' }]"
+                    maxlength="20"
+                    show-word-limit
+                  />
                   <van-button class="submit-input" @click="handleInput(inputValue, message.questionId!)" :disabled="!inputValue">
                     提交
                   </van-button>
