@@ -22,13 +22,13 @@
   const questions: Question[] = [
     {
       id: 1,
-      key: 'question_a',
+      key: 'question_e',
       question: '您的姓名是？请在下方输入框输入您的姓名',
       type: 'input',
     },
     {
       id: 2,
-      key: 'question_b',
+      key: 'question_f',
       question: '您的学习目的是？点击下方按钮即可',
       type: 'select',
       options: [
