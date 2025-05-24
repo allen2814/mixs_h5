@@ -16,6 +16,10 @@
       type: String,
       default: '课程老师',
     },
+    linkUrl: {
+      type: String,
+      default: '',
+    },
   });
 
   // 类型定义，提高可维护性
@@ -201,13 +205,13 @@
         formData[question.key] = answer;
       }
     });
+    const link = weWorkLink.link as string;
+    window.location.href = link;
     // 提交带有问题键值对的数据
     await submitWeChatWorkForm({
       ...formData,
       ...(weWorkLink as any),
     });
-    const link = weWorkLink.link as string;
-    window.location.href = link;
   };
 </script>
 
