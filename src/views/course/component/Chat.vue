@@ -7,11 +7,12 @@
     id: number;
     key: string;
     question: string;
-    options: Array<{ value: string; label: string }>;
+    type?: 'select' | 'input';
+    options?: Array<{ value: string; label: string }>;
   };
 
   type ChatMessage = {
-    type: 'question' | 'answer';
+    type?: 'question' | 'answer';
     content: string;
     options?: Array<{ value: string; label: string }>;
     questionId?: number;
@@ -22,12 +23,18 @@
     {
       id: 1,
       key: 'question_a',
-      question: '您的年龄是？点击下方按钮即可',
+      question: '您的姓名是？请在下方输入框输入您的姓名',
+      type: 'input',
+    },
+    {
+      id: 2,
+      key: 'question_b',
+      question: '您的学习目的是？选项可以是兴趣爱好，点击下方按钮即可',
+      type: 'select',
       options: [
-        { value: 'a', label: '18~30' },
-        { value: 'b', label: '31~45' },
-        { value: 'c', label: '46~60' },
-        { value: 'd', label: '60+' },
+        { value: 'a', label: 'A：兴趣爱好' },
+        { value: 'b', label: 'B：0基础发展副业' },
+        { value: 'c', label: 'C：有基础进阶提升副业写作技巧' },
       ],
     },
     // {
@@ -39,29 +46,29 @@
     //     { value: 'b', label: '女' },
     //   ],
     // },
-    {
-      id: 3,
-      key: 'question_c',
-      question: '您平常喜欢的网文类型是？',
-      options: [
-        { value: 'a', label: '言情' },
-        { value: 'b', label: '纯爱' },
-        { value: 'c', label: '年代' },
-        { value: 'd', label: '悬疑' },
-        { value: 'e', label: '影视原著' },
-        { value: 'f', label: '其他' },
-      ],
-    },
-    {
-      id: 4,
-      key: 'question_d',
-      question: '您的写作基础是？',
-      options: [
-        { value: 'a', label: '新手' },
-        { value: 'b', label: '有经验' },
-        { value: 'c', label: '已发表作品' },
-      ],
-    },
+    // {
+    //   id: 3,
+    //   key: 'question_c',
+    //   question: '您平常喜欢的网文类型是？',
+    //   options: [
+    //     { value: 'a', label: '言情' },
+    //     { value: 'b', label: '纯爱' },
+    //     { value: 'c', label: '年代' },
+    //     { value: 'd', label: '悬疑' },
+    //     { value: 'e', label: '影视原著' },
+    //     { value: 'f', label: '其他' },
+    //   ],
+    // },
+    // {
+    //   id: 4,
+    //   key: 'question_d',
+    //   question: '您的写作基础是？',
+    //   options: [
+    //     { value: 'a', label: '新手' },
+    //     { value: 'b', label: '有经验' },
+    //     { value: 'c', label: '已发表作品' },
+    //   ],
+    // },
     {
       id: 5,
       key: '',
@@ -86,6 +93,9 @@
   const questionAnswers = reactive<Record<number, string>>({});
   // 企微表单跳转链接数据
   const weWorkLink = reactive<{ link: string; state: string }>({ link: '', state: '' });
+
+  // 添加输入框的值
+  const inputValue = ref('');
 
   const getWeWorkLink = async () => {
     const res = await getWeChatWorkLink();
@@ -114,7 +124,7 @@
     nextTick(() => scrollToBottom());
   };
 
-  // 选择选项
+  // 修改选择选项的处理函数
   const selectedItem = (option: { value: string; label: string }, questionId: number) => {
     // 显示用户选择
     tempUserSelection.isShow = true;
@@ -142,6 +152,19 @@
       // 使用 nextTick 等待 DOM 更新后再滚动
       nextTick(() => scrollToBottom());
     }, 300);
+  };
+
+  // 修改输入框的处理函数
+  const handleInput = (value: string, questionId: number) => {
+    questionAnswers[questionId] = value;
+    chatMessages.push({
+      type: 'answer',
+      content: value,
+      questionId,
+    });
+    inputValue.value = ''; // 清空输入框
+    handleNextQuestion();
+    nextTick(() => scrollToBottom());
   };
 
   const scrollToBottom = () => {
@@ -252,15 +275,28 @@
 
             <!-- 该问题对应的选项 -->
             <div class="consultation-step-content">
-              <div
-                class="consultation-step-content-item"
-                v-for="item in message.options || []"
-                :key="item.value"
-                @click="selectedItem(item, message.questionId!)"
-                :class="{ 'selected': questionAnswers[message.questionId!] === item.value }"
-              >
-                {{ item.label }}
-              </div>
+              <!-- 选择类型的问题 -->
+              <template v-if="message.options">
+                <div
+                  class="consultation-step-content-item"
+                  v-for="item in message.options"
+                  :key="item.value"
+                  @click="selectedItem(item, message.questionId!)"
+                  :class="{ 'selected': questionAnswers[message.questionId!] === item.value }"
+                >
+                  {{ item.label }}
+                </div>
+              </template>
+
+              <!-- 输入类型的问题 -->
+              <template v-else-if="!message.options">
+                <div class="input-container">
+                  <van-field v-model="inputValue" placeholder="请输入您的回答" :rules="[{ required: true, message: '请输入内容' }]" />
+                  <van-button class="submit-input" @click="handleInput(inputValue, message.questionId!)" :disabled="!inputValue">
+                    提交
+                  </van-button>
+                </div>
+              </template>
             </div>
           </div>
 
@@ -403,21 +439,23 @@
 
     .consultation-step-content {
       display: flex;
-      flex-flow: row wrap;
-      justify-content: center;
+      flex-direction: column;
       margin-top: 23px;
       gap: 10px;
 
       .consultation-step-content-item {
-        width: calc(50% - 15px);
-        padding: 8px 0;
+        align-self: flex-start;
+        width: auto;
+        min-width: 100px;
+        padding: 8px 20px;
         transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         border-radius: 5px;
         background: rgb(252 72 57 / 100%);
         color: rgb(255 255 255 / 100%);
         font-size: 16px;
         font-weight: 400;
-        text-align: center;
+        text-align: left;
+        white-space: nowrap;
         cursor: pointer;
         will-change: transform, opacity;
 
@@ -429,6 +467,26 @@
         &.selected {
           background: rgb(220 50 35 / 100%);
           box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+        }
+      }
+
+      .input-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+
+        .submit-input {
+          width: 100%;
+          height: 40px;
+          border: none;
+          border-radius: 5px;
+          background: rgb(252 72 57 / 100%);
+          color: white;
+
+          &:disabled {
+            background: rgb(252 72 57 / 50%);
+          }
         }
       }
     }
