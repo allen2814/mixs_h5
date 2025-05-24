@@ -29,7 +29,7 @@
     {
       id: 2,
       key: 'question_b',
-      question: '您的学习目的是？选项可以是兴趣爱好，点击下方按钮即可',
+      question: '您的学习目的是？点击下方按钮即可',
       type: 'select',
       options: [
         { value: 'a', label: 'A：兴趣爱好' },
