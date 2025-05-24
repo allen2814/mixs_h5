@@ -1,6 +1,6 @@
 <script setup name="CoursePage" lang="tsx">
   import { getWeChatWorkLink, submitWeChatWorkForm } from '@/api';
-  import { ref, reactive, onMounted, nextTick, computed, PropType } from 'vue';
+  import { ref, reactive, onMounted, nextTick, computed, PropType, watch } from 'vue';
 
   // 定义 props
   const props = defineProps({
@@ -16,9 +16,13 @@
       type: String,
       default: '课程老师',
     },
-    linkUrl: {
+    typeLink: {
       type: String,
       default: '',
+    },
+    disableButtonCondition: {
+      type: Function as PropType<(answers: Record<number, string>) => boolean>,
+      default: () => false,
     },
   });
 
@@ -75,12 +79,42 @@
 
   // 添加问题到聊天记录
   const addQuestionToChat = (question: Question) => {
-    chatMessages.push({
-      type: 'question',
-      content: question.question,
-      options: question.options,
-      questionId: question.id,
-    });
+    // 如果是最后一个问题，需要检查按钮状态
+    if (question.id === props.questions[props.questions.length - 1].id) {
+      // 如果按钮被禁用，不显示最后一个问题
+      if (!allQuestionsAnswered.value) {
+        return;
+      }
+      // 最后一个问题直接添加到末尾
+      chatMessages.push({
+        type: 'question',
+        content: question.question,
+        options: question.options,
+        questionId: question.id,
+      });
+    } else {
+      // 找到最后一个回答消息的位置
+      const lastAnswerIndex = chatMessages.findIndex((msg) => msg.type === 'answer');
+
+      if (lastAnswerIndex === -1) {
+        // 如果没有回答消息，直接添加到末尾
+        chatMessages.push({
+          type: 'question',
+          content: question.question,
+          options: question.options,
+          questionId: question.id,
+        });
+      } else {
+        // 在最后一个回答消息之后插入新问题
+        chatMessages.splice(lastAnswerIndex + 1, 0, {
+          type: 'question',
+          content: question.question,
+          options: question.options,
+          questionId: question.id,
+        });
+      }
+    }
+
     // 使用 nextTick 等待 DOM 更新后再滚动
     nextTick(() => scrollToBottom());
   };
@@ -175,7 +209,14 @@
         const nextQuestionId = props.questions[currentQuestionIndex.value].id;
         const nextQuestionAdded = chatMessages.some((msg) => msg.type === 'question' && msg.questionId === nextQuestionId);
         if (!nextQuestionAdded) {
-          addQuestionToChat(props.questions[currentQuestionIndex.value]);
+          // 如果是最后一个问题，需要检查按钮状态
+          if (nextQuestionId === props.questions[props.questions.length - 1].id) {
+            if (allQuestionsAnswered.value) {
+              addQuestionToChat(props.questions[currentQuestionIndex.value]);
+            }
+          } else {
+            addQuestionToChat(props.questions[currentQuestionIndex.value]);
+          }
         }
       }, 300);
     }
@@ -184,9 +225,11 @@
   // 判断是否回答了所有问题
   const allQuestionsAnswered = computed(() => {
     // 检查是否所有必答问题都已回答
-    // 这里我们排除最后一个问题，因为它看起来是提示信息而不是需要回答的问题
     const requiredQuestions = props.questions.slice(0, props.questions.length - 1);
-    return requiredQuestions.every((q) => questionAnswers[q.id] !== undefined);
+    const basicCondition = requiredQuestions.every((q) => questionAnswers[q.id] !== undefined);
+
+    // 添加自定义条件判断
+    return basicCondition && !props.disableButtonCondition(questionAnswers);
   });
 
   const startConsultation = async () => {
@@ -205,14 +248,40 @@
         formData[question.key] = answer;
       }
     });
-    const link = weWorkLink.link as string;
-    window.location.href = link;
+    // const link = weWorkLink.link as string;
+    // window.location.href = link;
     // 提交带有问题键值对的数据
     await submitWeChatWorkForm({
       ...formData,
       ...(weWorkLink as any),
+      type: props.typeLink || undefined,
     });
   };
+
+  // 添加一个 watch 来监听 allQuestionsAnswered 的变化
+  watch(allQuestionsAnswered, (newValue) => {
+    if (newValue) {
+      // 如果按钮变为可点击状态，检查是否需要显示最后一个问题
+      const lastQuestion = props.questions[props.questions.length - 1];
+      const lastQuestionAdded = chatMessages.some((msg) => msg.type === 'question' && msg.questionId === lastQuestion.id);
+      if (!lastQuestionAdded) {
+        // 最后一个问题直接添加到末尾
+        chatMessages.push({
+          type: 'question',
+          content: lastQuestion.question,
+          options: lastQuestion.options,
+          questionId: lastQuestion.id,
+        });
+      }
+    } else {
+      // 如果按钮变为不可点击状态，移除最后一个问题
+      const lastQuestion = props.questions[props.questions.length - 1];
+      const lastQuestionIndex = chatMessages.findIndex((msg) => msg.type === 'question' && msg.questionId === lastQuestion.id);
+      if (lastQuestionIndex !== -1) {
+        chatMessages.splice(lastQuestionIndex, 1);
+      }
+    }
+  });
 </script>
 
 <template>

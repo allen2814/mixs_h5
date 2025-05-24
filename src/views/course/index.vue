@@ -40,7 +40,7 @@
 <template>
   <div class="course-container">
     <img src="@/assets/images/course/courseTitle.jpg" alt="course" class="course-title" />
-    <Chat :questions="questions" :avatar="avatar" teacher-name="兔U课程老师" />
+    <Chat :questions="questions" :avatar="avatar" teacher-name="兔U课程老师" :disable-button-condition="() => false" />
     <img src="@/assets/images/course/courseContent2.jpg" alt="course" class="course-content" />
     <img src="@/assets/images/course/courseContent4.jpg" alt="course" class="course-content" />
     <img src="@/assets/images/course/courseFooter.jpg" alt="course" class="course-footer" />

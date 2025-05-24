@@ -2,6 +2,7 @@
   import { useRoute } from 'vue-router';
   import { getWeChatEnvironment } from '@/api';
   import avatar from '@/assets/images/course/avatar.png';
+  import Chat from '../course/component/Chat.vue';
 
   const questions = [
     {
@@ -26,14 +27,23 @@
   onMounted(async () => {
     await getWeChatEnvironment(route.query);
   });
-  const handleClick = () => {
-    window.location.href = 'https://work.weixin.qq.com/ca/cawcde6b8daf2c9093?customer_channel=8_tfpZYNbC';
+
+  // 添加按钮禁用条件函数
+  const disableButtonWhenAnswerA = (answers: Record<number, string>) => {
+    // 当第一个问题选择 'a' 时禁用按钮
+    return answers[1] === 'a';
   };
 </script>
 <template>
   <div class="copyright-container">
-    <img src="@/assets/images/copyright/copyright.jpg" alt="copyright" @click="handleClick" />
-    <Chat :questions="questions" :avatar="avatar" teacher-name="兔U课程老师" />
+    <img src="@/assets/images/copyright/copyright.jpg" alt="copyright" />
+    <Chat
+      :questions="questions"
+      :avatar="avatar"
+      teacher-name="蜜阅广播剧老师"
+      :disable-button-condition="disableButtonWhenAnswerA"
+      type-link="2"
+    />
   </div>
 </template>
 
