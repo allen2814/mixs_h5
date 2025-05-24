@@ -1,6 +1,22 @@
 <script setup name="CoursePage" lang="tsx">
   import { getWeChatWorkLink, submitWeChatWorkForm } from '@/api';
-  import { ref, reactive, onMounted, nextTick, computed } from 'vue';
+  import { ref, reactive, onMounted, nextTick, computed, PropType } from 'vue';
+
+  // 定义 props
+  const props = defineProps({
+    questions: {
+      type: Array as PropType<Question[]>,
+      required: true,
+    },
+    avatar: {
+      type: String,
+      required: true,
+    },
+    teacherName: {
+      type: String,
+      default: '课程老师',
+    },
+  });
 
   // 类型定义，提高可维护性
   type Question = {
@@ -17,65 +33,6 @@
     options?: Array<{ value: string; label: string }>;
     questionId?: number;
   };
-
-  // 定义所有问题和选项
-  const questions: Question[] = [
-    {
-      id: 1,
-      key: 'question_e',
-      question: '您的姓名是？请在下方输入框输入您的姓名',
-      type: 'input',
-    },
-    {
-      id: 2,
-      key: 'question_f',
-      question: '您的学习目的是？点击下方按钮即可',
-      type: 'select',
-      options: [
-        { value: 'a', label: 'A：兴趣爱好' },
-        { value: 'b', label: 'B：0基础发展副业' },
-        { value: 'c', label: 'C：有基础进阶提升副业写作技巧' },
-      ],
-    },
-    // {
-    //   id: 2,
-    //   key: 'question_b',
-    //   question: '您的性别是？',
-    //   options: [
-    //     { value: 'a', label: '男' },
-    //     { value: 'b', label: '女' },
-    //   ],
-    // },
-    // {
-    //   id: 3,
-    //   key: 'question_c',
-    //   question: '您平常喜欢的网文类型是？',
-    //   options: [
-    //     { value: 'a', label: '言情' },
-    //     { value: 'b', label: '纯爱' },
-    //     { value: 'c', label: '年代' },
-    //     { value: 'd', label: '悬疑' },
-    //     { value: 'e', label: '影视原著' },
-    //     { value: 'f', label: '其他' },
-    //   ],
-    // },
-    // {
-    //   id: 4,
-    //   key: 'question_d',
-    //   question: '您的写作基础是？',
-    //   options: [
-    //     { value: 'a', label: '新手' },
-    //     { value: 'b', label: '有经验' },
-    //     { value: 'c', label: '已发表作品' },
-    //   ],
-    // },
-    {
-      id: 5,
-      key: '',
-      question: '已收到您的反馈，恭喜您获得免费申领活动名额，点击下方添加客服立即领取!',
-      options: [],
-    },
-  ];
 
   // 当前显示的问题索引
   const currentQuestionIndex = ref<number>(0);
@@ -102,13 +59,13 @@
     Object.assign(weWorkLink, res.data);
   };
 
-  // 初始化第一个问题
+  // 修改初始化逻辑，使用传入的 questions
   onMounted(() => {
     getWeWorkLink();
     setTimeout(() => {
       isShow.value = true;
       // 添加第一个问题到聊天记录
-      addQuestionToChat(questions[0]);
+      addQuestionToChat(props.questions[0]);
     }, 500);
   });
 
@@ -207,14 +164,14 @@
 
   // 抽取显示下一个问题的逻辑到独立函数
   const handleNextQuestion = () => {
-    if (currentQuestionIndex.value < questions.length - 1) {
+    if (currentQuestionIndex.value < props.questions.length - 1) {
       currentQuestionIndex.value++;
       setTimeout(() => {
         // 检查下一个问题是否已添加
-        const nextQuestionId = questions[currentQuestionIndex.value].id;
+        const nextQuestionId = props.questions[currentQuestionIndex.value].id;
         const nextQuestionAdded = chatMessages.some((msg) => msg.type === 'question' && msg.questionId === nextQuestionId);
         if (!nextQuestionAdded) {
-          addQuestionToChat(questions[currentQuestionIndex.value]);
+          addQuestionToChat(props.questions[currentQuestionIndex.value]);
         }
       }, 300);
     }
@@ -224,7 +181,7 @@
   const allQuestionsAnswered = computed(() => {
     // 检查是否所有必答问题都已回答
     // 这里我们排除最后一个问题，因为它看起来是提示信息而不是需要回答的问题
-    const requiredQuestions = questions.slice(0, questions.length - 1);
+    const requiredQuestions = props.questions.slice(0, props.questions.length - 1);
     return requiredQuestions.every((q) => questionAnswers[q.id] !== undefined);
   });
 
@@ -239,7 +196,7 @@
 
     // 遍历所有问题答案，提取key和value
     Object.entries(questionAnswers).forEach(([questionId, answer]) => {
-      const question = questions.find((q) => q.id === parseInt(questionId));
+      const question = props.questions.find((q) => q.id === parseInt(questionId));
       if (question && question.key) {
         formData[question.key] = answer;
       }
@@ -264,17 +221,17 @@
           <!-- 问题消息 -->
           <div v-if="message.type === 'question'" class="question-block">
             <div class="consultation-step-left">
-              <img src="@/assets/images/course/avatar.png" alt="兔U课程老师" />
+              <img :src="avatar" :alt="teacherName" />
               <div>
                 <div class="consultation-step-title">
-                  <span>兔U课程老师</span>
+                  <span>{{ teacherName }}</span>
                   <span>{{ message.content }}</span>
                 </div>
               </div>
             </div>
 
             <!-- 该问题对应的选项 -->
-            <div class="consultation-step-content">
+            <div class="consultation-step-content" v-if="!questionAnswers[message.questionId!]">
               <!-- 选择类型的问题 -->
               <template v-if="message.options">
                 <div
