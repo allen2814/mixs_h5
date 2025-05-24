@@ -248,14 +248,19 @@
         formData[question.key] = answer;
       }
     });
-    // const link = weWorkLink.link as string;
-    // window.location.href = link;
-    // 提交带有问题键值对的数据
-    await submitWeChatWorkForm({
-      ...formData,
-      ...(weWorkLink as any),
-      type: props.typeLink || undefined,
-    });
+    try {
+      // 提交带有问题键值对的数据
+      await submitWeChatWorkForm({
+        ...formData,
+        ...(weWorkLink as any),
+        type: props.typeLink || undefined,
+      });
+    } catch (error) {
+      console.error('提交失败:', error);
+    } finally {
+      const link = weWorkLink.link as string;
+      window.location.href = link;
+    }
   };
 
   // 添加一个 watch 来监听 allQuestionsAnswered 的变化
