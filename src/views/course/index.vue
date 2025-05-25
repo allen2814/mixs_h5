@@ -6,12 +6,12 @@
 
   // 定义问题列表
   const questions = [
-    {
-      id: 1,
-      key: 'question_e',
-      question: '您的姓名是？请在下方输入框输入您的姓名',
-      type: 'input',
-    },
+    // {
+    //   id: 1,
+    //   key: 'question_e',
+    //   question: '您的姓名是？请在下方输入框输入您的姓名',
+    //   type: 'input',
+    // },
     {
       id: 2,
       key: 'question_f',
