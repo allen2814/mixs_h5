@@ -39,7 +39,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       port: 8080,
       proxy: {
         '/api': {
-          target: 'http://manage.mixs.cn',
+          target: 'http://121.40.198.105:9507',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/api`), ''),

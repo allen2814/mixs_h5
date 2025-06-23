@@ -5,6 +5,14 @@ export const routes = [
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
+        path: '/story-course',
+        component: () => import('@/views/story-course/index.vue'),
+        meta: {
+          title: 'story-course',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/copyright',
         component: () => import('@/views/copyright/index.vue'),
         meta: {

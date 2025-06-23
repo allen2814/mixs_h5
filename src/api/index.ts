@@ -57,3 +57,11 @@ export function submitWeChatWorkForm(data) {
 export function getWeChatEnvironment(params) {
   return http.get('/admin/surrender/wechat_record', { params });
 }
+
+/**
+ * 获取故事课程详情
+ * @returns UseAxiosReturn
+ */
+export function getStoryCourse(id) {
+  return http.get(`/api/novel/content/detail/${id}`);
+}
