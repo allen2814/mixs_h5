@@ -63,5 +63,5 @@ export function getWeChatEnvironment(params) {
  * @returns UseAxiosReturn
  */
 export function getStoryCourse(id) {
-  return http.get(`/api/novel/content/detail/${id}`);
+  return http.get(`/novel/content/detail/${id}`);
 }

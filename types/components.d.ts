@@ -7,26 +7,25 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    BasicModal: typeof import('./../src/components/Modal/src/BasicModal.vue')['default']
-    NutAvatar: (typeof import('@nutui/nutui'))['Avatar']
-    NutButton: (typeof import('@nutui/nutui'))['Button']
-    NutCard: (typeof import('@nutui/nutui'))['Card']
-    NutForm: (typeof import('@nutui/nutui'))['Form']
-    NutFormItem: (typeof import('@nutui/nutui'))['FormItem']
-    NutGrid: (typeof import('@nutui/nutui'))['Grid']
-    NutGridItem: (typeof import('@nutui/nutui'))['GridItem']
-    NutSwiper: (typeof import('@nutui/nutui'))['Swiper']
-    NutSwiperItem: (typeof import('@nutui/nutui'))['SwiperItem']
-    NutTabbar: typeof import('@nutui/nutui')['Tabbar']
-    NutTabbarItem: typeof import('@nutui/nutui')['TabbarItem']
-    RouterLink: typeof import('vue-router')['RouterLink']
-    RouterView: typeof import('vue-router')['RouterView']
-    VanButton: typeof import('vant/es')['Button']
-    VanDialog: (typeof import('vant/es'))['Dialog']
-    VanField: (typeof import('vant/es'))['Field']
-    VanLoading: (typeof import('vant/es'))['Loading']
-    VanNavBar: typeof import('vant/es')['NavBar']
-    VarButton: (typeof import('@varlet/ui'))['_ButtonComponent']
-    VarSpace: (typeof import('@varlet/ui'))['_SpaceComponent']
+    BasicModal: (typeof import('./../src/components/Modal/src/BasicModal.vue'))['default'];
+    NutAvatar: (typeof import('@nutui/nutui'))['Avatar'];
+    NutButton: (typeof import('@nutui/nutui'))['Button'];
+    NutCard: (typeof import('@nutui/nutui'))['Card'];
+    NutForm: (typeof import('@nutui/nutui'))['Form'];
+    NutFormItem: (typeof import('@nutui/nutui'))['FormItem'];
+    NutGrid: (typeof import('@nutui/nutui'))['Grid'];
+    NutGridItem: (typeof import('@nutui/nutui'))['GridItem'];
+    NutSwiper: (typeof import('@nutui/nutui'))['Swiper'];
+    NutSwiperItem: (typeof import('@nutui/nutui'))['SwiperItem'];
+    NutTabbar: (typeof import('@nutui/nutui'))['Tabbar'];
+    NutTabbarItem: (typeof import('@nutui/nutui'))['TabbarItem'];
+    RouterLink: (typeof import('vue-router'))['RouterLink'];
+    RouterView: (typeof import('vue-router'))['RouterView'];
+    VanButton: (typeof import('vant/es'))['Button'];
+    VanDialog: (typeof import('vant/es'))['Dialog'];
+    VanField: (typeof import('vant/es'))['Field'];
+    VanNavBar: (typeof import('vant/es'))['NavBar'];
+    VarButton: (typeof import('@varlet/ui'))['_ButtonComponent'];
+    VarSpace: (typeof import('@varlet/ui'))['_SpaceComponent'];
   }
 }
