@@ -71,7 +71,7 @@ export function getStoryCourse(id) {
  * @returns UseAxiosReturn
  */
 export function getGoldenRabbitAwardStatus(params) {
-  return http.get('/v1/web/golden_turnip/can_receive', { params });
+  return http.get('/app/v1/web/golden_turnip/can_receive', { params });
 }
 
 /**
@@ -79,5 +79,5 @@ export function getGoldenRabbitAwardStatus(params) {
  * @returns UseAxiosReturn
  */
 export function receiveGoldenRabbitAward(data) {
-  return http.post('/v1/web/golden_turnip/receive', data);
+  return http.post('/app/v1/web/golden_turnip/receive', data);
 }
