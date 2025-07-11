@@ -1,7 +1,7 @@
 <script lang="ts" setup name="HomePage">
   import { codePost, phoneGet } from '@/api';
   import { codeRegex, phoneRegex } from '@/utils/regx';
-  import { goToApp } from '@/utils/toApp';
+  import { toApp } from '@/utils/toApp';
 
   const submitData = reactive({
     phone: '',
@@ -35,7 +35,7 @@
   };
   const toastClick = () => {
     if (errorToApp.value) {
-      goToApp();
+      toApp();
     }
     show.value = false;
   };
@@ -65,7 +65,7 @@
       <van-field class="input" v-model="submitData.code" name="code" placeholder="请输入您的兑换码" />
       <van-button class="button" block @click="submit">立即兑换</van-button>
     </div>
-    <img class="toapp" @click="goToApp" src="@/assets/images/redeem-code/code-toapp.webp" alt="去听剧" />
+    <img class="toapp" @click="toApp" src="@/assets/images/redeem-code/code-toapp.webp" alt="去听剧" />
   </div>
   <van-dialog
     v-model:show="show"

@@ -1,5 +1,6 @@
 <script setup name="CopyrightPage" lang="tsx">
   import { getStoryCourse } from '@/api';
+  import { toApp } from '@/utils/toApp';
 
   const route = useRoute();
   const id = route.query.id;
@@ -8,9 +9,6 @@
     const res = await getStoryCourse(id);
     data.value = res?.data;
   });
-  const goToApp = () => {
-    window.location.href = data?.value?.url;
-  };
 </script>
 <template>
   <div class="story-course-container">
@@ -30,7 +28,7 @@
     <div class="story-course-footer">
       <div class="story-course-footer-shadow"></div>
       <div class="story-course-footer-title"> -- 剩余内容为APP专享，下载APP后阅读全文 -- </div>
-      <van-button round type="success" @click="goToApp">立即下载</van-button>
+      <van-button round type="success" @click="toApp(data?.url)">立即下载</van-button>
     </div>
   </div>
 </template>
@@ -38,7 +36,8 @@
 <style lang="scss" scoped>
   .story-course-container {
     min-height: 100%;
-    padding: 16px;
+    padding: 62px 16px;
+    padding-bottom: 82px;
     background: #f6f6f6;
     font-weight: 400;
 
