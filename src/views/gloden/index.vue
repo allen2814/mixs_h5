@@ -8,13 +8,13 @@
 
   const route = useRoute();
   onMounted(async () => {
-    const res = await getGoldenRabbitAwardStatus(route.query);
+    const res = await getGoldenRabbitAwardStatus({ userId: route.query?.user_id as string });
     isAlready.value = res.data.code;
   });
 
   const handleClick = async () => {
     const formData = new FormData();
-    formData.append('userId', route.query.userId as string);
+    formData.append('userId', route.query?.user_id as string);
     if (!isAlready.value) {
       // @ts-ignore
       window.navigateToPage('/recharge', {});
