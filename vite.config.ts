@@ -39,10 +39,15 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       port: 8080,
       proxy: {
         '/api': {
-          target: 'http://121.40.198.105:9507',
+          target: 'https://bunnydev.zuidie.net',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
+        },
+        '/v1': {
+          target: 'https://bunnydev.zuidie.net',
+          changeOrigin: true,
+          ws: true,
         },
       },
     },

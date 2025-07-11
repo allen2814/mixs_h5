@@ -1,5 +1,6 @@
 import { createFetch } from '@vueuse/core';
 import { showNotify } from 'vant';
+import 'vant/es/notify/style';
 
 const useFetchApi = createFetch({
   baseUrl: '',

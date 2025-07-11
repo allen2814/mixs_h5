@@ -65,3 +65,19 @@ export function getWeChatEnvironment(params) {
 export function getStoryCourse(id) {
   return http.get(`/basic-api/novel/content/detail/${id}`);
 }
+
+/**
+ * 获取金兔奖活动状态
+ * @returns UseAxiosReturn
+ */
+export function getGoldenRabbitAwardStatus(params) {
+  return http.get('/v1/web/golden_turnip/can_receive', { params });
+}
+
+/**
+ * 领取金兔奖
+ * @returns UseAxiosReturn
+ */
+export function receiveGoldenRabbitAward(data) {
+  return http.post('/v1/web/golden_turnip/receive', data);
+}
