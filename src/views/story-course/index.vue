@@ -67,6 +67,10 @@
 
       .story-course-content-text {
         font-size: 16px;
+        letter-spacing: 1px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        word-spacing: 2px;
       }
     }
 
