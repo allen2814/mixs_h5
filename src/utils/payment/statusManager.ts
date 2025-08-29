@@ -24,17 +24,14 @@ export class PaymentStatusManager {
         attempts++;
         const result = await queryPaymentStatus(orderId);
         if (result.data?.status === 'paid') {
-          // 支付成功
           this.stopPolling(orderId);
           callback.onSuccess?.(orderId);
           showToast('支付成功！');
         } else if (result.data?.status === 'failed') {
-          // 支付失败
           this.stopPolling(orderId);
           callback.onFailed?.(orderId, '支付失败');
           showToast('支付失败，请重试');
         } else if (attempts >= maxAttempts) {
-          // 超时
           this.stopPolling(orderId);
           callback.onTimeout?.(orderId);
           showToast('支付超时，请检查支付状态');

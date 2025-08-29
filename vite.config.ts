@@ -51,7 +51,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           ws: true,
         },
         '/v1': {
-          target: 'http://dev.bunnyweb.zuidie.net',
+          target: 'http://dev.bunnyweb.nmread.cn',
           changeOrigin: true,
           ws: true,
         },
@@ -62,7 +62,6 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       minify: 'terser',
       terserOptions: {
         compress: {
-          //生产环境时移除console
           drop_console: true,
           drop_debugger: true,
         },

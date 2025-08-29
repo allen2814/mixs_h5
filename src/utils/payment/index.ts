@@ -85,9 +85,7 @@ export class PaymentService {
       const domainCheck = WechatDomainChecker.checkDomainConfig();
       if (!domainCheck.isValid) {
         console.warn('微信支付域名配置检查:', domainCheck);
-        // 继续执行，但记录警告
       }
-      // 调用微信支付接口
       const response = await wxpayPayment({ activityId: orderData.activityId });
       if (!response.data) {
         throw new Error('微信支付接口返回数据异常');
@@ -117,16 +115,13 @@ export class PaymentService {
    */
   private static async handleAlipayH5Pay(orderData: PaymentOrderData): Promise<PaymentResult> {
     try {
-      // 调用支付宝支付接口
       const response = await alipayPayment({ activityId: orderData.activityId });
-
       if (!response.data) {
         throw new Error('支付宝支付接口返回数据异常');
       }
       const payData = response.data;
-      // H5支付场景，直接使用支付URL跳转
-      if (payData.payUrl) {
-        return await this.redirectToAlipayH5Pay(payData.payUrl, payData.outTradeNo);
+      if (payData.aliPayUrl) {
+        return await this.redirectToAlipayH5Pay(payData.aliPayUrl, payData.outTradeNo);
       } else {
         throw new Error('支付宝H5支付参数获取失败');
       }
@@ -167,10 +162,10 @@ export class PaymentService {
    */
   private static async redirectToAlipayH5Pay(payUrl: string, outTradeNo?: string): Promise<PaymentResult> {
     try {
-      // 在APP内嵌套H5场景下，使用location.href跳转
-      // 这样可以确保在APP的WebView中正常打开支付页面
-      window.location.href = payUrl;
-
+      const isConfirm = confirm('即将打开支付宝支付完成付款');
+      if (isConfirm) {
+        window.location.href = payUrl;
+      }
       return {
         success: true,
         message: '正在跳转到支付宝支付...',
@@ -206,7 +201,6 @@ export class PaymentService {
         if (result.data?.status === 'paid') {
           return true;
         }
-
         // 等待2秒后再次检查
         await new Promise((resolve) => setTimeout(resolve, 2000));
       } catch (error) {
@@ -222,7 +216,6 @@ export class PaymentService {
   static showPaymentResult(result: PaymentResult) {
     if (result.success) {
       showDialog({
-        title: '支付成功',
         message: result.message,
         confirmButtonText: '确定',
       });

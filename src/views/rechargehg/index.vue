@@ -17,13 +17,12 @@
   const orderInfo = ref({
     productId: 'gift_box_2025',
     productName: '纪念礼盒',
-    productDesc: '赠送SVIP会员 + 金萝卜',
+    productDesc: '赠送SVIP会员*365天 + 金萝卜*20250个',
     price: 2025,
-    orderNo: 'ORDER123456789',
   });
 
   // 日志数据
-  const logData = ref([]);
+  const logData = ref<any[]>([]);
 
   const paymentMethods = ref([
     {
