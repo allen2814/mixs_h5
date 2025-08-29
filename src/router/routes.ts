@@ -5,6 +5,14 @@ export const routes = [
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
+        path: '/rechargehg',
+        component: () => import('@/views/rechargehg/index.vue'),
+        meta: {
+          title: 'rechargehg',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/courseone',
         component: () => import('@/views/courseone/index.vue'),
         meta: {
@@ -105,6 +113,22 @@ export const routes = [
         component: () => import('@/views/demo/index.vue'),
         meta: {
           title: 'tabbar.demo',
+          keepAlive: true,
+        },
+      },
+      {
+        path: 'payment-debug',
+        component: () => import('@/views/payment-debug/index.vue'),
+        meta: {
+          title: '支付调试',
+          keepAlive: true,
+        },
+      },
+      {
+        path: 'domain-check',
+        component: () => import('@/views/payment-debug/domain-check.vue'),
+        meta: {
+          title: '域名配置检查',
           keepAlive: true,
         },
       },

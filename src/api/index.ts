@@ -81,3 +81,52 @@ export function getGoldenRabbitAwardStatus(params) {
 export function receiveGoldenRabbitAward(data) {
   return http.post('/app/v1/web/golden_turnip/receive', data);
 }
+
+// 支付相关接口
+/**
+ * 支付宝支付
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function alipayPayment(data: { activityId: string }) {
+  const formData = new FormData();
+  formData.append('activityId', data.activityId);
+  return http.post('/v1/activity/payment/alipay', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+}
+
+/**
+ * 微信支付
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function wxpayPayment(data: { activityId: string }) {
+  const formData = new FormData();
+  formData.append('activityId', data.activityId);
+
+  return http.post('/v1/activity/payment/wxpay', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+}
+
+/**
+ * 查询支付状态
+ * @param orderId 订单ID
+ * @returns UseAxiosReturn
+ */
+export function queryPaymentStatus(orderId: string) {
+  return http.get(`/v1/activity/payment/status/${orderId}`);
+}
+
+/**
+ * 获取支付日志
+ * @returns UseAxiosReturn
+ */
+export function getLogData(params: { activityId: string }) {
+  return http.get('/v1/activity/payment/list', { params });
+}

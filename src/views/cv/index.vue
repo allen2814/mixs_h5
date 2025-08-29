@@ -98,7 +98,7 @@
         cvData.value = res.data;
       }
     } catch (error) {
-      console.log('获取CV数据失败:', error);
+      console.error('获取CV数据失败:', error);
     }
   };
 

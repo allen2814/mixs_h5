@@ -25,6 +25,9 @@ export const useUserStore = defineStore({
     setInfo(info: any) {
       this.info = info ? info : '';
     },
+    setToken(token: string) {
+      this.token = token;
+    },
     login() {
       return new Promise((resolve) => {
         loginPassword().then((res) => {

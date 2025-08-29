@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { showToast } from 'vant';
+import { useUserStore } from '@/store/modules/user';
 
 const service: AxiosInstance = axios.create({
   withCredentials: false,
@@ -8,6 +9,10 @@ const service: AxiosInstance = axios.create({
 
 service.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
+    const userStore = useUserStore();
+    if (userStore.token) {
+      config.headers.Authorization = userStore.token;
+    }
     return config;
   },
   (error: AxiosError) => {
@@ -25,7 +30,6 @@ service.interceptors.response.use(
     }
   },
   (error: AxiosError) => {
-    console.log('err' + error);
     showToast(error.message);
     return Promise.reject(error.message);
   },
