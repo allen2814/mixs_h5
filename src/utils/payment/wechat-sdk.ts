@@ -61,12 +61,16 @@ export class WechatSDK {
 
       // 监听WeixinJSBridge准备就绪
       if (document.addEventListener) {
-        document.addEventListener('WeixinJSBridgeReady', () => {
-          if (!resolved) {
-            resolved = true;
-            resolve();
-          }
-        }, false);
+        document.addEventListener(
+          'WeixinJSBridgeReady',
+          () => {
+            if (!resolved) {
+              resolved = true;
+              resolve();
+            }
+          },
+          false,
+        );
       }
 
       // 定期检查
@@ -159,7 +163,7 @@ export class WechatSDK {
       (window as any).WeixinJSBridge = {
         invoke: (api: string, params: any, callback: (res: any) => void) => {
           console.log('模拟WeixinJSBridge调用:', api, params);
-          
+
           // 模拟支付成功
           setTimeout(() => {
             callback({

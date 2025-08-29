@@ -11,8 +11,9 @@ export interface PaymentOrderData {
 export interface PaymentResult {
   success: boolean;
   message: string;
-  orderId?: string;
+  outTradeNo?: string;
   paymentUrl?: string;
+  appId?: string;
 }
 
 export class PaymentService {
@@ -86,28 +87,21 @@ export class PaymentService {
         console.warn('微信支付域名配置检查:', domainCheck);
         // 继续执行，但记录警告
       }
-
       // 调用微信支付接口
       const response = await wxpayPayment({ activityId: orderData.activityId });
-
       if (!response.data) {
         throw new Error('微信支付接口返回数据异常');
       }
-
       const payData = response.data;
-
-      // H5支付场景，直接使用支付URL跳转
-      if (payData.payUrl) {
-        return await this.redirectToWechatH5Pay(payData.payUrl, payData.orderId);
+      if (payData.unifiedOrder.mweb_url) {
+        return await this.redirectToWechatH5Pay(payData.unifiedOrder.mweb_url, payData.outTradeNo);
       } else {
-        // 如果获取不到支付URL，可能是域名配置问题
         const envInfo = WechatDomainChecker.checkPaymentEnvironment();
         console.error('微信H5支付参数获取失败，环境信息:', envInfo);
         console.error('域名配置检查:', domainCheck);
         throw new Error('微信H5支付参数获取失败，请检查域名配置');
       }
     } catch (error: any) {
-      // 如果是网络错误或接口错误，提供更友好的提示
       if (error.message.includes('Network Error') || error.message.includes('timeout')) {
         throw new Error('网络连接失败，请检查网络后重试');
       } else if (error.message.includes('401') || error.message.includes('403')) {
@@ -129,12 +123,10 @@ export class PaymentService {
       if (!response.data) {
         throw new Error('支付宝支付接口返回数据异常');
       }
-
       const payData = response.data;
-
       // H5支付场景，直接使用支付URL跳转
       if (payData.payUrl) {
-        return await this.redirectToAlipayH5Pay(payData.payUrl, payData.orderId);
+        return await this.redirectToAlipayH5Pay(payData.payUrl, payData.outTradeNo);
       } else {
         throw new Error('支付宝H5支付参数获取失败');
       }
@@ -153,17 +145,17 @@ export class PaymentService {
   /**
    * 跳转到微信H5支付页面
    */
-  private static async redirectToWechatH5Pay(payUrl: string, orderId?: string): Promise<PaymentResult> {
+  private static async redirectToWechatH5Pay(payUrl: string, outTradeNo?: string): Promise<PaymentResult> {
     try {
-      // 在APP内嵌套H5场景下，使用location.href跳转
-      // 这样可以确保在APP的WebView中正常打开支付页面
-      window.location.href = payUrl;
-
+      const isConfirm = confirm('即将打开微信支付完成付款');
+      if (isConfirm) {
+        window.location.href = payUrl;
+      }
       return {
         success: true,
         message: '正在跳转到微信支付...',
         paymentUrl: payUrl,
-        orderId: orderId,
+        outTradeNo: outTradeNo,
       };
     } catch (error: any) {
       throw new Error('跳转微信支付页面失败');
@@ -173,7 +165,7 @@ export class PaymentService {
   /**
    * 跳转到支付宝H5支付页面
    */
-  private static async redirectToAlipayH5Pay(payUrl: string, orderId?: string): Promise<PaymentResult> {
+  private static async redirectToAlipayH5Pay(payUrl: string, outTradeNo?: string): Promise<PaymentResult> {
     try {
       // 在APP内嵌套H5场景下，使用location.href跳转
       // 这样可以确保在APP的WebView中正常打开支付页面
@@ -183,7 +175,7 @@ export class PaymentService {
         success: true,
         message: '正在跳转到支付宝支付...',
         paymentUrl: payUrl,
-        orderId: orderId,
+        outTradeNo: outTradeNo,
       };
     } catch (error: any) {
       throw new Error('跳转支付宝支付页面失败');

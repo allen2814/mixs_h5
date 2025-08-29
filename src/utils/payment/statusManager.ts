@@ -23,7 +23,6 @@ export class PaymentStatusManager {
       try {
         attempts++;
         const result = await queryPaymentStatus(orderId);
-
         if (result.data?.status === 'paid') {
           // 支付成功
           this.stopPolling(orderId);

@@ -23,26 +23,7 @@
   });
 
   // 日志数据
-  const logData = ref([
-    {
-      uid: '666666',
-      orderNo: 'AAAAAAAAAAAAA66666',
-      date: '2025.02.01-14:20',
-      amount: 2025,
-    },
-    {
-      uid: '666666',
-      orderNo: 'AAAAAAAAAAAAA66667',
-      date: '2025.02.01-13:15',
-      amount: 2025,
-    },
-    {
-      uid: '666666',
-      orderNo: 'AAAAAAAAAAAAA66668',
-      date: '2025.02.01-12:30',
-      amount: 2025,
-    },
-  ]);
+  const logData = ref([]);
 
   const paymentMethods = ref([
     {
@@ -87,7 +68,7 @@
     const activityId = route.query.activityId as string;
     const res = await getLogData({ activityId: activityId });
     wechatId.value = res.data.wechatId;
-    // logData.value = res.data;
+    logData.value = res.data;
   };
 
   onMounted(() => {
@@ -162,38 +143,34 @@
       // 调试FormData格式
       const formData = new FormData();
       formData.append('activityId', activityId);
-
       // 调用支付服务
       const result = await PaymentService.processPayment(paymentData);
-
       if (result.success) {
         // 显示支付结果
         PaymentService.showPaymentResult(result);
-
         // 如果有订单ID，开始轮询支付状态
-        if (result.orderId) {
-          console.log('开始轮询支付状态，订单ID:', result.orderId);
-          PaymentService.startPaymentStatusPolling(result.orderId, {
-            onSuccess: (orderId) => {
-              showPaymentModal.value = false;
-              // 可以在这里添加支付成功后的业务逻辑
-              console.log('支付成功，订单ID:', orderId);
-            },
-            onFailed: (orderId, reason) => {
-              console.log('支付失败，订单ID:', orderId, '原因:', reason);
-            },
-            onTimeout: (orderId) => {
-              console.log('支付超时，订单ID:', orderId);
-            },
-          });
-        } else if (result.paymentUrl) {
-          // 如果跳转到外部支付页面，显示提示
-          console.log('跳转到支付页面:', result.paymentUrl);
-          showToast('请在支付页面完成支付');
-          showPaymentModal.value = false;
-        } else {
-          console.log('支付成功但无订单ID和支付URL');
-        }
+        // if (result.outTradeNo) {
+        //   PaymentService.startPaymentStatusPolling(result.outTradeNo, {
+        //     onSuccess: (orderId) => {
+        //       showPaymentModal.value = false;
+        //       // 可以在这里添加支付成功后的业务逻辑
+        //       console.log('支付成功，订单ID:', orderId);
+        //     },
+        //     onFailed: (orderId, reason) => {
+        //       console.log('支付失败，订单ID:', orderId, '原因:', reason);
+        //     },
+        //     onTimeout: (orderId) => {
+        //       console.log('支付超时，订单ID:', orderId);
+        //     },
+        //   });
+        // } else if (result.paymentUrl) {
+        //   // 如果跳转到外部支付页面，显示提示
+        //   console.log('跳转到支付页面:', result.paymentUrl);
+        //   showToast('请在支付页面完成支付');
+        //   showPaymentModal.value = false;
+        // } else {
+        //   console.log('支付成功但无订单ID和支付URL');
+        // }
       } else {
         console.log('支付失败:', result.message);
         showToast(result.message);
@@ -293,7 +270,7 @@
     </van-popup>
 
     <!-- 日志弹窗 -->
-    <van-popup v-model:show="showLogModal" position="bottom" round :style="{ height: '70%' }">
+    <van-popup v-model:show="showLogModal" position="bottom" round :style="{ height: '50%' }">
       <div class="log-container">
         <div class="log-header">
           <div class="log-title">购买记录</div>
@@ -302,20 +279,23 @@
           </div>
         </div>
 
-        <div class="log-content">
+        <div class="log-content" v-if="logData.length > 0">
           <div v-for="(log, index) in logData" :key="index" class="log-item">
             <div class="log-item-header">
-              <div class="log-uid">UID: {{ log.uid }}</div>
-              <div class="log-order">订单号: {{ log.orderNo }}</div>
+              <div class="log-uid">UID: {{ log?.uid }}</div>
+              <div class="log-order">订单号: {{ log?.orderNo }}</div>
             </div>
             <div class="log-item-body">
-              <div class="log-date">{{ log.date }}</div>
-              <div class="log-amount">¥{{ log.amount }}</div>
+              <div class="log-date">{{ log?.date }}</div>
+              <div class="log-amount">¥{{ log?.amount }}</div>
             </div>
             <div class="log-item-footer">
               <van-button type="primary" size="small" round class="add-service-btn" @click="handleAddService">添加客服</van-button>
             </div>
           </div>
+        </div>
+        <div v-else class="empty-log">
+          <van-empty image="search" description="暂无购买记录" class="empty-content" />
         </div>
       </div>
     </van-popup>
@@ -728,6 +708,30 @@
           background: #06ad56;
           transform: translateY(-1px);
         }
+      }
+    }
+  }
+
+  .empty-log {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    padding: 40px 20px;
+
+    .empty-content {
+      text-align: center;
+
+      :deep(.van-empty__image) {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 16px;
+      }
+
+      :deep(.van-empty__description) {
+        font-size: 16px;
+        color: #999;
+        margin-top: 12px;
       }
     }
   }
