@@ -43,14 +43,14 @@
       selected: false,
       disabled: false,
     },
-    {
-      id: 'other',
-      name: '其他支付方式',
-      desc: '暂不支持',
-      icon: 'O',
-      selected: false,
-      disabled: true,
-    },
+    // {
+    //   id: 'other',
+    //   name: '其他支付方式',
+    //   desc: '暂不支持',
+    //   icon: 'O',
+    //   selected: false,
+    //   disabled: true,
+    // },
   ]);
 
   const handleScroll = () => {
@@ -520,7 +520,7 @@
   }
 
   .payment-section {
-    padding: 24px;
+    padding: 0px 24px 120px 24px;
 
     .payment-title {
       position: relative;
