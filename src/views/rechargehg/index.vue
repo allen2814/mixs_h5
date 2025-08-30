@@ -4,7 +4,7 @@
   import { showToast } from 'vant';
   import { PaymentService, type PaymentOrderData } from '@/utils/payment';
   import { getLogData } from '@/api';
-  import dayjs from 'dayjs';
+  import { formatPayTime } from '@/utils/format';
 
   const route = useRoute();
 
@@ -307,7 +307,7 @@
               <div class="log-order">订单号: {{ log?.sn }}</div>
             </div>
             <div class="log-item-body">
-              <div class="log-date">{{ dayjs(log?.pay_time).format('YYYY-MM-DD HH:mm:ss') }}</div>
+              <div class="log-date">{{ formatPayTime(log?.pay_time) }}</div>
               <div class="log-amount">¥{{ log?.pay_money }}</div>
             </div>
             <div class="log-item-footer">
@@ -726,17 +726,24 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
 
       .log-uid {
         color: #666;
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 500;
+        flex-shrink: 0;
+        margin-right: 8px;
       }
 
       .log-order {
         color: #666;
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 500;
+        flex-shrink: 0;
+        text-overflow: ellipsis;
+        overflow: hidden;
       }
     }
 
