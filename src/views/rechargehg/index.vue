@@ -4,12 +4,14 @@
   import { showToast } from 'vant';
   import { PaymentService, type PaymentOrderData } from '@/utils/payment';
   import { getLogData } from '@/api';
+  import dayjs from 'dayjs';
 
   const route = useRoute();
 
   const isShowButton = ref(false);
   const showPaymentModal = ref(false);
   const showLogModal = ref(false);
+  const showServiceModal = ref(false);
   const paying = ref(false);
   const selectedMethod = ref('wechat');
   const wechatId = ref('');
@@ -67,7 +69,7 @@
     const activityId = route.query.activityId as string;
     const res = await getLogData({ activityId: activityId });
     wechatId.value = res.data.wechatId;
-    logData.value = res.data;
+    logData.value = res.data?.data;
   };
 
   onMounted(() => {
@@ -196,7 +198,27 @@
   };
 
   const handleAddService = () => {
-    console.log(wechatId.value, 'wechatId');
+    showServiceModal.value = true;
+  };
+
+  const copyWechatId = async () => {
+    if (!wechatId.value) {
+      showToast('暂无客服信息');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(wechatId.value);
+      showToast('微信号已复制到剪贴板');
+    } catch (error) {
+      // 降级方案：使用传统方法复制
+      const textArea = document.createElement('textarea');
+      textArea.value = wechatId.value;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      showToast('微信号已复制到剪贴板');
+    }
   };
 </script>
 
@@ -279,14 +301,14 @@
         </div>
 
         <div class="log-content" v-if="logData.length > 0">
-          <div v-for="(log, index) in logData" :key="index" class="log-item">
+          <div v-for="log in logData" :key="log?.sn" class="log-item">
             <div class="log-item-header">
               <div class="log-uid">UID: {{ log?.uid }}</div>
-              <div class="log-order">订单号: {{ log?.orderNo }}</div>
+              <div class="log-order">订单号: {{ log?.sn }}</div>
             </div>
             <div class="log-item-body">
-              <div class="log-date">{{ log?.date }}</div>
-              <div class="log-amount">¥{{ log?.amount }}</div>
+              <div class="log-date">{{ dayjs(log?.pay_time).format('YYYY-MM-DD HH:mm:ss') }}</div>
+              <div class="log-amount">¥{{ log?.pay_money }}</div>
             </div>
             <div class="log-item-footer">
               <van-button type="primary" size="small" round class="add-service-btn" @click="handleAddService">添加客服</van-button>
@@ -298,14 +320,70 @@
         </div>
       </div>
     </van-popup>
+
+    <!-- 客服弹窗 -->
+    <van-popup v-model:show="showServiceModal" round :style="{ width: '85%', maxWidth: '300px' }">
+      <div class="service-container">
+        <div class="service-header">
+          <div class="service-icon">
+            <van-icon name="service-o" size="24" />
+          </div>
+          <div class="service-title">专属客服</div>
+        </div>
+
+        <div class="service-content">
+          <div class="wechat-section">
+            <div class="wechat-id">{{ wechatId || '暂无客服信息' }}</div>
+            <div class="copy-btn" @click="copyWechatId">
+              <van-icon name="copy-o" size="14" />
+              <span>复制微信号</span>
+            </div>
+          </div>
+
+          <div class="service-tips">
+            <div class="tip-item">
+              <van-icon name="success" size="12" color="#07c160" />
+              <span>7×24小时在线服务</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-footer">
+          <van-button round block type="primary" @click="showServiceModal = false">我知道了</van-button>
+        </div>
+      </div>
+    </van-popup>
   </div>
 </template>
 
 <style lang="scss" scoped>
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+    }
+  }
+
   .rechargehg-container {
+    position: relative;
     width: 100%;
     padding-bottom: 10px;
-    position: relative;
 
     .bg {
       width: 100%;
@@ -319,10 +397,10 @@
     }
 
     .button {
-      width: 90%;
       position: fixed;
       bottom: 10px;
       left: 50%;
+      width: 90%;
       transform: translateX(-50%);
     }
 
@@ -336,10 +414,10 @@
 
   // 支付弹窗样式 - 高端设计
   .payment-container {
-    padding: 0;
     height: 100%;
+    padding: 0;
     overflow-y: auto;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   }
 
   .header {
@@ -347,10 +425,10 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px;
-    background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
-    color: white;
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
+    box-shadow: 0 4px 20px rgb(102 126 234 / 30%);
+    color: white;
 
     .page-title {
       font-size: 20px;
@@ -359,97 +437,97 @@
     }
 
     .close-btn {
+      transition: all 0.3s ease;
+      color: rgb(255 255 255 / 90%);
       font-size: 20px;
       cursor: pointer;
-      color: rgba(255, 255, 255, 0.9);
-      transition: all 0.3s ease;
 
       &:hover {
-        color: white;
         transform: scale(1.1);
+        color: white;
       }
     }
   }
 
   .content-card {
-    background: white;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
     overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 32px rgb(0 0 0 / 8%);
   }
 
   .product-info {
     display: flex;
     align-items: center;
-    padding: 24px 24px 16px 24px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 24px 24px 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
 
     .product-image {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      margin-right: 16px;
-      background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 72px;
+      height: 72px;
+      margin-right: 16px;
+      border-radius: 16px;
+      background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
+      box-shadow: 0 4px 16px rgb(255 107 107 / 30%);
       color: white;
-      box-shadow: 0 4px 16px rgba(255, 107, 107, 0.3);
     }
 
     .product-details {
       flex: 1;
 
       .product-title {
-        font-size: 18px;
-        font-weight: 600;
         margin-bottom: 6px;
         color: #2c3e50;
+        font-size: 18px;
+        font-weight: 600;
       }
 
       .product-desc {
-        font-size: 14px;
         color: #7f8c8d;
+        font-size: 14px;
         line-height: 1.4;
       }
     }
 
     .quantity {
+      margin-left: 12px;
+      color: #7f8c8d;
       font-size: 16px;
       font-weight: 500;
-      color: #7f8c8d;
-      margin-left: 12px;
     }
   }
 
   .price-row {
     display: flex;
     justify-content: flex-end;
-    padding: 0 24px 24px 24px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 0 24px 24px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
 
     .price {
+      color: #e74c3c;
       font-size: 24px;
       font-weight: 700;
-      color: #e74c3c;
-      text-shadow: 0 2px 4px rgba(231, 76, 60, 0.1);
+      text-shadow: 0 2px 4px rgb(231 76 60 / 10%);
     }
   }
 
   .divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, #e0e6ed 50%, transparent 100%);
     margin: 0 24px;
+    background: linear-gradient(90deg, transparent 0%, #e0e6ed 50%, transparent 100%);
   }
 
   .payment-section {
     padding: 24px;
 
     .payment-title {
-      font-size: 16px;
-      font-weight: 600;
+      position: relative;
       margin-bottom: 20px;
       color: #2c3e50;
-      position: relative;
+      font-size: 16px;
+      font-weight: 600;
 
       &::after {
         content: '';
@@ -458,8 +536,8 @@
         left: 0;
         width: 40px;
         height: 3px;
-        background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
         border-radius: 2px;
+        background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
       }
     }
 
@@ -467,38 +545,38 @@
       display: flex;
       align-items: center;
       padding: 16px 0;
+      transition: all 0.3s ease;
       border-bottom: 1px solid #f1f3f4;
       cursor: pointer;
-      transition: all 0.3s ease;
 
       &:last-child {
         border-bottom: none;
       }
 
       &:hover:not(.disabled) {
-        background: rgba(102, 126, 234, 0.05);
-        border-radius: 12px;
-        padding: 16px;
         margin: 0 -16px;
+        padding: 16px;
+        border-radius: 12px;
+        background: rgb(102 126 234 / 5%);
       }
 
       &.disabled {
-        cursor: not-allowed;
         opacity: 0.5;
+        cursor: not-allowed;
       }
 
       .payment-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        margin-right: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-right: 16px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+        color: white;
         font-size: 20px;
         font-weight: 600;
-        color: white;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
         &.wechat {
           background: linear-gradient(135deg, #07c160 0%, #00d4aa 100%);
@@ -524,7 +602,7 @@
           background: linear-gradient(135deg, #c8c9cc 0%, #a0a0a0 100%);
 
           .van-icon {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgb(255 255 255 / 60%);
           }
         }
       }
@@ -533,10 +611,10 @@
         flex: 1;
 
         .payment-name {
-          font-size: 16px;
-          font-weight: 500;
           margin-bottom: 4px;
           color: #2c3e50;
+          font-size: 16px;
+          font-weight: 500;
 
           &.disabled {
             color: #95a5a6;
@@ -544,8 +622,8 @@
         }
 
         .payment-desc {
-          font-size: 13px;
           color: #7f8c8d;
+          font-size: 13px;
           line-height: 1.3;
 
           &.disabled {
@@ -555,55 +633,44 @@
       }
 
       .selected-indicator {
+        animation: fadeIn 0.3s ease;
         color: #07c160;
         font-size: 20px;
-        animation: fadeIn 0.3s ease;
       }
     }
   }
 
   .footer {
     position: fixed;
+    right: 0;
     bottom: 0;
     left: 0;
-    right: 0;
     padding: 20px 24px;
-    background: white;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
     border-radius: 16px 16px 0 0;
+    background: white;
+    box-shadow: 0 -4px 20px rgb(0 0 0 / 10%);
 
     .van-button {
       height: 56px;
+      transition: all 0.3s ease;
+      border: none;
+      background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
+      box-shadow: 0 8px 24px rgb(102 126 234 / 30%);
       font-size: 18px;
       font-weight: 600;
-      background-image: linear-gradient(60deg, #64b3f4 0%, #c2e59c 100%);
-      border: none;
-      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
-      transition: all 0.3s ease;
 
       &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 12px 32px rgb(102 126 234 / 40%);
       }
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
     }
   }
 
   // 日志弹窗样式
   .log-container {
-    height: 100%;
     display: flex;
     flex-direction: column;
+    height: 100%;
     background: #f5f5f5;
   }
 
@@ -612,25 +679,25 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px;
-    background: white;
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: white;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
 
     .log-title {
+      color: #333;
       font-size: 18px;
       font-weight: 600;
-      color: #333;
     }
 
     .close-btn {
+      transition: all 0.3s ease;
+      color: #999;
       font-size: 20px;
       cursor: pointer;
-      color: #999;
-      transition: all 0.3s ease;
 
       &:hover {
-        color: #333;
         transform: scale(1.1);
+        color: #333;
       }
     }
   }
@@ -642,52 +709,52 @@
   }
 
   .log-item {
-    background: white;
-    border-radius: 12px;
-    padding: 16px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 16px;
     transition: all 0.3s ease;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
     }
 
     .log-item-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 8px;
 
       .log-uid {
-        font-size: 14px;
         color: #666;
+        font-size: 14px;
         font-weight: 500;
       }
 
       .log-order {
-        font-size: 14px;
         color: #666;
+        font-size: 14px;
         font-weight: 500;
       }
     }
 
     .log-item-body {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 12px;
 
       .log-date {
-        font-size: 14px;
         color: #999;
+        font-size: 14px;
       }
 
       .log-amount {
+        color: #e74c3c;
         font-size: 16px;
         font-weight: 600;
-        color: #e74c3c;
       }
     }
 
@@ -695,17 +762,17 @@
       .add-service-btn {
         width: 100%;
         height: 40px;
-        background: #07be86;
+        transition: all 0.3s ease;
         border: none;
+        border-radius: 20px;
+        background: #07be86;
+        color: white;
         font-size: 14px;
         font-weight: 500;
-        color: white;
-        border-radius: 20px;
-        transition: all 0.3s ease;
 
         &:hover {
-          background: #06ad56;
           transform: translateY(-1px);
+          background: #06ad56;
         }
       }
     }
@@ -728,9 +795,174 @@
       }
 
       :deep(.van-empty__description) {
-        font-size: 16px;
-        color: #999;
         margin-top: 12px;
+        color: #999;
+        font-size: 16px;
+      }
+    }
+  }
+
+  // 客服弹窗样式 - 高端优雅设计
+  .service-container {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 15%);
+  }
+
+  .service-header {
+    position: relative;
+    padding: 20px 24px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      animation: float 6s ease-in-out infinite;
+      background: radial-gradient(circle, rgb(255 255 255 / 10%) 0%, transparent 70%);
+    }
+
+    .service-icon {
+      display: flex;
+      position: relative;
+      z-index: 1;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      border: 2px solid rgb(255 255 255 / 30%);
+      border-radius: 50%;
+      background: rgb(255 255 255 / 20%);
+      backdrop-filter: blur(10px);
+    }
+
+    .service-title {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+    }
+  }
+
+  .service-content {
+    padding: 16px 20px;
+  }
+
+  .wechat-section {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 16px;
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #07c160 0%, #00d4aa 100%);
+    }
+
+    .wechat-id {
+      position: relative;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 2px dashed rgb(7 193 96 / 30%);
+      border-radius: 8px;
+      background: rgb(7 193 96 / 10%);
+      color: #07c160;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+
+      &::before {
+        content: '微信号';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        padding: 0 6px;
+        transform: translateX(-50%);
+        background: white;
+        color: #07c160;
+        font-size: 10px;
+        font-weight: 500;
+      }
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      transition: all 0.3s ease;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #07c160 0%, #00d4aa 100%);
+      box-shadow: 0 2px 8px rgb(7 193 96 / 30%);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      gap: 4px;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgb(7 193 96 / 40%);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  .service-tips {
+    .tip-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-left: 3px solid #07c160;
+      border-radius: 8px;
+      background: rgb(7 193 96 / 5%);
+      gap: 8px;
+
+      span {
+        color: #2c3e50;
+        font-size: 12px;
+        line-height: 1.3;
+      }
+    }
+  }
+
+  .service-footer {
+    padding: 12px 20px 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+
+    .van-button {
+      height: 40px;
+      transition: all 0.3s ease;
+      border: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow: 0 4px 12px rgb(102 126 234 / 30%);
+      font-size: 14px;
+      font-weight: 600;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgb(102 126 234 / 40%);
       }
     }
   }

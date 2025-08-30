@@ -143,8 +143,23 @@ export class PaymentService {
   private static async redirectToWechatH5Pay(payUrl: string, outTradeNo?: string): Promise<PaymentResult> {
     try {
       const isConfirm = confirm('即将打开微信支付完成付款');
+
+      // 动态获取activityId和token
+      const urlParams = new URLSearchParams(window.location.search);
+      const activityId = urlParams.get('activityId') || '';
+
+      // 从用户store获取token
+      const { useUserStore } = await import('@/store/modules/user');
+      const userStore = useUserStore();
+      const token = userStore.token || '';
+
+      // 构建重定向URL
+      const baseUrl = 'https://bunnyu.mixs.cn/rechargehg';
+      const redirectUrl = `${baseUrl}?activityId=${activityId}&token=${token}`;
+      const redirect = payUrl + '&redirect_url=' + encodeURIComponent(redirectUrl);
+
       if (isConfirm) {
-        window.location.href = payUrl;
+        window.location.href = redirect;
       }
       return {
         success: true,
