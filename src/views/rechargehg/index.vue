@@ -5,6 +5,8 @@
   import { PaymentService, type PaymentOrderData } from '@/utils/payment';
   import { getLogData } from '@/api';
   import { formatPayTime } from '@/utils/format';
+  import { WechatGuide } from '@/utils/wechat-guide';
+  import WechatGuideModal from '@/components/WechatGuideModal.vue';
 
   const route = useRoute();
 
@@ -12,6 +14,8 @@
   const showPaymentModal = ref(false);
   const showLogModal = ref(false);
   const showServiceModal = ref(false);
+  const showWechatGuide = ref(false);
+
   const paying = ref(false);
   const selectedMethod = ref('wechat');
   const wechatId = ref('');
@@ -43,14 +47,6 @@
       selected: false,
       disabled: false,
     },
-    // {
-    //   id: 'other',
-    //   name: '其他支付方式',
-    //   desc: '暂不支持',
-    //   icon: 'O',
-    //   selected: false,
-    //   disabled: true,
-    // },
   ]);
 
   const handleScroll = () => {
@@ -102,6 +98,17 @@
   };
 
   const handlePayment = async () => {
+    // 检查是否在微信环境中
+    if (WechatGuide.isWechatMobile()) {
+      // 在微信中，显示微信引导弹窗
+      showWechatGuide.value = true;
+    } else {
+      // 非微信环境，直接支付
+      processPayment();
+    }
+  };
+
+  const processPayment = async () => {
     paying.value = true;
 
     try {
@@ -141,37 +148,11 @@
         paymentMethod: paymentMethod,
       };
 
-      // 调试FormData格式
-      const formData = new FormData();
-      formData.append('activityId', activityId);
       // 调用支付服务
       const result = await PaymentService.processPayment(paymentData);
       if (result.success) {
         // 显示支付结果
         PaymentService.showPaymentResult(result);
-        // 如果有订单ID，开始轮询支付状态
-        // if (result.outTradeNo) {
-        //   PaymentService.startPaymentStatusPolling(result.outTradeNo, {
-        //     onSuccess: (orderId) => {
-        //       showPaymentModal.value = false;
-        //       // 可以在这里添加支付成功后的业务逻辑
-        //       console.log('支付成功，订单ID:', orderId);
-        //     },
-        //     onFailed: (orderId, reason) => {
-        //       console.log('支付失败，订单ID:', orderId, '原因:', reason);
-        //     },
-        //     onTimeout: (orderId) => {
-        //       console.log('支付超时，订单ID:', orderId);
-        //     },
-        //   });
-        // } else if (result.paymentUrl) {
-        //   // 如果跳转到外部支付页面，显示提示
-        //   console.log('跳转到支付页面:', result.paymentUrl);
-        //   showToast('请在支付页面完成支付');
-        //   showPaymentModal.value = false;
-        // } else {
-        //   console.log('支付成功但无订单ID和支付URL');
-        // }
       } else {
         console.log('支付失败:', result.message);
         showToast(result.message);
@@ -353,6 +334,9 @@
         </div>
       </div>
     </van-popup>
+
+    <!-- 微信引导弹窗 -->
+    <WechatGuideModal v-model:show="showWechatGuide" />
   </div>
 </template>
 

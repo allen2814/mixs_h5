@@ -36,5 +36,6 @@ declare module 'vue' {
     VanPopup: typeof import('vant/es')['Popup']
     VarButton: typeof import('@varlet/ui')['_ButtonComponent']
     VarSpace: typeof import('@varlet/ui')['_SpaceComponent']
+    WechatGuideModal: typeof import('./../src/components/WechatGuideModal.vue')['default']
   }
 }
