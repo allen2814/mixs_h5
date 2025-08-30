@@ -126,31 +126,62 @@ export class WechatSDK {
    */
   static callWechatPay(payParams: WechatPayParams): Promise<any> {
     return new Promise((resolve, reject) => {
-      // 首先等待WeixinJSBridge准备就绪
-      this.waitForWeixinJSBridge()
-        .then(() => {
-          if (typeof WeixinJSBridge === 'undefined') {
-            reject(new Error('WeixinJSBridge不可用'));
-            return;
-          }
+      // 检查是否在微信环境中
+      if (!this.isWechatBrowser()) {
+        reject(new Error('非微信环境，无法调用微信支付'));
+        return;
+      }
 
-          WeixinJSBridge.invoke(
-            'getBrandWCPayRequest',
-            {
-              appId: payParams.appId,
-              timeStamp: payParams.timeStamp,
-              nonceStr: payParams.nonceStr,
-              package: payParams.package,
-              signType: payParams.signType,
-              paySign: payParams.paySign,
-            },
-            (res: any) => {
-              console.log('微信支付回调结果:', res);
-              resolve(res);
-            },
-          );
-        })
-        .catch(reject);
+      // 优先使用微信JS-SDK
+      if (typeof wx !== 'undefined' && wx.chooseWXPay) {
+        console.log('使用微信JS-SDK调用支付');
+        wx.chooseWXPay({
+          timestamp: payParams.timeStamp,
+          nonceStr: payParams.nonceStr,
+          package: payParams.package,
+          signType: payParams.signType,
+          paySign: payParams.paySign,
+          success: (res: any) => {
+            console.log('微信JS-SDK支付成功:', res);
+            resolve({ err_msg: 'get_brand_wcpay_request:ok' });
+          },
+          cancel: (res: any) => {
+            console.log('微信JS-SDK支付取消:', res);
+            resolve({ err_msg: 'get_brand_wcpay_request:cancel' });
+          },
+          fail: (res: any) => {
+            console.log('微信JS-SDK支付失败:', res);
+            resolve({ err_msg: 'get_brand_wcpay_request:fail' });
+          }
+        });
+      } else {
+        // 降级到WeixinJSBridge
+        console.log('使用WeixinJSBridge调用支付');
+        this.waitForWeixinJSBridge()
+          .then(() => {
+            if (typeof WeixinJSBridge === 'undefined') {
+              reject(new Error('WeixinJSBridge不可用'));
+              return;
+            }
+
+            WeixinJSBridge.invoke(
+              'getBrandWCPayRequest',
+              {
+                appId: payParams.appId,
+                timeStamp: payParams.timeStamp,
+                nonceStr: payParams.nonceStr,
+                package: payParams.package,
+                signType: payParams.signType,
+                paySign: payParams.paySign,
+              },
+              (res: any) => {
+                console.log('微信支付回调结果:', res);
+                resolve(res);
+              },
+            );
+          })
+          .catch(reject);
+      }
     });
   }
 

@@ -148,20 +148,31 @@
       const result = await PaymentService.processPayment(paymentData);
       if (result.success) {
         // 显示支付结果
-        PaymentService.showPaymentResult(result);
+        showToast(result.message);
+
+        // 如果是微信内支付成功，关闭弹窗
+        if (envCheck.message === '微信内支付') {
+          showPaymentModal.value = false;
+        } else {
+          PaymentService.showPaymentResult(result);
+        }
+
         // 如果有订单ID，开始轮询支付状态
         // if (result.outTradeNo) {
         //   PaymentService.startPaymentStatusPolling(result.outTradeNo, {
         //     onSuccess: (orderId) => {
         //       showPaymentModal.value = false;
+        //       showToast('支付成功！');
         //       // 可以在这里添加支付成功后的业务逻辑
         //       console.log('支付成功，订单ID:', orderId);
         //     },
         //     onFailed: (orderId, reason) => {
         //       console.log('支付失败，订单ID:', orderId, '原因:', reason);
+        //       showToast('支付失败，请重试');
         //     },
         //     onTimeout: (orderId) => {
         //       console.log('支付超时，订单ID:', orderId);
+        //       showToast('支付超时，请检查支付状态');
         //     },
         //   });
         // } else if (result.paymentUrl) {

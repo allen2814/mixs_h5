@@ -45,6 +45,7 @@ export class PaymentService {
    */
   static checkPaymentEnvironment(paymentMethod: 'wxpay' | 'alipay'): { compatible: boolean; message: string } {
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const isWechat = /micromessenger/i.test(navigator.userAgent);
 
     switch (paymentMethod) {
       case 'wxpay':
@@ -52,6 +53,12 @@ export class PaymentService {
           return {
             compatible: false,
             message: '微信支付需要在移动设备中使用',
+          };
+        }
+        if (isWechat) {
+          return {
+            compatible: true,
+            message: '微信内支付',
           };
         }
         return {
@@ -81,15 +88,93 @@ export class PaymentService {
    */
   private static async handleWechatH5Pay(orderData: PaymentOrderData): Promise<PaymentResult> {
     try {
+      // 检查是否在微信环境中
+      const isWechat = /micromessenger/i.test(navigator.userAgent);
+      
+      if (isWechat) {
+        // 微信内支付，使用JS-SDK支付
+        return await this.handleWechatJSAPIPay(orderData);
+      } else {
+        // 非微信环境，使用H5支付
+        return await this.handleWechatH5PayExternal(orderData);
+      }
+    } catch (error: any) {
+      if (error.message.includes('Network Error') || error.message.includes('timeout')) {
+        throw new Error('网络连接失败，请检查网络后重试');
+      } else if (error.message.includes('401') || error.message.includes('403')) {
+        throw new Error('支付权限验证失败，请重新登录');
+      } else {
+        throw new Error(`微信支付失败: ${error.message}`);
+      }
+    }
+  }
+
+  /**
+   * 处理微信内JS-SDK支付
+   */
+  private static async handleWechatJSAPIPay(orderData: PaymentOrderData): Promise<PaymentResult> {
+    try {
+      const response = await wxpayPayment({ activityId: orderData.activityId });
+      if (!response.data) {
+        throw new Error('微信支付接口返回数据异常');
+      }
+      
+      const payData = response.data;
+      
+      // 检查是否有JS-SDK支付参数
+      if (payData.jsapiParams) {
+        // 导入微信SDK
+        const { WechatSDK } = await import('./wechat-sdk');
+        
+        // 调用微信JS-SDK支付
+        const result = await WechatSDK.callWechatPay(payData.jsapiParams);
+        
+        if (result.err_msg === 'get_brand_wcpay_request:ok') {
+          return {
+            success: true,
+            message: '支付成功',
+            outTradeNo: payData.outTradeNo,
+          };
+        } else if (result.err_msg === 'get_brand_wcpay_request:cancel') {
+          return {
+            success: false,
+            message: '支付已取消',
+            outTradeNo: payData.outTradeNo,
+          };
+        } else {
+          return {
+            success: false,
+            message: '支付失败: ' + result.err_msg,
+            outTradeNo: payData.outTradeNo,
+          };
+        }
+      } else {
+        // 如果没有JS-SDK参数，尝试使用H5支付
+        console.warn('未获取到JS-SDK支付参数，尝试使用H5支付');
+        return await this.handleWechatH5PayExternal(orderData);
+      }
+    } catch (error: any) {
+      console.error('微信JS-SDK支付失败:', error);
+      throw new Error('微信内支付失败: ' + (error.message || '未知错误'));
+    }
+  }
+
+  /**
+   * 处理微信外H5支付
+   */
+  private static async handleWechatH5PayExternal(orderData: PaymentOrderData): Promise<PaymentResult> {
+    try {
       // 检查域名配置
       const domainCheck = WechatDomainChecker.checkDomainConfig();
       if (!domainCheck.isValid) {
         console.warn('微信支付域名配置检查:', domainCheck);
       }
+      
       const response = await wxpayPayment({ activityId: orderData.activityId });
       if (!response.data) {
         throw new Error('微信支付接口返回数据异常');
       }
+      
       const payData = response.data;
       if (payData.unifiedOrder.mweb_url) {
         return await this.redirectToWechatH5Pay(payData.unifiedOrder.mweb_url, payData.outTradeNo);
@@ -100,13 +185,8 @@ export class PaymentService {
         throw new Error('微信H5支付参数获取失败，请检查域名配置');
       }
     } catch (error: any) {
-      if (error.message.includes('Network Error') || error.message.includes('timeout')) {
-        throw new Error('网络连接失败，请检查网络后重试');
-      } else if (error.message.includes('401') || error.message.includes('403')) {
-        throw new Error('支付权限验证失败，请重新登录');
-      } else {
-        throw new Error(`微信支付失败: ${error.message}`);
-      }
+      console.error('微信H5支付处理失败:', error);
+      throw new Error('微信H5支付失败: ' + (error.message || '未知错误'));
     }
   }
 
