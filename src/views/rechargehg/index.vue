@@ -230,7 +230,7 @@
     <div class="button-container" @click="handleClick"> </div>
 
     <!-- 支付选择弹窗 -->
-    <van-popup v-model:show="showPaymentModal" position="bottom" round :style="{ height: '80%' }">
+    <van-popup v-model:show="showPaymentModal" position="bottom" round :style="{ height: '90%' }">
       <div class="payment-container">
         <div class="header">
           <div class="page-title">支付订单</div>
@@ -520,7 +520,7 @@
   }
 
   .payment-section {
-    padding: 0px 24px 120px 24px;
+    padding: 0px 24px 200px 24px;
 
     .payment-title {
       position: relative;
