@@ -534,14 +534,14 @@
 
     .consultation-step-right {
       display: flex;
-      justify-content: end;
+      justify-self: flex-end;
       margin-top: 20px;
 
       .consultation-step-right-item {
         display: flex;
         position: relative;
         align-items: center;
-        justify-content: center;
+        justify-self: flex-end;
         width: 165px;
         height: auto;
         min-height: 30px;

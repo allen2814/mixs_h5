@@ -5,6 +5,14 @@ export const routes = [
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
+        path: '/ys',
+        component: () => import('@/views/ys/index.vue'),
+        meta: {
+          title: 'ys',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/rechargehg',
         component: () => import('@/views/rechargehg/index.vue'),
         meta: {

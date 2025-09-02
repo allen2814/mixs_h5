@@ -51,7 +51,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           ws: true,
         },
         '/v1': {
-          target: 'http://dev.bunnyweb.nmread.cn',
+          target: 'http://bunnyweb.nmread.cn',
           changeOrigin: true,
           ws: true,
         },
