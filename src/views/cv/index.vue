@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-  import albumImgMain from '@/assets/images/cv/album_main.png';
-  import albumImgCoop from '@/assets/images/cv/album_coop.png';
+  import albumImgMain from '/assets/images/cv/album_main.png';
+  import albumImgCoop from '/assets/images/cv/album_coop.png';
   import WorksGallery from './component/WorksGallery.vue';
   import NewsGallery from './component/NewsGallery.vue';
   import CommentGallery from './component/CommentGallery.vue';
   import type { WorkItem } from './component/WorksGallery.vue';
   import { getCVList } from '@/api';
-  import logo from '@/assets/logo.png';
+  import logo from '/assets/logo.png';
 
   // 添加CommentItem类型定义
   interface CommentItem {
@@ -119,8 +119,8 @@
             <WorksGallery v-if="section.lead_album_data && section.lead_album_data.length > 0" :works="section.lead_album_data" />
           </div>
           <div class="section-album-title">作品一览</div>
-          <img v-if="section.hasHooks" class="hook-left" src="@/assets/images/cv/left.png" alt="hook-left" />
-          <img v-if="section.hasHooks" class="hook-right" src="@/assets/images/cv/right.png" alt="hook-right" />
+          <img v-if="section.hasHooks" class="hook-left" src="/assets/images/cv/left.png" alt="hook-left" />
+          <img v-if="section.hasHooks" class="hook-right" src="/assets/images/cv/right.png" alt="hook-right" />
         </div>
         <div v-else class="section-first section-with-title">
           <div v-if="section.title" class="section-title">
@@ -137,13 +137,13 @@
           <img
             v-if="section.hasHooks && section.type === 'news' && section.hot_album_data && section.hot_album_data.length > 1"
             class="hook-left"
-            src="@/assets/images/cv/left.png"
+                          src="/assets/images/cv/left.png"
             alt="hook-left"
           />
           <img
             v-if="section.hasHooks && section.type === 'news' && section.hot_album_data && section.hot_album_data.length > 1"
             class="hook-right"
-            src="@/assets/images/cv/right.png"
+                          src="/assets/images/cv/right.png"
             alt="hook-right"
           />
         </div>
@@ -164,8 +164,8 @@
               </div>
               <!-- 不在循环内添加连接器，而是在每个新闻项目下方单独添加 -->
               <div v-if="index < section.hot_album_data.length - 2" class="news-hooks">
-                <img class="news-hook-left" src="@/assets/images/cv/left.png" alt="hook-left" />
-                <img class="news-hook-right" src="@/assets/images/cv/right.png" alt="hook-right" />
+                <img class="news-hook-left" src="/assets/images/cv/left.png" alt="hook-left" />
+                                  <img class="news-hook-right" src="/assets/images/cv/right.png" alt="hook-right" />
               </div>
             </div>
           </template>
@@ -188,7 +188,7 @@
     font-family: qiantuhouheiti;
     font-style: normal;
     font-weight: normal;
-    src: url('@/assets/font/qiantuhouheiti.ttf') format('truetype');
+          src: url('/assets/font/qiantuhouheiti.ttf') format('truetype');
     font-display: swap;
   }
 
@@ -249,7 +249,7 @@
     min-height: 150%;
     padding-bottom: 12px;
     overflow-x: hidden;
-    background-image: url('@/assets/images/cv/background.png');
+          background-image: url('/assets/images/cv/background.png');
     background-repeat: repeat-y;
     background-size: 100% auto;
 

@@ -16,7 +16,7 @@
     <div class="story-course-author">{{ data?.author_name }}·{{ data?.sort_name }}·{{ data?.words }}万字</div>
     <div class="story-course-content">
       <div class="story-course-content-desc">
-        <img src="@/assets/images/story-course/icon.png" alt="story-course-desc" />
+        <img src="/assets/images/story-course/icon.png" alt="story-course-desc" />
         <div class="story-course-content-desc-text">
           {{ data?.summary }}
         </div>

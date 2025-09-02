@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import logo from '@/assets/logo.png';
+  import logo from '/assets/logo.png';
 
   export interface CommentItem {
     user_id: number;

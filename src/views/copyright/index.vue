@@ -1,7 +1,7 @@
 <script setup name="CopyrightPage" lang="tsx">
   import { useRoute } from 'vue-router';
   import { getWeChatEnvironment } from '@/api';
-  import avatar from '@/assets/images/course/avatar.png';
+  import avatar from '/assets/images/course/avatar.png';
   import Chat from '../course/component/Chat.vue';
 
   const questions = [
@@ -36,7 +36,7 @@
 </script>
 <template>
   <div class="copyright-container">
-    <img src="@/assets/images/copyright/copyright.jpg" alt="copyright" />
+            <img src="/assets/images/copyright/copyright.jpg" alt="copyright" />
     <Chat
       :questions="questions"
       :avatar="avatar"

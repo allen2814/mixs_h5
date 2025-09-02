@@ -1,11 +1,11 @@
 <script setup name="YsPage" lang="tsx">
-  import firstbg from '@/assets/images/ys/firstbg.png';
-  import secondbg from '@/assets/images/ys/secondbg.png';
-  import ztq from '@/assets/images/ys/ztq.png';
-  import yg from '@/assets/images/ys/yg.png';
-  import dyj from '@/assets/images/ys/dyj.png';
+  import firstbg from '/assets/images/ys/firstbg.png';
+  import secondbg from '/assets/images/ys/secondbg.png';
+  import ztq from '/assets/images/ys/ztq.png';
+  import yg from '/assets/images/ys/yg.png';
+  import dyj from '/assets/images/ys/dyj.png';
   import { getDescriptionItems } from '@/api';
-  import font from '@/assets/images/ys/font.png';
+  import font from '/assets/images/ys/font.png';
 
   // 定义描述项数据
   const descriptionItems = ref([
@@ -35,15 +35,15 @@
       return;
     }
     const key = ['ztq', 'yg', 'dyj'];
-    descriptionItems.value = res.data.map((item, index) => ({
-      ...item,
-      cover: item.cover || font,
-      album_id: item.album_id,
-      album_sound_id: item.album_sound_id,
-      key: key[index],
-      icon: key[index] === 'ztq' ? ztq : key[index] === 'yg' ? yg : dyj,
-      background: index === 0 ? firstbg : secondbg,
-    }));
+    const list: any[] = [];
+    descriptionItems.value.forEach((it, index) => {
+      list.push({
+        ...it,
+        ...res.data[index],
+        key: key[index],
+      });
+    });
+    descriptionItems.value = list;
   };
 
   onMounted(() => {
@@ -120,7 +120,7 @@
 
 <template>
   <div class="ys-container">
-    <img src="@/assets/images/ys/bg.png" alt="报名" />
+    <img src="/assets/images/ys/bg.png" alt="报名" />
     <div class="ys-content-buttom">
       <div class="ys-content-item" @click="handleSlide('albuminfo')"></div>
       <div class="ys-content-item" style="margin: 0 10px" @click="handleSlide('qx')"></div>
@@ -147,7 +147,7 @@
             justifyContent: 'center',
           }"
         >
-          <img :src="item.cover || font" alt="" />
+          <img :src="item.cover || font" alt="" style="width: 80px" />
         </div>
         <img :src="item.icon" alt="" />
       </div>

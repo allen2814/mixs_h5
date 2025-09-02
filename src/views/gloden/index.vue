@@ -34,10 +34,10 @@
 
 <template>
   <div class="gloden-page">
-    <img class="bg" src="@/assets/images/gloden/bg.png" alt="兔U" />
+            <img class="bg" src="/assets/images/gloden/bg.png" alt="兔U" />
     <div class="toapp" @click="handleClick">
-      <div v-if="!!isAlready"><img src="@/assets/images/gloden/toGet.png" alt="兔U" /></div>
-      <div v-else><img src="@/assets/images/gloden/already.png" alt="兔U" /></div>
+              <div v-if="!!isAlready"><img src="/assets/images/gloden/toGet.png" alt="兔U" /></div>
+              <div v-else><img src="/assets/images/gloden/already.png" alt="兔U" /></div>
     </div>
   </div>
 </template>

@@ -2,7 +2,7 @@
   import Chat from './component/Chat.vue';
   import { useRoute } from 'vue-router';
   import { getWeChatEnvironment } from '@/api';
-  import avatar from '@/assets/images/course/avatar.png';
+  import avatar from '/assets/images/course/avatar.png';
 
   // 定义问题列表
   const questions = [
@@ -39,11 +39,11 @@
 
 <template>
   <div class="course-container">
-    <img src="@/assets/images/course/courseTitle.jpg" alt="course" class="course-title" />
+            <img src="/assets/images/course/courseTitle.jpg" alt="course" class="course-title" />
     <Chat :questions="questions" :avatar="avatar" teacher-name="兔U课程老师" :disable-button-condition="() => false" />
-    <img src="@/assets/images/course/courseContent2.jpg" alt="course" class="course-content" />
-    <img src="@/assets/images/course/courseContent4.jpg" alt="course" class="course-content" />
-    <img src="@/assets/images/course/courseFooter.jpg" alt="course" class="course-footer" />
+          <img src="/assets/images/course/courseContent2.jpg" alt="course" class="course-content" />
+          <img src="/assets/images/course/courseContent4.jpg" alt="course" class="course-content" />
+          <img src="/assets/images/course/courseFooter.jpg" alt="course" class="course-footer" />
   </div>
 </template>
 

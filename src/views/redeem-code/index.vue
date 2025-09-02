@@ -58,14 +58,14 @@
 <template>
   <div class="code-page">
     <div class="title">兔U.引领广播剧潮流</div>
-    <img class="icon" src="@/assets/images/redeem-code/code-logo.png" alt="兔U" />
+            <img class="icon" src="/assets/images/redeem-code/code-logo.png" alt="兔U" />
     <div class="page-title">会员兑换中心</div>
     <div class="input-div">
       <van-field class="input" v-model="submitData.phone" name="phone" placeholder="要兑换的手机号码" @blur="onBlur" />
       <van-field class="input" v-model="submitData.code" name="code" placeholder="请输入您的兑换码" />
       <van-button class="button" block @click="submit">立即兑换</van-button>
     </div>
-    <img class="toapp" @click="toApp" src="@/assets/images/redeem-code/code-toapp.webp" alt="去听剧" />
+            <img class="toapp" @click="toApp" src="/assets/images/redeem-code/code-toapp.webp" alt="去听剧" />
   </div>
   <van-dialog
     v-model:show="show"
@@ -86,7 +86,7 @@
     position: relative;
     height: 100%;
     padding-top: 47px;
-    background-image: url('@/assets/images/redeem-code/code-background.png');
+          background-image: url('/assets/images/redeem-code/code-background.png');
 
     .title {
       display: flex;

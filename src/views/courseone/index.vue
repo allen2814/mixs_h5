@@ -6,7 +6,7 @@
 
 <template>
   <div class="courseone-container" @click="handleClick">
-    <img src="@/assets/images/courseone/bg.jpg" alt="报名" />
+            <img src="/assets/images/courseone/bg.jpg" alt="报名" />
   </div>
 </template>
 

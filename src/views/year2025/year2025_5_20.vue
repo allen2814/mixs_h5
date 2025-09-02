@@ -8,9 +8,9 @@
 
 <template>
   <div class="year2025-page">
-    <img class="bg" src="@/assets/images/year2025/5_20.png" alt="兔U" />
+            <img class="bg" src="/assets/images/year2025/5_20.png" alt="兔U" />
     <div class="toapp" @click="handleClick">
-      <div><img src="@/assets/images/year2025/download_5_20.png" alt="兔U" /></div>
+                <div><img src="/assets/images/year2025/download_5_20.png" alt="兔U" /></div>
     </div>
   </div>
 </template>

@@ -8,12 +8,12 @@
 
   &.normal {
     height: 604px;
-    background-image: url('@/assets/baseModal/modal-bg-normal.png');
+    background-image: url('/assets/baseModal/modal-bg-normal.png');
   }
 
   &.large {
     height: 754px;
-    background-image: url('@/assets/baseModal/modal-bg-large.png');
+    background-image: url('/assets/baseModal/modal-bg-large.png');
   }
 
   .content {

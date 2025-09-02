@@ -39,12 +39,6 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       port: 8080,
       host: '0.0.0.0', // 支持所有IP访问，包括127.0.0.1
       proxy: {
-        '/allen': {
-          target: 'http://121.40.198.105:9507',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(new RegExp(`^/allen`), ''),
-          ws: true,
-        },
         '/api': {
           target: 'https://bunnyu.mixs.cn',
           changeOrigin: true,

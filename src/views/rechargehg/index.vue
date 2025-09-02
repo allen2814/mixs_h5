@@ -205,9 +205,9 @@
 
 <template>
   <div class="rechargehg-container">
-    <img class="bg" src="@/assets/images/rechargehg/bg@2x.png" alt="" />
-    <img class="button" src="@/assets/images/rechargehg/button@2x.png" alt="" v-if="isShowButton" @click="handleClick" />
-    <img class="log" src="@/assets/images/rechargehg/log@2x.png" alt="" @click="handleLog" />
+            <img class="bg" src="/assets/images/rechargehg/bg@2x.png" alt="" />
+          <img class="button" src="/assets/images/rechargehg/button@2x.png" alt="" v-if="isShowButton" @click="handleClick" />
+          <img class="log" src="/assets/images/rechargehg/log@2x.png" alt="" @click="handleLog" />
     <div class="button-container" @click="handleClick"> </div>
 
     <!-- 支付选择弹窗 -->

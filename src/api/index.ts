@@ -136,5 +136,5 @@ export function getLogData(params: { activityId: string }) {
  * @returns UseAxiosReturn
  */
 export function getDescriptionItems() {
-  return http.get('/allen/album/web/info');
+  return http.get('/basic-api/album/web/info');
 }
