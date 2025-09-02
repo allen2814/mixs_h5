@@ -130,3 +130,11 @@ export function queryPaymentStatus(orderId: string) {
 export function getLogData(params: { activityId: string }) {
   return http.get('/v1/activity/payment/list', { params });
 }
+
+/**
+ * 获取描述项
+ * @returns UseAxiosReturn
+ */
+export function getDescriptionItems() {
+  return http.get('/allen/album/web/info');
+}
