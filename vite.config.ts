@@ -66,6 +66,15 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           drop_debugger: true,
         },
       },
+      // 确保每次构建都生成新的文件名
+      rollupOptions: {
+        output: {
+          // 为chunk文件添加时间戳
+          chunkFileNames: 'assets/[name]-[hash].js',
+          entryFileNames: 'assets/[name]-[hash].js',
+          assetFileNames: 'assets/[name]-[hash].[ext]',
+        },
+      },
     },
     css: {
       preprocessorOptions: {

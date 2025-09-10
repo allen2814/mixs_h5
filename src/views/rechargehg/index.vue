@@ -205,9 +205,9 @@
 
 <template>
   <div class="rechargehg-container">
-            <img class="bg" src="/assets/images/rechargehg/bg@2x.png" alt="" />
-          <img class="button" src="/assets/images/rechargehg/button@2x.png" alt="" v-if="isShowButton" @click="handleClick" />
-          <img class="log" src="/assets/images/rechargehg/log@2x.png" alt="" @click="handleLog" />
+    <img class="bg" src="/assets/images/rechargehg/bg@2x.png" alt="" />
+    <img class="button" src="/assets/images/rechargehg/button@2x.png" alt="" v-if="isShowButton" @click="handleClick" />
+    <img class="log" src="/assets/images/rechargehg/log@2x.png" alt="" @click="handleLog" />
     <div class="button-container" @click="handleClick"> </div>
 
     <!-- 支付选择弹窗 -->
@@ -341,7 +341,7 @@
 </template>
 
 <style lang="scss" scoped>
-  @keyframes fadeIn {
+  @keyframes fade-in {
     from {
       transform: scale(0.8);
       opacity: 0;
@@ -504,7 +504,7 @@
   }
 
   .payment-section {
-    padding: 0px 24px 200px 24px;
+    padding: 0 24px 200px;
 
     .payment-title {
       position: relative;
@@ -617,7 +617,7 @@
       }
 
       .selected-indicator {
-        animation: fadeIn 0.3s ease;
+        animation: fade-in 0.3s ease;
         color: #07c160;
         font-size: 20px;
       }
@@ -710,24 +710,24 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
-      white-space: nowrap;
       overflow: hidden;
+      white-space: nowrap;
 
       .log-uid {
+        flex-shrink: 0;
+        margin-right: 8px;
         color: #666;
         font-size: 12px;
         font-weight: 500;
-        flex-shrink: 0;
-        margin-right: 8px;
       }
 
       .log-order {
+        flex-shrink: 0;
+        overflow: hidden;
         color: #666;
         font-size: 12px;
         font-weight: 500;
-        flex-shrink: 0;
         text-overflow: ellipsis;
-        overflow: hidden;
       }
     }
 
