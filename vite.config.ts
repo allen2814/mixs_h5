@@ -38,6 +38,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
     server: {
       port: 8080,
       host: '0.0.0.0', // 支持所有IP访问，包括127.0.0.1
+      open: true,
       proxy: {
         '/api': {
           target: 'https://bunnyu.mixs.cn',

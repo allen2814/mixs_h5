@@ -207,6 +207,7 @@
   <div class="rechargehg-container">
     <img class="bg" src="/assets/images/rechargehg/bg@2x.png" alt="" />
     <img class="button" src="/assets/images/rechargehg/button@2x.png" alt="" v-if="isShowButton" @click="handleClick" />
+    <img class="button-fixed" src="/assets/images/rechargehg/button@2x.png" alt="" @click="handleClick" />
     <img class="log" src="/assets/images/rechargehg/log@2x.png" alt="" @click="handleLog" />
     <div class="button-container" @click="handleClick"> </div>
 
@@ -281,7 +282,7 @@
           </div>
         </div>
 
-        <div class="log-content" v-if="logData.length > 0">
+        <div class="log-content" v-if="logData?.length > 0">
           <div v-for="log in logData" :key="log?.sn" class="log-item">
             <div class="log-item-header">
               <div class="log-uid">UID: {{ log?.uid }}</div>
@@ -385,6 +386,14 @@
       bottom: 10px;
       left: 50%;
       width: 90%;
+      transform: translateX(-50%);
+    }
+
+    .button-fixed {
+      position: absolute;
+      top: 21%;
+      left: 50%;
+      width: 80%;
       transform: translateX(-50%);
     }
 
