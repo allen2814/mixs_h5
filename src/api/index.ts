@@ -138,3 +138,11 @@ export function getLogData(params: { activityId: string }) {
 export function getDescriptionItems() {
   return http.get('/basic-api/album/web/info');
 }
+
+/**
+ * 获取续费信息
+ * @returns UseAxiosReturn
+ */
+export function getRenewalment(params: { user_id: string }) {
+  return http.get('/basic-api/app/web/checkin/' + params.user_id);
+}
