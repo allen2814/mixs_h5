@@ -146,3 +146,15 @@ export function getDescriptionItems() {
 export function getRenewalment(params: { user_id: string }) {
   return http.get('/basic-api/app/web/checkin/' + params.user_id);
 }
+
+/**
+ * 获取投喂榜,萌主榜
+ * @returns UseAxiosReturn
+ */
+export function get2025MoonRanking(type: 'feeding' | 'master' = 'feeding') {
+  const pathMap = {
+    feeding: '/basic-api/behavior/activity/album_feed/list',
+    master: '/basic-api/behavior/activity/cute_master/list',
+  };
+  return http.get(pathMap[type]);
+}

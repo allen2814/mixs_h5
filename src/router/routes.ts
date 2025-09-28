@@ -5,6 +5,14 @@ export const routes = [
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
+        path: '/2025_moon',
+        component: () => import('@/views/year2025/year2025_moon.vue'),
+        meta: {
+          title: 'year2025_moon',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/renewal',
         component: () => import('@/views/renewal/index.vue'),
         meta: {
