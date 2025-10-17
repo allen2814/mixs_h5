@@ -135,8 +135,8 @@ export function getLogData(params: { activityId: string }) {
  * 获取描述项
  * @returns UseAxiosReturn
  */
-export function getDescriptionItems() {
-  return http.get('/basic-api/album/web/info');
+export function getDescriptionItems(params: { id: number; sound_id: string }) {
+  return http.get('/basic-api/album/web/info', { params });
 }
 
 /**
@@ -157,4 +157,12 @@ export function get2025MoonRanking(type: 'feeding' | 'master' = 'feeding') {
     master: '/basic-api/behavior/activity/cute_master/list',
   };
   return http.get(pathMap[type]);
+}
+
+/**
+ * 获取公众号授权信息
+ * @returns UseAxiosReturn
+ */
+export function getWeChatAuthInfo() {
+  return http.get('/wechat-api/wechat/response');
 }

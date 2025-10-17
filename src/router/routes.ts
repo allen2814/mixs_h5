@@ -5,6 +5,30 @@ export const routes = [
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
+        path: '/whl',
+        component: () => import('@/views/appH5/whl.vue'),
+        meta: {
+          title: 'whl',
+          keepAlive: true,
+        },
+      },
+      {
+        path: '/sjm',
+        component: () => import('@/views/appH5/sjm.vue'),
+        meta: {
+          title: 'sjm',
+          keepAlive: true,
+        },
+      },
+      {
+        path: '/yqh',
+        component: () => import('@/views/appH5/yqh.vue'),
+        meta: {
+          title: 'yqh',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/tiktok_course',
         component: () => import('@/views/tiktok/tiktok_course.vue'),
         meta: {
@@ -171,6 +195,14 @@ export const routes = [
         meta: {
           title: 'list.details',
           border: false,
+        },
+      },
+      {
+        path: '/wechat-auth',
+        component: () => import('@/views/wechat-auth/index.vue'),
+        meta: {
+          title: '公众号授权',
+          keepAlive: true,
         },
       },
     ],
