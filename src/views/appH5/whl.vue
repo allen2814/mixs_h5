@@ -4,6 +4,7 @@
   const content = ref([]);
 
   const handleClick = (item: any) => {
+    console.log(item);
     if (!item?.album_id) return;
     const params = {
       newAlbumId: item?.album_id,
@@ -15,15 +16,15 @@
 
   onMounted(async () => {
     const res = await getDescriptionItems({ id: 520, sound_id: '4451,4450' });
-    content.value = res?.data;
+    content.value = res?.data?.reverse();
   });
 </script>
 
 <template>
   <div class="whl-page">
-    <img class="bg" src="/assets/images/appH5/whl.png" alt="兔U" />
+    <img class="bg" src="/assets/images/appH5/whl.jpg" alt="兔U" />
     <div class="whl-content">
-      <img v-for="item in content" :key="item?.id" :src="item?.cover" alt="兔U" @click="handleClick(item)" />
+      <img v-for="item in content" :key="item?.album_id" :src="item?.cover" alt="兔U" @click="handleClick(item)" />
     </div>
   </div>
 </template>
@@ -42,14 +43,20 @@
       min-height: 100vh;
       object-fit: cover;
     }
+
     .whl-content {
+      display: flex;
       position: absolute;
       top: 65.6%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
       height: 120px;
+      transform: translate(-50%, -50%);
       gap: 43px;
+
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
     }
   }
 </style>

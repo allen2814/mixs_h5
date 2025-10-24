@@ -40,6 +40,12 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       host: '0.0.0.0', // 支持所有IP访问，包括127.0.0.1
       open: true,
       proxy: {
+        '/wechat-api': {
+          target: 'http://cps.easyipx.nmread.com',
+          changeOrigin: true,
+          ws: true,
+          rewrite: (path) => path.replace(new RegExp(`^/wechat-api`), ''),
+        },
         '/api': {
           target: 'https://bunnyu.mixs.cn',
           changeOrigin: true,
@@ -52,7 +58,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           ws: true,
         },
         '/v1': {
-          target: 'http://bunnyweb.nmread.cn',
+          target: 'http://bunnyweb.mixs.cn',
           changeOrigin: true,
           ws: true,
         },
