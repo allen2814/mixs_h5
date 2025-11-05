@@ -5,6 +5,14 @@ export const routes = [
     component: () => import('@/layout/basic/index.vue'),
     children: [
       {
+        path: '/jhpt_course',
+        component: () => import('@/views/tiktok/jhpt_course.vue'),
+        meta: {
+          title: 'jhpt_course',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/lhgc_course',
         component: () => import('@/views/tiktok/lhgc_course.vue'),
         meta: {

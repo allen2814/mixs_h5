@@ -5,14 +5,14 @@
 </script>
 
 <template>
-  <div class="tiktok_course-page">
+  <div class="lhgc_tiktok_course-page">
     <img class="bg" src="/assets/images/tiktok/lhgc_course.jpg" alt="兔U" />
     <div class="toClick1" @click="handleClick"></div>
     <div class="toClick2" @click="handleClick"></div>
   </div>
 </template>
 <style lang="scss" scoped>
-  .tiktok_course-page {
+  .lhgc_tiktok_course-page {
     position: relative;
     padding-bottom: 30px;
 
