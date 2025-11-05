@@ -254,6 +254,7 @@
         ...formData,
         ...(weWorkLink as any),
         type: props.typeLink || undefined,
+        question_d: props.typeLink || undefined,
       });
     } catch (error) {
       console.error('提交失败:', error);
@@ -287,6 +288,25 @@
       }
     }
   });
+
+  // 按照 questionId 排序消息，确保问题和回答按照 id 顺序显示
+  const sortedChatMessages = computed(() => {
+    return [...chatMessages].sort((a, b) => {
+      // 如果两个消息都有 questionId，按照 questionId 排序
+      if (a.questionId !== undefined && b.questionId !== undefined) {
+        // 如果 questionId 相同，问题应该在回答之前（type === 'question' 排在前面）
+        if (a.questionId === b.questionId) {
+          return a.type === 'question' ? -1 : 1;
+        }
+        return a.questionId - b.questionId;
+      }
+      // 如果只有一个有 questionId，有 questionId 的排在后面（保持原有逻辑）
+      if (a.questionId !== undefined) return 1;
+      if (b.questionId !== undefined) return -1;
+      // 如果都没有 questionId，保持原有顺序
+      return 0;
+    });
+  });
 </script>
 
 <template>
@@ -295,7 +315,11 @@
     <div class="consultation-setup" v-if="isShow" ref="chatContainerRef">
       <!-- 聊天消息列表和问题选项 -->
       <div class="chat-messages">
-        <div v-for="(message, idx) in chatMessages" :key="idx" class="chat-message">
+        <div
+          v-for="(message, idx) in sortedChatMessages"
+          :key="`${message.questionId || 'temp'}-${message.type || 'unknown'}-${idx}`"
+          class="chat-message"
+        >
           <!-- 问题消息 -->
           <div v-if="message.type === 'question'" class="question-block">
             <div class="consultation-step-left">

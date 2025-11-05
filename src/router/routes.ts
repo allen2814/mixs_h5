@@ -125,6 +125,30 @@ export const routes = [
         },
       },
       {
+        path: '/course/scbx',
+        component: () => import('@/views/course/index.vue'),
+        meta: {
+          title: 'course-scbx',
+          keepAlive: true,
+        },
+      },
+      {
+        path: '/course/tgdr',
+        component: () => import('@/views/course/index.vue'),
+        meta: {
+          title: 'course-tgdr',
+          keepAlive: true,
+        },
+      },
+      {
+        path: '/course/xmys',
+        component: () => import('@/views/course/index.vue'),
+        meta: {
+          title: 'course-xmys',
+          keepAlive: true,
+        },
+      },
+      {
         path: '/cv',
         component: () => import('@/views/cv/index.vue'),
         meta: {
