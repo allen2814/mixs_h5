@@ -6,7 +6,7 @@
       e.preventDefault();
       e.stopPropagation();
     }
-    (window as any).sendToFlutter?.('launchTourl', { url: linkUrl, isinnApp: 0 });
+    (window as any).sendToFlutter?.('launchToUrl', { url: linkUrl, isInAPP: 0 });
     // showDialog({
     //   title: '',
     //   showConfirmButton: true,
@@ -64,20 +64,20 @@
 
     .toClick1 {
       position: absolute;
+      z-index: 10;
       top: 16%;
       width: 100%;
       height: 100px;
       cursor: pointer;
-      z-index: 10;
     }
 
     .toClick2 {
       position: absolute;
+      z-index: 10;
       top: 76%;
       width: 100%;
       height: 100px;
       cursor: pointer;
-      z-index: 10;
     }
   }
 </style>
