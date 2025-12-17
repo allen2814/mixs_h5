@@ -5,7 +5,7 @@
   const router = useRouter();
 
   const handleClickBack = () => {
-    router.push('/');
+    router.push('/shopping/detail');
   };
   const username = ref('');
   const password = ref('');
@@ -53,20 +53,24 @@
 <style lang="scss" scoped>
   .shopping-order-page {
     position: relative;
+
     .bg {
       width: 100%;
     }
+
     .content-back {
-      width: 30%;
-      height: 10%;
       position: absolute;
       top: 2%;
       left: 0%;
+      width: 30%;
+      height: 10%;
     }
+
     .content-form {
       position: absolute;
       top: 13%;
       left: 5%;
+
       h4 {
         margin-left: 3%;
       }

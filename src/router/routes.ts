@@ -24,6 +24,38 @@ export const routes = [
     },
   },
   {
+    path: '/shopping/customer',
+    component: () => import('@/views/shopping/customer.vue'),
+    meta: {
+      title: 'shopping/customer',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/shopping/detail',
+    component: () => import('@/views/shopping/detail.vue'),
+    meta: {
+      title: 'shopping/detail',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/mango',
+    component: () => import('@/views/mango/index.vue'),
+    meta: {
+      title: 'mango',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/jxla',
+    component: () => import('@/views/appH5/jxla.vue'),
+    meta: {
+      title: 'jxla',
+      keepAlive: true,
+    },
+  },
+  {
     path: '/eqxiul',
     component: () => import('@/views/eqxiul/index.vue'),
     meta: {
