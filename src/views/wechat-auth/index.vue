@@ -127,7 +127,7 @@
 <script setup lang="ts">
   import { showToast } from 'vant';
   import { ref, onMounted } from 'vue';
-  import { getWeChatAuthInfo } from '@/api';
+  // import { getWeChatAuthInfo } from '@/api';
   // 响应式数据
   const authStatus = ref<'loading' | 'success' | 'failed'>('loading');
   const errorMessage = ref('');
@@ -140,28 +140,30 @@
     await new Promise((resolve) => setTimeout(resolve, 1500));
     authStatus.value = 'loading';
     isLoading.value = true;
-    try {
-      const res = await getWeChatAuthInfo();
+    authStatus.value = 'success';
+    showToast('授权成功！');
+    // try {
+    //   // const res = await getWeChatAuthInfo();
 
-      // 根据接口返回结果判断授权状态
-      if (res.code === 0 || res.msg === '授权成功' || res.success === true) {
-        authStatus.value = 'success';
-        showToast('授权成功！');
-      } else {
-        authStatus.value = 'failed';
-        errorMessage.value = res.msg || res.message || '授权过程中发生未知错误';
-        showToast('授权失败，请重试');
-      }
-    } catch (error) {
-      // 接口调用失败，显示失败状态
-      authStatus.value = 'failed';
-      errorMessage.value = '网络连接异常，请检查网络后重试';
-      showToast('网络异常，请检查网络连接');
-      console.error('授权接口调用失败:', error);
-    } finally {
-      // 无论成功失败，都要重置 loading 状态
-      isLoading.value = false;
-    }
+    //   // 根据接口返回结果判断授权状态
+    //   if (res.code === 0 || res.msg === '授权成功' || res.success === true) {
+    //     authStatus.value = 'success';
+    //     showToast('授权成功！');
+    //   } else {
+    //     authStatus.value = 'failed';
+    //     errorMessage.value = res.msg || res.message || '授权过程中发生未知错误';
+    //     showToast('授权失败，请重试');
+    //   }
+    // } catch (error) {
+    //   // 接口调用失败，显示失败状态
+    //   authStatus.value = 'failed';
+    //   errorMessage.value = '网络连接异常，请检查网络后重试';
+    //   showToast('网络异常，请检查网络连接');
+    //   console.error('授权接口调用失败:', error);
+    // } finally {
+    //   // 无论成功失败，都要重置 loading 状态
+    //   isLoading.value = false;
+    // }
   };
 
   const showContactModal = () => {

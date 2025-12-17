@@ -41,7 +41,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       open: true,
       proxy: {
         '/wechat-api': {
-          target: 'http://cps.easyipx.nmread.com',
+          target: 'http://121.40.198.105:9250',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/wechat-api`), ''),
