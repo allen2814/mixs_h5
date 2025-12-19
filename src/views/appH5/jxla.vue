@@ -2,7 +2,7 @@
   const handleClick = (index: number) => {
     const params = {
       newAlbumId: 607,
-      newTrackId: index === 1 ? 5576 : 5604,
+      newTrackId: index === 1 ? 5718 : 5717,
       position: 0,
     };
     (window as any).navigateToPage('/player3', params);
