@@ -54,7 +54,7 @@ export function createVitePlugins(env: ViteEnv, isBuild: boolean) {
   VITE_USE_REPORT && vitePlugins.push(ConfigVisualizerConfig());
 
   // vite-plugin-mock
-  // VITE_USE_MOCK && vitePlugins.push(ConfigMockPlugin(isBuild));
+  // vitePlugins.push(ConfigMockPlugin());
 
   // vite-plugin-svg-icons
   vitePlugins.push(ConfigSvgIconsPlugin(isBuild));

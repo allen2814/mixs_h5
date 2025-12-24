@@ -166,3 +166,62 @@ export function get2025MoonRanking(type: 'feeding' | 'master' = 'feeding') {
 export function getWeChatAuthInfo() {
   return http.get('/wechat-api/wechat/response');
 }
+
+// 手办商城相关接口
+/**
+ * 获取商品列表
+ * @param params 查询参数
+ * @returns UseAxiosReturn
+ */
+export function getReviewShoppingProducts(params?: { page?: number; pageSize?: number; keyword?: string }) {
+  return http.get('/api/review-shopping/products', { params });
+}
+
+/**
+ * 获取商品详情
+ * @param id 商品ID
+ * @returns UseAxiosReturn
+ */
+export function getReviewShoppingProductDetail(id: number) {
+  return http.get(`/api/review-shopping/products/${id}`);
+}
+
+/**
+ * 创建订单
+ * @param data 订单数据
+ * @returns UseAxiosReturn
+ */
+export function createReviewShoppingOrder(data: {
+  products: Array<{ productId: number; styleId: number; quantity: number }>;
+  receiver: { name: string; phone: string; address: string };
+  paymentMethod: string;
+}) {
+  return http.post('/api/review-shopping/orders', data);
+}
+
+/**
+ * 获取订单列表
+ * @returns UseAxiosReturn
+ */
+export function getReviewShoppingOrders() {
+  return http.get('/api/review-shopping/orders');
+}
+
+/**
+ * 获取订单详情
+ * @param id 订单ID
+ * @returns UseAxiosReturn
+ */
+export function getReviewShoppingOrderDetail(id: number) {
+  return http.get(`/api/review-shopping/orders/${id}`);
+}
+
+/**
+ * 支付订单
+ * @param id 订单ID
+ * @param paymentMethod 支付方式
+ * @returns UseAxiosReturn
+ */
+export function payReviewShoppingOrder(id: number, paymentMethod: string) {
+  return http.post(`/api/review-shopping/orders/${id}/pay`, { paymentMethod });
+}

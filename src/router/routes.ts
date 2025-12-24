@@ -1,6 +1,14 @@
 export const routes = [
   {
     path: '/',
+    component: () => import('@/views/reviewShopping/index.vue'),
+    meta: {
+      title: 'reviewShopping',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/shopping',
     component: () => import('@/views/shopping/index.vue'),
     meta: {
       title: 'shopping',
@@ -36,6 +44,14 @@ export const routes = [
     component: () => import('@/views/shopping/detail.vue'),
     meta: {
       title: 'shopping/detail',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/xzw',
+    component: () => import('@/views/appH5/xzw.vue'),
+    meta: {
+      title: 'xzw',
       keepAlive: true,
     },
   },
@@ -326,6 +342,87 @@ export const routes = [
     component: () => import('@/views/login/index.vue'),
     meta: {
       title: '',
+      keepAlive: true,
+    },
+  },
+  // 手办商城路由
+  {
+    path: '/review-shopping',
+    component: () => import('@/views/reviewShopping/index.vue'),
+    meta: {
+      title: '兔U谷',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/detail/:id',
+    component: () => import('@/views/reviewShopping/detail.vue'),
+    meta: {
+      title: '商品详情',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/order',
+    component: () => import('@/views/reviewShopping/order.vue'),
+    meta: {
+      title: '下单付款',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/myorder',
+    component: () => import('@/views/reviewShopping/myorder.vue'),
+    meta: {
+      title: '我的订单',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/order-detail/:id',
+    component: () => import('@/views/reviewShopping/order-detail.vue'),
+    meta: {
+      title: '订单详情',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/customer',
+    component: () => import('@/views/reviewShopping/customer.vue'),
+    meta: {
+      title: '客服',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/address',
+    component: () => import('@/views/reviewShopping/address.vue'),
+    meta: {
+      title: '收货地址管理',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/address-edit',
+    component: () => import('@/views/reviewShopping/address-edit.vue'),
+    meta: {
+      title: '编辑地址',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/cart',
+    component: () => import('@/views/reviewShopping/cart.vue'),
+    meta: {
+      title: '购物车',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/review-shopping/favorites',
+    component: () => import('@/views/reviewShopping/favorites.vue'),
+    meta: {
+      title: '我的收藏',
       keepAlive: true,
     },
   },

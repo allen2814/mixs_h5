@@ -2,8 +2,12 @@
  * @name ConfigMockPlugin
  * @description 引入mockjs，本地模拟接口
  */
+import { viteMockServe } from 'vite-plugin-mock';
 
 export const ConfigMockPlugin = () => {
-  // 完全禁用mock插件
-  return null;
+  return viteMockServe({
+    mockPath: 'mock',
+    enable: true,
+    watchFiles: true,
+  });
 };
