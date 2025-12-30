@@ -1,15 +1,19 @@
 <script lang="ts" setup>
   import { ref } from 'vue';
-  import { Popup } from 'vant';
+  import { Popup, showToast } from 'vant';
   import 'vant/es/popup/style/index';
   import 'vant/es/field/style/index';
   import { phoneRegex } from '@/utils/regx';
   import { MANGO_CONTENT_MEMBER, MANGO_CONTENT_RENEWAL, MANGO_CONTENT_PRODUCT } from './const';
+  import { getPermissionInfo, getPermissionInfoStatus } from '@/api';
+  import { useRoute, useRouter } from 'vue-router';
 
   const phone = ref('');
   const agreed = ref(true);
   const showAgreementModal = ref(false);
   const currentAgreement = ref<'service' | 'renewal' | 'product' | null>(null);
+  const route = useRoute();
+  const router = useRouter();
 
   // 协议内容
   const agreementContent = {
@@ -28,15 +32,26 @@
     currentAgreement.value = null;
   };
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (!phone.value) {
+      showToast('请输入手机号');
       return;
     }
     if (!phoneRegex.test(phone.value)) {
+      showToast('请输入正确的手机号');
       return;
     }
     if (!agreed.value) {
+      showToast('请同意协议');
       return;
+    }
+    const code = await getPermissionInfoStatus({ spid: '391' });
+    const landingPage = window.location.origin + route.fullPath;
+    const res = await getPermissionInfo({ mobile: phone.value, landingPage, optype: 'vcode', ...code.data });
+    if (res.code === '00') {
+      window.location.href = res.url;
+    } else {
+      showToast(res.msg);
     }
   };
 </script>
@@ -58,7 +73,7 @@
           <span class="agreement-link" @click="openAgreement('renewal')">《自动续费协议》</span>
           <span class="agreement-link" @click="openAgreement('product')">《产品说明》</span>
         </div>
-        <img src="/assets/images/mango/step1.gif" alt="" style=" position: absolute; top: -40px; left: 0;width: 200px" />
+        <img src="/assets/images/mango/step1.gif" alt="" style="position: absolute; top: -40px; left: 0; width: 200px" />
         <div class="login-button" @click="handleLogin">
           <img src="/assets/images/mango/button.gif" alt="立即登录" />
         </div>

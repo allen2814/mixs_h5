@@ -225,3 +225,48 @@ export function getReviewShoppingOrderDetail(id: number) {
 export function payReviewShoppingOrder(id: number, paymentMethod: string) {
   return http.post(`/api/review-shopping/orders/${id}/pay`, { paymentMethod });
 }
+
+// AI相册支付相关接口
+/**
+ * AI相册微信支付
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function aiPlayApplyWxpay(data?: any) {
+  return http.post('/v1/activity/ai_play_apply/wxpay', data);
+}
+
+/**
+ * AI相册支付宝支付
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function aiPlayApplyAlipay(data?: any) {
+  return http.post('/v1/activity/ai_play_apply/alipay', data);
+}
+
+/**
+ * AI相册支付查询
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function aiPlayApplyQuery(params: { outTradeNo: string }) {
+  return http.get('/v1/activity/ai_play_apply/pay_status', { params });
+}
+
+// 权限益相关接口
+/**
+ * 获取权限益信息
+ * @returns UseAxiosReturn
+ */
+export function getPermissionInfo(data: any) {
+  return http.post('/quanyi/api/quanyiReq', data);
+}
+
+/**
+ * 获取权限益信息
+ * @returns UseAxiosReturn
+ */
+export function getPermissionInfoStatus(params: { spid: string }) {
+  return http.get('/quanyi/api/promotion/params', { params });
+}

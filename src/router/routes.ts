@@ -8,6 +8,30 @@ export const routes = [
     },
   },
   {
+    path: '/ymcg',
+    component: () => import('@/views/appH5/ymcg.vue'),
+    meta: {
+      title: 'ymcg',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/xszs',
+    component: () => import('@/views/appH5/xszs.vue'),
+    meta: {
+      title: 'xszs',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/aialbum',
+    component: () => import('@/views/aiAlbum/index.vue'),
+    meta: {
+      title: 'aiAlbum',
+      keepAlive: true,
+    },
+  },
+  {
     path: '/shopping',
     component: () => import('@/views/shopping/index.vue'),
     meta: {

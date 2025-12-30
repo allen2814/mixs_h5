@@ -58,9 +58,15 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           ws: true,
         },
         '/v1': {
-          target: 'http://bunnyweb.mixs.cn',
+          target: 'http://dev.bunnyweb.mixs.cn',
           changeOrigin: true,
           ws: true,
+        },
+        '/quanyi': {
+          target: 'https://api.easyipx.zuidie.net',
+          changeOrigin: true,
+          ws: true,
+          rewrite: (path) => path.replace(new RegExp(`^/quanyi`), ''),
         },
       },
     },

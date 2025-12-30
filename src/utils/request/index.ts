@@ -23,10 +23,10 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
-    if (res.code === 200 || res.code === 0) {
+    if (res.code === 200 || res.code === 0 || res.code === '00') {
       return res;
     } else {
-      return Promise.reject(res.message || 'Error');
+      return Promise.reject(res.message || res.msg || 'Error');
     }
   },
   (error: AxiosError) => {
