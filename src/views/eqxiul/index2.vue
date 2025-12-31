@@ -14,7 +14,7 @@
 
 <template>
   <div class="eqxiul-course-page">
-    <img class="bg" src="/assets/images/eqxiul/bg.webp" alt="" />
+    <img class="bg" src="/assets/images/eqxiul/bg.png" alt="" />
     <img class="text" src="/assets/images/eqxiul/text2.png" alt="" />
     <span class="text-title">电话：18511281126</span>
     <div class="text-content">
@@ -32,30 +32,31 @@
 </template>
 <style lang="scss" scoped>
   .eqxiul-course-page {
-    background-color: #eeeeee;
-    position: relative;
-    padding-bottom: 20px;
-    padding-top: 20px;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    position: relative;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: #eee;
 
     .bg {
       width: 320px;
     }
+
     .text-title {
-      color: #000;
-      font-size: 14px;
       width: 100%;
       margin-left: 70px;
+      color: #000;
+      font-size: 14px;
     }
 
     .text-content {
-      width: 320px;
-      padding: 20px;
       display: flex;
       flex-direction: column;
+      width: 320px;
+      padding: 20px;
       gap: 20px;
 
       .form-item {
@@ -69,15 +70,15 @@
         }
 
         .form-input {
+          box-sizing: border-box;
           width: 100%;
           height: 44px;
           padding: 0 12px;
-          background-color: #fff;
           border: none;
           border-radius: 4px;
-          font-size: 14px;
+          background-color: #fff;
           color: #333;
-          box-sizing: border-box;
+          font-size: 14px;
 
           &::placeholder {
             color: #999;
@@ -92,13 +93,13 @@
       .submit-btn {
         width: 100%;
         height: 44px;
-        background-color: #007aff;
-        color: #fff;
+        margin-top: 10px;
         border: none;
         border-radius: 4px;
+        background-color: #007aff;
+        color: #fff;
         font-size: 16px;
         cursor: pointer;
-        margin-top: 10px;
 
         &:active {
           opacity: 0.8;
