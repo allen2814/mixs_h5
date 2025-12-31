@@ -32,46 +32,6 @@ export const routes = [
     },
   },
   {
-    path: '/shopping',
-    component: () => import('@/views/shopping/index.vue'),
-    meta: {
-      title: 'shopping',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/shopping/myorder',
-    component: () => import('@/views/shopping/myorder.vue'),
-    meta: {
-      title: 'shopping/myorder',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/shopping/order',
-    component: () => import('@/views/shopping/order.vue'),
-    meta: {
-      title: 'shopping/order',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/shopping/customer',
-    component: () => import('@/views/shopping/customer.vue'),
-    meta: {
-      title: 'shopping/customer',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/shopping/detail',
-    component: () => import('@/views/shopping/detail.vue'),
-    meta: {
-      title: 'shopping/detail',
-      keepAlive: true,
-    },
-  },
-  {
     path: '/xzw',
     component: () => import('@/views/appH5/xzw.vue'),
     meta: {
@@ -316,30 +276,6 @@ export const routes = [
     component: () => import('@/views/member/index.vue'),
     meta: {
       title: 'tabbar.member',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/demo',
-    component: () => import('@/views/demo/index.vue'),
-    meta: {
-      title: 'tabbar.demo',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/payment-debug',
-    component: () => import('@/views/payment-debug/index.vue'),
-    meta: {
-      title: '支付调试',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/domain-check',
-    component: () => import('@/views/payment-debug/domain-check.vue'),
-    meta: {
-      title: '域名配置检查',
       keepAlive: true,
     },
   },
