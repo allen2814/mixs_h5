@@ -1,9 +1,9 @@
 export const routes = [
   {
     path: '/',
-    component: () => import('@/views/reviewShopping/index.vue'),
+    component: () => import('@/views/appH5wechatPay/index.vue'),
     meta: {
-      title: 'reviewShopping',
+      title: 'appH5wechatPay',
       keepAlive: true,
     },
   },
@@ -293,6 +293,14 @@ export const routes = [
     component: () => import('@/views/wechat-auth/index.vue'),
     meta: {
       title: '公众号授权',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/appH5wechatPay',
+    component: () => import('@/views/appH5wechatPay/index.vue'),
+    meta: {
+      title: '微信支付',
       keepAlive: true,
     },
   },

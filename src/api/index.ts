@@ -115,6 +115,25 @@ export function wxpayPayment(data: { activityId: string }) {
 }
 
 /**
+ * 新年套餐微信支付
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function newYearPackageWxpay(data: Record<string, any>, token: string) {
+  const formData = new FormData();
+  Object.keys(data).forEach((key) => {
+    formData.append(key, data[key]);
+  });
+
+  return http.post('/v1/new_year_package/wxpay', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: token,
+    },
+  });
+}
+
+/**
  * 查询支付状态
  * @param orderId 订单ID
  * @returns UseAxiosReturn
