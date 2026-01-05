@@ -15,8 +15,11 @@
 <template>
   <div class="eqxiul-course-page">
     <img class="bg" src="/assets/images/eqxiul/bg.png" alt="" />
-    <img class="text" src="/assets/images/eqxiul/text.png" alt="" />
-    <span class="text-title">电话：15596430287</span>
+    <div class="text-box">
+      <span class="text-name">兔悠达人传媒（广西）有限公司</span>
+      <span class="text-address">地址：中国(广西)自由贸易试验区南宁片区五象大道403号富雅.国际金融中心G1栋三十九层3901号办公</span>
+      <span class="text-title">电话：15596430287</span>
+    </div>
     <div class="text-content">
       <div class="form-item">
         <label class="form-label">姓名</label>
@@ -45,11 +48,12 @@
       width: 320px;
     }
 
-    .text-title {
-      width: 100%;
-      margin-left: 70px;
-      color: #000;
-      font-size: 14px;
+    .text-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 30px;
+      gap: 10px;
     }
 
     .text-content {

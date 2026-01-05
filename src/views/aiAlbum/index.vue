@@ -1,10 +1,22 @@
 <script lang="ts" setup>
-  import { ref } from 'vue';
+  import { ref, onMounted, computed } from 'vue';
   import { showToast, showLoadingToast, closeToast } from 'vant';
-  import { aiPlayApplyWxpay, aiPlayApplyAlipay, aiPlayApplyQuery } from '@/api';
-  import { useRoute } from 'vue-router';
+  import { aiPlayApplyWxpay, aiPlayApplyAlipay, aiPlayApplyQuery, aiPlayApplyWechatGetCode, aiPlayApplyWxjsapipay } from '@/api';
+  import { useRoute, useRouter } from 'vue-router';
 
   const route = useRoute();
+  const router = useRouter();
+
+  // 根据 query 参数判断显示的公司信息
+  const companyInfo = computed(() => {
+    const type = route.query.type;
+    if (type === '1') {
+      return '兔悠科技（杭州）有限公司';
+    } else if (type === '2') {
+      return '兔悠控股（杭州）有限公司';
+    }
+    return '';
+  });
 
   const showPaymentModal = ref(false);
   const selectedPayment = ref('alipay'); // 默认选中支付宝
@@ -28,33 +40,44 @@
     });
 
     try {
-      let url = '';
-      let redi = '';
-      let query = '';
+      const baseUrl = companyInfo.value ? 'https://hz.m5.zuidie.net/aialbum' : 'https://bunnyu.mixs.cn/aialbum';
       if (selectedPayment.value === 'wechat') {
         // 微信支付
+        // 判断是否在微信环境下，如果是则使用JSAPI支付
+        if (isWechatBrowser()) {
+          closeToast();
+          showPaymentModal.value = false;
+          // 使用JSAPI支付流程
+          await handleWechatJsapiPay();
+          return;
+        }
+
+        // 非微信环境，使用H5支付
         const response = await aiPlayApplyWxpay();
-        url = response.data?.unifiedOrder?.mweb_url;
-        redi = 'redirect_url=';
-        query = `outTradeNo=${response.data?.outTradeNo}`;
+        const url = response.data?.unifiedOrder?.mweb_url;
+        const redi = 'redirect_url=';
+        const query = `outTradeNo=${response.data?.outTradeNo}`;
+        const redirectUrl = `${baseUrl}?${query}`;
+        const redirect = url + '&' + redi + encodeURIComponent(redirectUrl);
+        closeToast();
+        showPaymentModal.value = false;
+        window.location.href = redirect;
       } else {
         // 支付宝支付
         const response = await aiPlayApplyAlipay();
-        url = response.data?.aliPayUrl;
-        redi = 'return_url=';
-        query = `outTradeNo=${response.data?.outTradeNo}`;
+        const url = response.data?.aliPayUrl;
+        const redi = 'return_url=';
+        const query = `outTradeNo=${response.data?.outTradeNo}`;
+        const redirectUrl = `${baseUrl}?${query}`;
+        const redirect = url + '&' + redi + encodeURIComponent(redirectUrl);
+        closeToast();
+        showPaymentModal.value = false;
+        window.location.href = redirect;
       }
-      closeToast();
-      showPaymentModal.value = false;
-      const baseUrl = 'https://bunnyu.mixs.cn/aialbum';
-      const redirectUrl = `${baseUrl}?${query}`;
-      const redirect = url + '&' + redi + encodeURIComponent(redirectUrl);
-      window.location.href = redirect;
     } catch (error: any) {
       closeToast();
       showToast(error.message || '支付失败，请重试');
       console.error('支付失败', error);
-    } finally {
       paying.value = false;
     }
   };
@@ -72,10 +95,93 @@
     showPaymentModal.value = false;
   };
 
+  /**
+   * 检测是否在微信环境中
+   */
+  const isWechatBrowser = (): boolean => {
+    const ua = navigator.userAgent.toLowerCase();
+    return ua.includes('micromessenger');
+  };
+
+  /**
+   * 处理微信JSAPI支付
+   */
+  const handleWechatJsapiPay = async () => {
+    try {
+      // 1. 获取授权URL
+      const codeResponse = await aiPlayApplyWechatGetCode();
+      const authUrl = codeResponse.data?.url;
+
+      if (!authUrl) {
+        throw new Error('获取授权地址失败');
+      }
+
+      // 2. 跳转到授权地址进行静默登录
+      window.location.href = authUrl;
+    } catch (error: any) {
+      closeToast();
+      showToast(error.message || '获取授权失败，请重试');
+      console.error('获取授权失败', error);
+      paying.value = false;
+    }
+  };
+
+  /**
+   * 使用code进行JSAPI支付
+   */
+  const processJsapiPay = async (code: string) => {
+    try {
+      showLoadingToast({
+        message: '处理中...',
+        forbidClick: true,
+      });
+
+      // 调用JSAPI支付接口
+      const response = await aiPlayApplyWxjsapipay({ code });
+
+      // 如果返回了支付结果，检查支付状态
+      if (response.data?.outTradeNo) {
+        // 等待一下再查询支付状态
+        setTimeout(async () => {
+          try {
+            await checkPayment(response.data.outTradeNo);
+          } catch (error) {
+            console.error('支付状态查询失败', error);
+          }
+        }, 1000);
+      } else {
+        closeToast();
+        showToast('支付处理中，请稍候...');
+      }
+    } catch (error: any) {
+      closeToast();
+      showToast(error.message || '支付失败，请重试');
+      console.error('JSAPI支付失败', error);
+    } finally {
+      paying.value = false;
+    }
+  };
+
   onMounted(() => {
     const urlParams = route.query;
+
+    // 处理支付回调
     if (urlParams.outTradeNo) {
       checkPayment(urlParams.outTradeNo as string);
+      return;
+    }
+
+    // 处理微信授权回调的code参数
+    if (urlParams.code) {
+      const code = urlParams.code as string;
+      // 清除URL中的code参数，避免重复处理
+      const { code: _, ...restQuery } = route.query;
+      router.replace({
+        path: route.path,
+        query: restQuery,
+      });
+      // 使用code进行JSAPI支付
+      processJsapiPay(code);
     }
   });
 </script>
@@ -84,6 +190,11 @@
   <div class="ai-album-page">
     <img class="bg" src="/assets/images/aiAlbum/bg.png" alt="兔U" />
     <img class="album-button" src="/assets/images/aiAlbum/button.png" alt="兔U" @click="handleClick()" />
+
+    <!-- 底部公司信息 -->
+    <div v-if="companyInfo" class="company-info">
+      {{ companyInfo }}
+    </div>
 
     <!-- 支付弹窗 -->
     <van-popup
@@ -130,34 +241,43 @@
 </template>
 <style lang="scss" scoped>
   .ai-album-page {
-    display: flex;
     position: relative;
-    align-items: flex-end;
-    justify-content: center;
     width: 100%;
-    min-height: 100vh;
+    min-height: 110vh;
+    padding-bottom: 100px;
+    background: #f4e2c0;
 
     .bg {
       width: 100%;
       height: auto;
-      min-height: 100vh;
+      min-height: 110vh;
       object-fit: cover;
     }
+
     .album-button {
       position: fixed;
+      z-index: 10;
       bottom: 10px;
       left: 50%;
-      transform: translateX(-50%);
       width: 175px;
       height: auto;
+      transform: translateX(-50%);
       object-fit: cover;
+    }
+
+    .company-info {
+      padding: 0 20px;
+      color: #080808;
+      font-size: 14px;
+      text-align: center;
+      backdrop-filter: blur(10px);
     }
   }
 
   .payment-modal {
     padding: 0;
-    background: #fff;
     border-radius: 16px 16px 0 0;
+    background: #fff;
 
     .payment-header {
       padding: 20px 20px 12px;
@@ -172,12 +292,12 @@
 
     .payment-price {
       padding: 0 20px 20px;
-      color: #ff4444;
+      color: #f44;
       font-size: 40px;
       font-weight: 700;
-      text-align: center;
       letter-spacing: 0;
       line-height: 1.2;
+      text-align: center;
     }
 
     .payment-methods {
@@ -203,7 +323,7 @@
         }
 
         &.selected {
-          border-color: #ff4444;
+          border-color: #f44;
           background: #fff;
         }
 
@@ -233,11 +353,11 @@
 
         .method-check {
           display: flex;
+          flex-shrink: 0;
           align-items: center;
           justify-content: center;
           width: 24px;
           height: 24px;
-          flex-shrink: 0;
 
           .check-circle {
             width: 20px;
@@ -259,15 +379,15 @@
         height: 48px;
         border: none;
         background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
-        box-shadow: 0 2px 8px rgba(255, 107, 53, 0.25);
+        box-shadow: 0 2px 8px rgb(255 107 53 / 25%);
         color: #fff;
         font-size: 17px;
         font-weight: 600;
         letter-spacing: 0.5px;
 
         &:active {
-          opacity: 0.85;
           transform: scale(0.98);
+          opacity: 0.85;
         }
       }
     }

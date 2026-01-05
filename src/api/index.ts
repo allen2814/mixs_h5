@@ -273,6 +273,23 @@ export function aiPlayApplyQuery(params: { outTradeNo: string }) {
   return http.get('/v1/activity/ai_play_apply/pay_status', { params });
 }
 
+/**
+ * AI相册微信授权获取code
+ * @returns UseAxiosReturn
+ */
+export function aiPlayApplyWechatGetCode() {
+  return http.get('/v1/activity/ai_play_apply/wechat/outh/get_code');
+}
+
+/**
+ * AI相册微信JSAPI支付
+ * @param data 支付信息
+ * @returns UseAxiosReturn
+ */
+export function aiPlayApplyWxjsapipay(data: { code: string }) {
+  return http.post('/v1/activity/ai_play_apply/wxjsapipay', data);
+}
+
 // 权限益相关接口
 /**
  * 获取权限益信息
