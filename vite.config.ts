@@ -14,6 +14,24 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
   const env = loadEnv(mode, root);
   const viteEnv = wrapperEnv(env);
 
+  /** 通过 HTTPS 域名访问本地 dev（如内网穿透）时，用于 HMR WebSocket 对齐公网地址 */
+  const devPublicUrl = (env.VITE_DEV_PUBLIC_URL || '').trim();
+  let devServerHmr: { host: string; protocol: 'ws' | 'wss'; clientPort: number } | undefined;
+  if (devPublicUrl) {
+    try {
+      const u = new URL(devPublicUrl);
+      const isHttps = u.protocol === 'https:';
+      const clientPort = u.port ? Number(u.port) : isHttps ? 443 : 80;
+      devServerHmr = {
+        host: u.hostname,
+        protocol: isHttps ? 'wss' : 'ws',
+        clientPort,
+      };
+    } catch {
+      devServerHmr = undefined;
+    }
+  }
+
   return {
     base: '/',
     root,
@@ -39,6 +57,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       port: 8080,
       host: '0.0.0.0', // 支持所有IP访问，包括127.0.0.1
       open: true,
+      ...(devServerHmr ? { hmr: devServerHmr } : {}),
       proxy: {
         '/wechat-api': {
           target: 'http://121.40.198.105:9250',
@@ -52,18 +71,20 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
         },
+        /** 动漫等 /app/v1/* 接口（开发环境经域名访问时需走代理） */
+        '/app': {
+          target: 'https://bunnyu.mixs.cn',
+          changeOrigin: true,
+          ws: true,
+        },
         '/basic-api': {
           target: 'https://bunnyu.mixs.cn',
           changeOrigin: true,
           ws: true,
         },
-        '/v1': {
-          target: 'http://dev.bunnyweb.mixs.cn',
-          changeOrigin: true,
-          ws: true,
-        },
+        /* 勿配置 path 为 /anime：会与前端路由 /animeDetail 前缀冲突，请求会被代理走导致 404 */
         '/quanyi': {
-          target: 'https://api.easyipx.zuidie.net',
+          target: 'http://quanyipingtaiapi.mixs.cn',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/quanyi`), ''),

@@ -106,6 +106,11 @@
     // 优先从 URL query 参数获取数据
     const queryData = getDataFromQuery();
     if (queryData) {
+      // 如果是项目中自己的请求，就直接跳转页面
+      if (queryData.redirect) {
+        window.location.href = queryData.redirect;
+        return;
+      }
       const { token, payType: _payType, currentPageUrl = '', currentRoute = '', ...rest } = queryData;
       // URLSearchParams 会自动解码，但为了确保正确，再次解码
       const decodedPageUrl = currentPageUrl ? decodeURIComponent(currentPageUrl) : '';
@@ -180,61 +185,61 @@
 
 <style scoped lang="scss">
   .wechat-pay-page {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
+    position: relative;
+    box-sizing: border-box;
     align-items: center;
     justify-content: center;
+    min-height: 100vh;
     padding: 20px;
-    box-sizing: border-box;
-    position: relative;
     overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   }
 
   .content {
     position: relative;
     z-index: 2;
-    text-align: center;
     color: #fff;
+    text-align: center;
   }
 
   .icon-wrapper {
     margin-bottom: 32px;
-    animation: fadeInDown 0.6s ease-out;
+    animation: fade-in-down 0.6s ease-out;
   }
 
   .wechat-icon {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 15%);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 10%);
     color: #07c160;
+    backdrop-filter: blur(10px);
   }
 
   .title {
+    margin: 0 0 12px;
+    animation: fade-in-up 0.6s ease-out 0.2s both;
     font-size: 36px;
     font-weight: 700;
-    margin: 0 0 12px 0;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    animation: fadeInUp 0.6s ease-out 0.2s both;
+    text-shadow: 0 2px 10px rgb(0 0 0 / 20%);
   }
 
   .subtitle {
-    font-size: 16px;
+    margin: 0 0 48px;
+    animation: fade-in-up 0.6s ease-out 0.3s both;
     opacity: 0.9;
-    margin: 0 0 48px 0;
-    animation: fadeInUp 0.6s ease-out 0.3s both;
+    font-size: 16px;
   }
 
   .loading-wrapper {
     margin: 48px 0;
-    animation: fadeInUp 0.6s ease-out 0.4s both;
+    animation: fade-in-up 0.6s ease-out 0.4s both;
   }
 
   .loading-dots {
@@ -245,9 +250,9 @@
     span {
       width: 12px;
       height: 12px;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 50%;
       animation: bounce 1.4s infinite ease-in-out both;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 90%);
 
       &:nth-child(1) {
         animation-delay: -0.32s;
@@ -265,75 +270,77 @@
 
   .tips {
     margin-top: 48px;
-    animation: fadeInUp 0.6s ease-out 0.5s both;
+    animation: fade-in-up 0.6s ease-out 0.5s both;
   }
 
   .tip-text {
-    font-size: 14px;
-    opacity: 0.8;
     margin: 0;
+    opacity: 0.8;
+    font-size: 14px;
   }
 
   .bg-decoration {
     position: absolute;
+    z-index: 1;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
     overflow: hidden;
   }
 
   .circle {
     position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
     animation: float 20s infinite ease-in-out;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 10%);
 
     &.circle-1 {
-      width: 300px;
-      height: 300px;
       top: -150px;
       right: -150px;
+      width: 300px;
+      height: 300px;
       animation-delay: 0s;
     }
 
     &.circle-2 {
-      width: 200px;
-      height: 200px;
       bottom: -100px;
       left: -100px;
+      width: 200px;
+      height: 200px;
       animation-delay: -5s;
     }
 
     &.circle-3 {
-      width: 150px;
-      height: 150px;
       top: 50%;
       left: 10%;
+      width: 150px;
+      height: 150px;
       animation-delay: -10s;
     }
   }
 
-  @keyframes fadeInDown {
+  @keyframes fade-in-down {
     from {
-      opacity: 0;
       transform: translateY(-30px);
+      opacity: 0;
     }
+
     to {
-      opacity: 1;
       transform: translateY(0);
+      opacity: 1;
     }
   }
 
-  @keyframes fadeInUp {
+  @keyframes fade-in-up {
     from {
-      opacity: 0;
       transform: translateY(30px);
+      opacity: 0;
     }
+
     to {
-      opacity: 1;
       transform: translateY(0);
+      opacity: 1;
     }
   }
 
@@ -344,6 +351,7 @@
       transform: scale(0);
       opacity: 0.5;
     }
+
     40% {
       transform: scale(1);
       opacity: 1;
@@ -355,9 +363,11 @@
     100% {
       transform: translate(0, 0) rotate(0deg);
     }
+
     33% {
       transform: translate(30px, -30px) rotate(120deg);
     }
+
     66% {
       transform: translate(-20px, 20px) rotate(240deg);
     }

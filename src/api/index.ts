@@ -306,3 +306,26 @@ export function getPermissionInfo(data: any) {
 export function getPermissionInfoStatus(params: { spid: string }) {
   return http.get('/quanyi/api/promotion/params', { params });
 }
+
+/**
+ * 推广活动参数（含手机号）
+ */
+export function postPromotionParams(data: Record<string, unknown>) {
+  return http.post('/quanyi/api/quanyiReq', data);
+}
+
+/**
+ * 动漫剧集详情（当前播放/专辑信息）
+ */
+export function getAnimeEpisodeInfo(params: { episodeId: string | number }) {
+  return http.get('/app/v1/anime/episode/info', { params });
+}
+
+/**
+ * 猜你喜欢
+ */
+export function getAnimeGuessYouLike(params?: { page?: number; pageSize?: number }) {
+  const page = params?.page ?? 1;
+  const pageSize = params?.pageSize ?? 10;
+  return http.get('/app/v1/anime/guessYouLike', { params: { page, pageSize } });
+}

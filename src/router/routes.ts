@@ -8,6 +8,30 @@ export const routes = [
     },
   },
   {
+    path: '/animeDetail',
+    component: () => import('@/views/animeDetail/index.vue'),
+    meta: {
+      title: 'animeDetail',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/shuqi',
+    component: () => import('@/views/appH5/shuqi.vue'),
+    meta: {
+      title: 'shuqi',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/dtstj',
+    component: () => import('@/views/appH5/dtstj.vue'),
+    meta: {
+      title: 'dtstj',
+      keepAlive: true,
+    },
+  },
+  {
     path: '/ymcg',
     component: () => import('@/views/appH5/ymcg.vue'),
     meta: {
@@ -20,6 +44,14 @@ export const routes = [
     component: () => import('@/views/appH5/xszs.vue'),
     meta: {
       title: 'xszs',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/xszshd',
+    component: () => import('@/views/appH5/xszshd.vue'),
+    meta: {
+      title: 'xszshd',
       keepAlive: true,
     },
   },
@@ -68,6 +100,14 @@ export const routes = [
     component: () => import('@/views/eqxiul/index2.vue'),
     meta: {
       title: 'eqxiul2',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/eqxiulzuidie',
+    component: () => import('@/views/eqxiul/indexzuidie.vue'),
+    meta: {
+      title: 'eqxiulzuidie',
       keepAlive: true,
     },
   },
@@ -314,86 +354,86 @@ export const routes = [
     },
   },
   // 手办商城路由
-  {
-    path: '/review-shopping',
-    component: () => import('@/views/reviewShopping/index.vue'),
-    meta: {
-      title: '兔U谷',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/detail/:id',
-    component: () => import('@/views/reviewShopping/detail.vue'),
-    meta: {
-      title: '商品详情',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/order',
-    component: () => import('@/views/reviewShopping/order.vue'),
-    meta: {
-      title: '下单付款',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/myorder',
-    component: () => import('@/views/reviewShopping/myorder.vue'),
-    meta: {
-      title: '我的订单',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/order-detail/:id',
-    component: () => import('@/views/reviewShopping/order-detail.vue'),
-    meta: {
-      title: '订单详情',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/customer',
-    component: () => import('@/views/reviewShopping/customer.vue'),
-    meta: {
-      title: '客服',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/address',
-    component: () => import('@/views/reviewShopping/address.vue'),
-    meta: {
-      title: '收货地址管理',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/address-edit',
-    component: () => import('@/views/reviewShopping/address-edit.vue'),
-    meta: {
-      title: '编辑地址',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/cart',
-    component: () => import('@/views/reviewShopping/cart.vue'),
-    meta: {
-      title: '购物车',
-      keepAlive: true,
-    },
-  },
-  {
-    path: '/review-shopping/favorites',
-    component: () => import('@/views/reviewShopping/favorites.vue'),
-    meta: {
-      title: '我的收藏',
-      keepAlive: true,
-    },
-  },
+  // {
+  //   path: '/review-shopping',
+  //   component: () => import('@/views/reviewShopping/index.vue'),
+  //   meta: {
+  //     title: '兔U谷',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/detail/:id',
+  //   component: () => import('@/views/reviewShopping/detail.vue'),
+  //   meta: {
+  //     title: '商品详情',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/order',
+  //   component: () => import('@/views/reviewShopping/order.vue'),
+  //   meta: {
+  //     title: '下单付款',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/myorder',
+  //   component: () => import('@/views/reviewShopping/myorder.vue'),
+  //   meta: {
+  //     title: '我的订单',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/order-detail/:id',
+  //   component: () => import('@/views/reviewShopping/order-detail.vue'),
+  //   meta: {
+  //     title: '订单详情',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/customer',
+  //   component: () => import('@/views/reviewShopping/customer.vue'),
+  //   meta: {
+  //     title: '客服',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/address',
+  //   component: () => import('@/views/reviewShopping/address.vue'),
+  //   meta: {
+  //     title: '收货地址管理',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/address-edit',
+  //   component: () => import('@/views/reviewShopping/address-edit.vue'),
+  //   meta: {
+  //     title: '编辑地址',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/cart',
+  //   component: () => import('@/views/reviewShopping/cart.vue'),
+  //   meta: {
+  //     title: '购物车',
+  //     keepAlive: true,
+  //   },
+  // },
+  // {
+  //   path: '/review-shopping/favorites',
+  //   component: () => import('@/views/reviewShopping/favorites.vue'),
+  //   meta: {
+  //     title: '我的收藏',
+  //     keepAlive: true,
+  //   },
+  // },
   // 匹配不到重定向会主页
   {
     // 找不到路由重定向到404页面

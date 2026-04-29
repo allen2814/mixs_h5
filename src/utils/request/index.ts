@@ -13,6 +13,7 @@ service.interceptors.request.use(
     if (userStore.token) {
       config.headers.Authorization = userStore.token;
     }
+    config.headers.referer = 'https://bunnyu.mixs.cn';
     return config;
   },
   (error: AxiosError) => {

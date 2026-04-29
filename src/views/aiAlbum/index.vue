@@ -11,11 +11,25 @@
   const companyInfo = computed(() => {
     const type = route.query.type;
     if (type === '1') {
-      return '兔悠科技（杭州）有限公司';
+      return {
+        name: '兔悠科技（杭州）有限公司',
+        address: '浙江省杭州市西湖区蒋村街道西溪壹号创意商务中心22幢102室',
+        phone: '18301255595',
+      };
     } else if (type === '2') {
-      return '兔悠控股（杭州）有限公司';
+      return {
+        name: '兔悠控股（杭州）有限公司',
+        address: '浙江省杭州市西湖区蒋村街道西溪壹号创意商务中心22幢',
+        phone: '18301255595',
+      };
+    } else if (type === '3') {
+      return {
+        name: '杭州醉蝶文化创意有限公司',
+        address: '浙江省杭州市西湖区龙章路159号5楼5278室',
+        phone: '18301255595',
+      };
     }
-    return '';
+    return null;
   });
 
   const showPaymentModal = ref(false);
@@ -40,7 +54,7 @@
     });
 
     try {
-      const baseUrl = companyInfo.value ? 'https://hz.m5.zuidie.net/aialbum' : 'https://bunnyu.mixs.cn/aialbum';
+      const baseUrl = companyInfo.value ? 'https://m1.zuidie.net/aialbum' : 'https://pay.mixs.cn/aialbum';
       if (selectedPayment.value === 'wechat') {
         // 微信支付
         // 判断是否在微信环境下，如果是则使用JSAPI支付
@@ -188,12 +202,18 @@
 
 <template>
   <div class="ai-album-page">
-    <img class="bg" src="/assets/images/aiAlbum/bg.png" alt="兔U" />
+    <img class="bg" src="/assets/images/aiAlbum/bg1.jpg" alt="兔U" />
+    <img class="bg" src="/assets/images/aiAlbum/bg2.jpg" alt="兔U" />
+    <img class="bg" src="/assets/images/aiAlbum/bg3.jpg" alt="兔U" />
+    <img class="bg" src="/assets/images/aiAlbum/bg4.jpg" alt="兔U" />
+    <img class="bg" src="/assets/images/aiAlbum/bg5.jpg" alt="兔U" />
     <img class="album-button" src="/assets/images/aiAlbum/button.png" alt="兔U" @click="handleClick()" />
 
     <!-- 底部公司信息 -->
     <div v-if="companyInfo" class="company-info">
-      {{ companyInfo }}
+      <div class="company-name">{{ companyInfo.name }}</div>
+      <div class="company-address">地址：{{ companyInfo.address }}</div>
+      <div class="company-phone">电话：{{ companyInfo.phone }}</div>
     </div>
 
     <!-- 支付弹窗 -->
@@ -250,14 +270,13 @@
     .bg {
       width: 100%;
       height: auto;
-      min-height: 110vh;
       object-fit: cover;
     }
 
     .album-button {
       position: fixed;
       z-index: 10;
-      bottom: 10px;
+      bottom: 20px;
       left: 50%;
       width: 175px;
       height: auto;
@@ -266,11 +285,28 @@
     }
 
     .company-info {
-      padding: 0 20px;
+      z-index: 5;
+      padding: 20px;
+      padding-bottom: 0;
+      background: rgb(244 226 192 / 95%);
       color: #080808;
       font-size: 14px;
       text-align: center;
       backdrop-filter: blur(10px);
+
+      .company-name {
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .company-address {
+        margin-bottom: 4px;
+        line-height: 1.5;
+      }
+
+      .company-phone {
+        line-height: 1.5;
+      }
     }
   }
 

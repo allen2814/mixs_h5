@@ -20,28 +20,13 @@ declare module 'vue' {
     PaymentButton: typeof import('./../src/components/PaymentButton.vue')['default'];
     RouterLink: typeof import('vue-router')['RouterLink'];
     RouterView: typeof import('vue-router')['RouterView'];
-    VanBadge: typeof import('vant/es')['Badge'];
     VanButton: typeof import('vant/es')['Button'];
-    VanCell: typeof import('vant/es')['Cell'];
-    VanCellGroup: typeof import('vant/es')['CellGroup'];
-    VanCheckbox: typeof import('vant/es')['Checkbox'];
     VanDialog: typeof import('vant/es')['Dialog'];
     VanEmpty: typeof import('vant/es')['Empty'];
     VanField: typeof import('vant/es')['Field'];
-    VanForm: typeof import('vant/es')['Form'];
     VanIcon: typeof import('vant/es')['Icon'];
-    VanList: typeof import('vant/es')['List'];
     VanLoading: typeof import('vant/es')['Loading'];
-    VanNavBar: typeof import('vant/es')['NavBar'];
     VanPopup: typeof import('vant/es')['Popup'];
-    VanRadio: typeof import('vant/es')['Radio'];
-    VanRadioGroup: typeof import('vant/es')['RadioGroup'];
-    VanSearch: typeof import('vant/es')['Search'];
-    VanStepper: typeof import('vant/es')['Stepper'];
-    VanSwipe: typeof import('vant/es')['Swipe'];
-    VanSwipeItem: typeof import('vant/es')['SwipeItem'];
-    VanSwitch: typeof import('vant/es')['Switch'];
-    VanTag: typeof import('vant/es')['Tag'];
     WechatGuideModal: typeof import('./../src/components/WechatGuideModal.vue')['default'];
   }
 }
