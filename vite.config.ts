@@ -57,7 +57,8 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       port: 8080,
       host: '0.0.0.0', // 支持所有IP访问，包括127.0.0.1
       open: true,
-      ...(devServerHmr ? { hmr: devServerHmr } : {}),
+      // 仅配置 VITE_DEV_PUBLIC_URL 时走穿透 HMR；默认 localhost，避免 vite-ping 404 导致反复刷新
+      ...(devPublicUrl && devServerHmr ? { origin: devPublicUrl, hmr: devServerHmr } : {}),
       proxy: {
         '/wechat-api': {
           target: 'http://121.40.198.105:9250',

@@ -434,11 +434,10 @@ export const routes = [
   //     keepAlive: true,
   //   },
   // },
-  // 匹配不到重定向会主页
+  // 匹配不到的路由回首页（勿 redirect 到不存在的 /Home，否则会无限重定向）
   {
-    // 找不到路由重定向到404页面
     path: '/:pathMatch(.*)',
-    redirect: '/Home',
+    redirect: '/',
   },
 ];
 
