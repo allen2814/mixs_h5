@@ -27,6 +27,7 @@ declare module 'vue' {
     VanIcon: typeof import('vant/es')['Icon'];
     VanLoading: typeof import('vant/es')['Loading'];
     VanPopup: typeof import('vant/es')['Popup'];
+    VanPullRefresh: typeof import('vant/es')['PullRefresh'];
     WechatGuideModal: typeof import('./../src/components/WechatGuideModal.vue')['default'];
   }
 }

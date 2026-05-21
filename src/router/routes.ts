@@ -176,6 +176,14 @@ export const routes = [
     },
   },
   {
+    path: '/second-anniversary',
+    component: () => import('@/views/second-anniversary/index.vue'),
+    meta: {
+      title: '二周年庆',
+      keepAlive: true,
+    },
+  },
+  {
     path: '/renewal',
     component: () => import('@/views/renewal/index.vue'),
     meta: {
