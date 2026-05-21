@@ -656,6 +656,7 @@
     position="center"
     class="rules-popup-wrap"
     :overlay-style="{ background: 'rgba(0, 0, 0, 0.65)' }"
+    :style="{ background: 'transparent', overflow: 'visible' }"
     :close-on-click-overlay="true"
     :lock-scroll="true"
   >
@@ -758,8 +759,6 @@
 </template>
 
 <style lang="scss" scoped>
-
-
   @keyframes flower-stage-enter {
     0% {
       transform: translateX(-50%) scale(0.7);
@@ -901,11 +900,6 @@
     object-fit: contain;
   }
 
-  :deep(.rules-popup-wrap) {
-    overflow: visible;
-    background: transparent;
-  }
-
   .rules-popup {
     display: flex;
     box-sizing: border-box;
@@ -921,6 +915,7 @@
     width: 343px;
     height: 510px;
     padding-top: 6px;
+    background-color: transparent;
     background-repeat: no-repeat;
     background-position: center top;
     background-size: 100% 100%;
@@ -975,12 +970,6 @@
     width: 30px;
     height: 30px;
     object-fit: contain;
-  }
-
-  :deep(.level-reward-popup-wrap.van-popup) {
-    overflow: visible !important;
-    overflow-y: visible !important;
-    background: transparent !important;
   }
 
   .level-reward-popup {
@@ -1654,6 +1643,7 @@
 
 <style lang="scss">
   /* teleport 到 body，需非 scoped 才能作用在 van-popup 根节点 */
+  .rules-popup-wrap.van-popup,
   .level-reward-popup-wrap.van-popup {
     overflow: visible !important;
     overflow-y: visible !important;
