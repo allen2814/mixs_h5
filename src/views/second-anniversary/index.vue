@@ -43,6 +43,25 @@
     // 规则弹窗关闭
     'http://oss-api-audio.zuidie.net/h5/anniversary2x/a87fdd4bd556456d2bebfee0a399eddd/3f0c692c7c0c45c20e45a10b2714c96c.png';
 
+  const IMG_LEVEL_REWARD_PANEL_BG =
+    // 等级奖励弹窗背景
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/527a8f1d4073354c78b02b11eed80d8e/51db41e45acd4cc590b3247296f02d76.png';
+  const IMG_LEVEL_REWARD_CLAIM =
+    // 等级奖励领奖按钮
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/d9079d770bce79159d7b5a505cdbec9f/f2ef42596bc4aadb3a44f6ab7514ebd8.png';
+  const IMG_LEVEL_REWARD_LOCK =
+    // 等级奖励锁定
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/5c368b5ad2f0bef30e4d7f0989d8d0c7/bb882724a6b7bdb42d0b6111f31583fc.png';
+
+  const LEVEL_REWARD_ICONS = [
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/598ec185ef632efb512c813d43b6974e/7739c6c90f611a44cd161d833c1bdb12.png',
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/56254e38301272f19925f23462f4c225/5084c0522e0cbc53acf431a3b3803030.png',
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/ec08ef77e605964c1b790c31f2be3958/0dd5ce9f3bd651cce4c64661a9fc2269.png',
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/eef6f15ce6039fdf04282f3da9bbf708/32780e6557ebbb0121fa8c1081e80009.png',
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/69cfc387482ce989d8d5b247eb398b0b/a13918e48583d00f44f8266f6dc7909b.png',
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/93cbe769c72bb81fb01c7ff27e16ee28/9dbd20259cfe80fd6bac5d5961bf43d0.png',
+  ] as const;
+
   /** 进度条 100% = 2200 累计经验（第六档） */
   const MAX_TOTAL_EXP = 2200;
 
@@ -114,6 +133,9 @@
 
   const refreshing = ref(false);
   const showRulesPopup = ref(false);
+  const showLevelRewardPopup = ref(false);
+
+  const pullRefreshDisabled = computed(() => showRulesPopup.value || showLevelRewardPopup.value);
   const totalExp = ref(0);
 
   const currentGrowthStage = computed(() => GROWTH_STAGES[getGrowthStageIndex(totalExp.value)]);
@@ -146,6 +168,32 @@
   const level = computed(() => growthStageIndex.value + 1);
 
   const levelLabel = computed(() => currentGrowthStage.value.label);
+
+  const isMaxLevel = computed(() => growthStageIndex.value >= GROWTH_STAGES.length - 1);
+
+  const expToNextLevel = computed(() => {
+    if (isMaxLevel.value) return 0;
+    const idx = growthStageIndex.value;
+    return Math.max(0, GROWTH_STAGES[idx + 1].threshold - totalExp.value);
+  });
+
+  const LEVEL_REWARD_DESC = [
+    { highlight: '【折扣商店】', suffix: '功能，开启广播剧折扣购买、抽签刷新权限' },
+    { highlight: '【折扣商店】', suffix: '功能，开启广播剧折扣购买、抽签刷新权限' },
+    { highlight: '【折扣商店】', suffix: '功能，开启广播剧折扣购买、抽签刷新权限' },
+    { highlight: '【折扣商店】', suffix: '功能，开启广播剧折扣购买、抽签刷新权限' },
+    { highlight: '【折扣商店】', suffix: '功能，开启广播剧折扣购买、抽签刷新权限' },
+    { highlight: '【折扣商店】', suffix: '功能，开启广播剧折扣购买、抽签刷新权限' },
+  ] as const;
+
+  const levelRewardList = computed(() =>
+    GROWTH_STAGES.map((stage, i) => ({
+      level: i + 1,
+      label: stage.label,
+      icon: LEVEL_REWARD_ICONS[i],
+      desc: LEVEL_REWARD_DESC[i],
+    })),
+  );
 
   const progressPercent = computed(() => Math.min(100, (totalExp.value / MAX_TOTAL_EXP) * 100));
 
@@ -251,9 +299,18 @@
   ] as const;
 
   const handleQuickAction = (id: string) => {
+    if (id === 'level-reward') {
+      showLevelRewardPopup.value = true;
+      return;
+    }
     // TODO: 跳转页面或打开弹层
     const item = quickActions.find((a) => a.id === id);
     showToast(item?.label ?? '');
+  };
+
+  const handleClaimLevelReward = () => {
+    // TODO: 领取当前等级奖励接口
+    showToast('领奖成功');
   };
 
   const IMG_TASK_ICON = {
@@ -491,7 +548,7 @@
 </script>
 
 <template>
-  <van-pull-refresh v-model="refreshing" class="pull-refresh" @refresh="onRefresh">
+  <van-pull-refresh v-model="refreshing" class="pull-refresh" :disabled="pullRefreshDisabled" @refresh="onRefresh">
     <div
       class="anniversary-page"
       :class="activeTaskTab === 'daily' ? 'anniversary-page--daily' : 'anniversary-page--global'"
@@ -592,27 +649,112 @@
         <p v-else class="task-list__empty">暂无任务</p>
       </section>
     </div>
-
-    <van-popup
-      v-model:show="showRulesPopup"
-      position="center"
-      class="rules-popup-wrap"
-      :overlay-style="{ background: 'rgba(0, 0, 0, 0.65)' }"
-      :close-on-click-overlay="true"
-    >
-      <div class="rules-popup">
-        <div class="rules-popup__panel" :style="{ backgroundImage: `url(${IMG_RULES_PANEL_BG})` }">
-          <img class="rules-popup__title" :src="IMG_RULES_TITLE" alt="活动规则" />
-          <div class="rules-popup__scroll">
-            <img class="rules-popup__content" :src="IMG_RULES_CONTENT" alt="" />
-          </div>
-        </div>
-        <button type="button" class="rules-popup__close" aria-label="关闭" @click="showRulesPopup = false">
-          <img class="rules-popup__close-img" :src="IMG_RULES_CLOSE" alt="" />
-        </button>
-      </div>
-    </van-popup>
   </van-pull-refresh>
+
+  <van-popup
+    v-model:show="showRulesPopup"
+    position="center"
+    class="rules-popup-wrap"
+    :overlay-style="{ background: 'rgba(0, 0, 0, 0.65)' }"
+    :close-on-click-overlay="true"
+    :lock-scroll="true"
+  >
+    <div class="rules-popup">
+      <div class="rules-popup__panel" :style="{ backgroundImage: `url(${IMG_RULES_PANEL_BG})` }">
+        <img class="rules-popup__title" :src="IMG_RULES_TITLE" alt="活动规则" />
+        <div class="rules-popup__scroll">
+          <img class="rules-popup__content" :src="IMG_RULES_CONTENT" alt="" />
+        </div>
+      </div>
+      <button type="button" class="rules-popup__close" aria-label="关闭" @click="showRulesPopup = false">
+        <img class="rules-popup__close-img" :src="IMG_RULES_CLOSE" alt="" />
+      </button>
+    </div>
+  </van-popup>
+
+  <van-popup
+    v-model:show="showLevelRewardPopup"
+    position="bottom"
+    class="level-reward-popup-wrap"
+    :overlay-style="{ background: 'rgba(0, 0, 0, 0.65)' }"
+    :style="{ background: 'transparent', overflow: 'visible' }"
+    :close-on-click-overlay="true"
+    :lock-scroll="true"
+  >
+    <div class="level-reward-popup">
+      <button type="button" class="level-reward-popup__close" aria-label="关闭" @click="showLevelRewardPopup = false">
+        <img class="level-reward-popup__close-img" :src="IMG_RULES_CLOSE" alt="" />
+      </button>
+      <div class="level-reward-popup__panel" :style="{ backgroundImage: `url(${IMG_LEVEL_REWARD_PANEL_BG})` }">
+        <ul class="level-reward-list">
+          <li
+            v-for="item in levelRewardList"
+            :key="item.level"
+            class="level-reward-card"
+            :class="{
+              'level-reward-card--current': item.level === level && !isMaxLevel,
+              'level-reward-card--current-max': item.level === level && isMaxLevel,
+              'level-reward-card--locked': item.level > level,
+            }"
+          >
+            <template v-if="item.level === level && !isMaxLevel">
+              <div class="level-reward-card__gradient">
+                <p v-if="expToNextLevel > 0" class="level-reward-card__exp-tip">还差 {{ expToNextLevel }} 经验可升至下一级</p>
+                <div class="level-reward-card__inner">
+                  <div class="level-reward-card__body">
+                    <img class="level-reward-card__icon" :src="item.icon" alt="" />
+                    <div class="level-reward-card__text">
+                      <p class="level-reward-card__title">{{ item.level }}级 {{ item.label }}</p>
+                      <p class="level-reward-card__desc">
+                        <span class="解锁">解锁</span>
+                        <span class="level-reward-highlight">{{ item.desc.highlight }}</span>
+                        <span class="level-reward-suffix">{{ item.desc.suffix }}</span>
+                      </p>
+                    </div>
+                    <button type="button" class="level-reward-card__claim" aria-label="领奖" @click="handleClaimLevelReward">
+                      <img class="level-reward-card__claim-img" :src="IMG_LEVEL_REWARD_CLAIM" alt="" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template v-else-if="item.level === level && isMaxLevel">
+              <div class="level-reward-card__body">
+                <img class="level-reward-card__icon" :src="item.icon" alt="" />
+                <div class="level-reward-card__text">
+                  <p class="level-reward-card__title">{{ item.level }}级 {{ item.label }}</p>
+                  <p class="level-reward-card__desc">
+                    <span class="解锁">解锁</span>
+                    <span class="level-reward-highlight">{{ item.desc.highlight }}</span>
+                    <span class="level-reward-suffix">{{ item.desc.suffix }}</span>
+                  </p>
+                </div>
+                <button type="button" class="level-reward-card__claim" aria-label="领奖" @click="handleClaimLevelReward">
+                  <img class="level-reward-card__claim-img" :src="IMG_LEVEL_REWARD_CLAIM" alt="" />
+                </button>
+              </div>
+            </template>
+            <template v-else>
+              <div class="level-reward-card__body">
+                <img class="level-reward-card__icon" :src="item.icon" alt="" />
+                <div class="level-reward-card__text">
+                  <p class="level-reward-card__title">{{ item.level }}级 {{ item.label }}</p>
+                  <p class="level-reward-card__desc">
+                    <span class="解锁">解锁</span>
+                    <span class="level-reward-highlight">{{ item.desc.highlight }}</span>
+                    <span class="level-reward-suffix">{{ item.desc.suffix }}</span>
+                  </p>
+                </div>
+              </div>
+              <div v-if="item.level > level" class="level-reward-card__lock-mask" aria-hidden="true">
+                <img class="level-reward-card__lock-icon" :src="IMG_LEVEL_REWARD_LOCK" alt="" />
+              </div>
+            </template>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </van-popup>
 </template>
 
 <style lang="scss" scoped>
@@ -803,6 +945,8 @@
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
   .rules-popup__content {
@@ -830,6 +974,235 @@
     display: block;
     width: 30px;
     height: 30px;
+    object-fit: contain;
+  }
+
+  :deep(.level-reward-popup-wrap.van-popup) {
+    overflow: visible !important;
+    overflow-y: visible !important;
+    background: transparent !important;
+  }
+
+  .level-reward-popup {
+    position: relative;
+    width: 100%;
+    padding-top: 16px;
+    overflow: visible;
+  }
+
+  .level-reward-popup__panel {
+    box-sizing: border-box;
+    width: 100%;
+    height: 634px;
+    margin-top: -16px;
+    padding: 80px 26px 26px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 100%;
+  }
+
+  .level-reward-popup__close {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 26px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    &:active {
+      opacity: 0.88;
+    }
+  }
+
+  .level-reward-popup__close-img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .level-reward-list {
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    list-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .level-reward-card {
+    position: relative;
+    box-sizing: border-box;
+    width: 323px;
+    height: 80px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff9db;
+
+    & + & {
+      margin-top: 8px;
+    }
+
+    &--current {
+      height: 121px;
+      overflow: visible;
+      background: transparent;
+    }
+
+    &--locked .level-reward-card__body {
+      opacity: 1;
+    }
+  }
+
+  .level-reward-card__gradient {
+    position: relative;
+    box-sizing: border-box;
+    width: 323px;
+    height: 121px;
+    padding: 38px 0 3px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #ffd56f 0%, #fdf0a7 60.83%);
+  }
+
+  .level-reward-card__exp-tip {
+    position: absolute;
+    top: 9px;
+    left: 7px;
+    margin: 0;
+    padding: 0;
+    color: #56351ebf;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .level-reward-card__inner {
+    box-sizing: border-box;
+    width: 100%;
+    height: 80px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff9db;
+  }
+
+  .level-reward-card__body {
+    display: flex;
+    box-sizing: border-box;
+    align-items: flex-start;
+    height: 100%;
+    padding: 9px 7px;
+  }
+
+  .level-reward-card--current .level-reward-card__body,
+  .level-reward-card--current-max .level-reward-card__body {
+    align-items: center;
+  }
+
+  .level-reward-card__icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+  }
+
+  .level-reward-card__text {
+    flex: 1;
+    min-width: 0;
+    margin-left: 10px;
+  }
+
+  .level-reward-card__title {
+    align-self: stretch;
+    margin: 0;
+    color: #56351e;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .level-reward-card__desc {
+    margin: 4px 0 0;
+    line-height: normal;
+  }
+
+  .解锁 {
+    color: #56351ed9;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .level-reward-highlight {
+    color: #f3b913;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .level-reward-suffix {
+    color: #56351ed9;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .level-reward-card__claim {
+    flex-shrink: 0;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    &:active {
+      opacity: 0.88;
+    }
+  }
+
+  .level-reward-card__claim-img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .level-reward-card__lock-mask {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 16px;
+    border-radius: 8px;
+    background: #0000004d;
+    pointer-events: none;
+    inset: 0;
+  }
+
+  .level-reward-card__lock-icon {
+    display: block;
+    width: 25px;
+    height: 25px;
     object-fit: contain;
   }
 
@@ -1276,5 +1649,14 @@
     width: 63px;
     height: 26px;
     object-fit: contain;
+  }
+</style>
+
+<style lang="scss">
+  /* teleport 到 body，需非 scoped 才能作用在 van-popup 根节点 */
+  .level-reward-popup-wrap.van-popup {
+    overflow: visible !important;
+    overflow-y: visible !important;
+    background: transparent !important;
   }
 </style>
