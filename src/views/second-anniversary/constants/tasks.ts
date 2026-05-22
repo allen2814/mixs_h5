@@ -1,0 +1,112 @@
+import type { TaskItem } from '../types';
+import { IMG_GLOBAL_TASK_ICON, IMG_TASK_ICON } from './images';
+
+export const createDailyTasks = (): TaskItem[] => [
+  {
+    id: 'login',
+    icon: IMG_TASK_ICON.login,
+    title: '登录兔U 每日签到',
+    exp: 20,
+    ticket: 1,
+    action: 'signin',
+  },
+  {
+    id: 'listen',
+    icon: IMG_TASK_ICON.listen,
+    title: '收听任意广播剧满10分钟',
+    exp: 30,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'read',
+    icon: IMG_TASK_ICON.read,
+    title: '阅读站内任意小说满10分钟',
+    exp: 25,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'like',
+    icon: IMG_TASK_ICON.preview,
+    title: '浏览APP社区动态并点赞1次',
+    exp: 15,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'post',
+    icon: IMG_TASK_ICON.post,
+    title: '发布1条社区普通动态',
+    exp: 40,
+    ticket: 2,
+    action: 'go',
+  },
+  {
+    id: 'lottery-daily',
+    icon: IMG_GLOBAL_TASK_ICON.lottery,
+    title: '参与周年庆抽奖1次',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'share-daily',
+    icon: IMG_GLOBAL_TASK_ICON.share,
+    title: '分享任意作品至社交平台',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'shop-daily',
+    icon: IMG_GLOBAL_TASK_ICON.shop,
+    title: '完成1次折扣商店购买',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+];
+
+export const createGlobalTasks = (): TaskItem[] => [
+  {
+    id: 'first-entry',
+    icon: IMG_GLOBAL_TASK_ICON.firstEntry,
+    title: '首次进入二周年活动主页',
+    exp: 50,
+    ticket: 5,
+    action: 'go',
+  },
+  {
+    id: 'shop-buy',
+    icon: IMG_GLOBAL_TASK_ICON.shop,
+    title: '完成1次折扣商店购买',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'refresh-shop',
+    icon: IMG_GLOBAL_TASK_ICON.refreshShop,
+    title: '首次使用抽奖券刷新商店折扣',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'comment',
+    icon: IMG_GLOBAL_TASK_ICON.comment,
+    title: '评论任意广播剧/小说作品1次',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+  {
+    id: 'share',
+    icon: IMG_GLOBAL_TASK_ICON.share,
+    title: '分享任意作品至社交平台',
+    exp: 20,
+    ticket: 1,
+    action: 'go',
+  },
+];
