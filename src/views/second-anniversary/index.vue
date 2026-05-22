@@ -34,7 +34,6 @@
     levelRewardList,
     isMaxLevel,
     expToNextLevel,
-    handleClaimLevelReward,
   } = useSecondAnniversary();
 </script>
 
@@ -71,7 +70,6 @@
     :is-max-level="isMaxLevel"
     :exp-to-next-level="expToNextLevel"
     :level-reward-list="levelRewardList"
-    @claim="handleClaimLevelReward"
   />
 </template>
 

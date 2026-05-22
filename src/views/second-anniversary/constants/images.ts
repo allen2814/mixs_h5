@@ -37,9 +37,6 @@ export const IMG_RULES_CLOSE =
 export const IMG_LEVEL_REWARD_PANEL_BG =
   'http://oss-api-audio.zuidie.net/h5/anniversary2x/527a8f1d4073354c78b02b11eed80d8e/51db41e45acd4cc590b3247296f02d76.png';
 
-export const IMG_LEVEL_REWARD_CLAIM =
-  'http://oss-api-audio.zuidie.net/h5/anniversary2x/d9079d770bce79159d7b5a505cdbec9f/f2ef42596bc4aadb3a44f6ab7514ebd8.png';
-
 export const IMG_LEVEL_REWARD_LOCK =
   'http://oss-api-audio.zuidie.net/h5/anniversary2x/5c368b5ad2f0bef30e4d7f0989d8d0c7/bb882724a6b7bdb42d0b6111f31583fc.png';
 

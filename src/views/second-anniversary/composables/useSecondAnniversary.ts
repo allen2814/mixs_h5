@@ -29,10 +29,6 @@ export function useSecondAnniversary() {
     showToast(item?.label ?? '');
   };
 
-  const handleClaimLevelReward = () => {
-    showToast('领奖成功');
-  };
-
   const loadPageData = async () => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     totalExp.value = Number(localStorage.getItem(TOTAL_EXP_STORAGE_KEY) || 0) || 0;
@@ -61,7 +57,6 @@ export function useSecondAnniversary() {
     totalExp,
     quickActions: QUICK_ACTIONS,
     handleQuickAction,
-    handleClaimLevelReward,
     onRefresh,
     levelRewardList,
     ...growth,

@@ -331,11 +331,6 @@
   padding: 9px 7px;
 }
 
-.level-reward-card--current .level-reward-card__body,
-.level-reward-card--current-max .level-reward-card__body {
-  align-items: center;
-}
-
 .level-reward-card__icon {
   flex-shrink: 0;
   width: 52px;
@@ -390,29 +385,6 @@
   font-style: normal;
   font-weight: 500;
   line-height: normal;
-}
-
-.level-reward-card__claim {
-  flex-shrink: 0;
-  align-self: center;
-  width: 40px;
-  height: 40px;
-  margin-left: 6px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-
-  &:active {
-    opacity: 0.88;
-  }
-}
-
-.level-reward-card__claim-img {
-  display: block;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
 }
 
 .level-reward-card__lock-mask {
