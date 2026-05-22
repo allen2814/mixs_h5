@@ -4,8 +4,7 @@
 
   defineProps<{
     show: boolean;
-    level: number;
-    isMaxLevel: boolean;
+    loading: boolean;
     expToNextLevel: number;
     levelRewardList: LevelRewardItem[];
   }>();
@@ -31,18 +30,27 @@
         <img class="level-reward-popup__close-img" :src="IMG_RULES_CLOSE" alt="" />
       </button>
       <div class="level-reward-popup__panel" :style="{ backgroundImage: `url(${IMG_LEVEL_REWARD_PANEL_BG})` }">
-        <ul class="level-reward-list">
+        <ul v-if="loading" class="level-reward-skeleton-list" aria-busy="true" aria-label="等级奖励加载中">
+          <li v-for="n in 6" :key="n" class="level-reward-skeleton-card" :class="{ 'level-reward-skeleton-card--tall': n === 1 }">
+            <div class="level-reward-skeleton-card__icon"></div>
+            <div class="level-reward-skeleton-card__text">
+              <div class="level-reward-skeleton-card__line level-reward-skeleton-card__line--title"></div>
+              <div class="level-reward-skeleton-card__line level-reward-skeleton-card__line--desc"></div>
+            </div>
+          </li>
+        </ul>
+        <ul v-else-if="levelRewardList.length" class="level-reward-list">
           <li
             v-for="item in levelRewardList"
             :key="item.level"
             class="level-reward-card"
             :class="{
-              'level-reward-card--current': item.level === level && !isMaxLevel,
-              'level-reward-card--current-max': item.level === level && isMaxLevel,
-              'level-reward-card--locked': item.level > level,
+              'level-reward-card--current': item.isCurrent,
+              'level-reward-card--current-max': item.isCurrentMax,
+              'level-reward-card--locked': item.isLocked,
             }"
           >
-            <template v-if="item.level === level && !isMaxLevel">
+            <template v-if="item.isCurrent">
               <div class="level-reward-card__gradient">
                 <p v-if="expToNextLevel > 0" class="level-reward-card__exp-tip">还差 {{ expToNextLevel }} 经验可升至下一级</p>
                 <div class="level-reward-card__inner">
@@ -60,7 +68,7 @@
                 </div>
               </div>
             </template>
-            <template v-else-if="item.level === level && isMaxLevel">
+            <template v-else-if="item.isCurrentMax">
               <div class="level-reward-card__body">
                 <img class="level-reward-card__icon" :src="item.icon" alt="" />
                 <div class="level-reward-card__text">
@@ -85,7 +93,7 @@
                   </p>
                 </div>
               </div>
-              <div v-if="item.level > level" class="level-reward-card__lock-mask" aria-hidden="true">
+              <div v-if="item.isLocked" class="level-reward-card__lock-mask" aria-hidden="true">
                 <img class="level-reward-card__lock-icon" :src="IMG_LEVEL_REWARD_LOCK" alt="" />
               </div>
             </template>

@@ -60,6 +60,13 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       // 仅配置 VITE_DEV_PUBLIC_URL 时走穿透 HMR；默认 localhost，避免 vite-ping 404 导致反复刷新
       ...(devPublicUrl && devServerHmr ? { origin: devPublicUrl, hmr: devServerHmr } : {}),
       proxy: {
+        /** 仅代理 API，避免与前端路由 /second-anniversary 冲突导致页面 404 */
+        '/second-anniversary/v1': {
+          target: 'http://192.168.8.82:8891',
+          changeOrigin: true,
+          ws: true,
+          rewrite: (path) => path.replace(/^\/second-anniversary/, ''),
+        },
         '/wechat-api': {
           target: 'http://121.40.198.105:9250',
           changeOrigin: true,

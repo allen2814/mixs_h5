@@ -32,7 +32,7 @@ export const IMG_RULES_ENTRY =
 
 export const IMG_RULES_PANEL_BG =
   // 规则弹窗背景
-  'http://oss-api-audio.zuidie.net/h5/anniversary2x/49ce57c760b38285b02d78cd6b1b67d6/5da90842e19e571d8d895b2f61176bdd.png';
+  'http://oss-api-audio.zuidie.net/h5/anniversary2x/977a8427d6b234ab172db2bb29770f33/ef271985703bca9dacaae6d070ba4095.png';
 
 export const IMG_RULES_TITLE =
   // 规则弹窗标题

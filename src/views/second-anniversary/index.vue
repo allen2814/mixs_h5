@@ -32,8 +32,8 @@
     getTaskBtnImg,
     handleTask,
     levelRewardList,
-    isMaxLevel,
-    expToNextLevel,
+    levelRewardExpToNextLevel,
+    prizeUserLoading,
   } = useSecondAnniversary();
 </script>
 
@@ -66,9 +66,8 @@
 
   <LevelRewardPopup
     v-model:show="showLevelRewardPopup"
-    :level="level"
-    :is-max-level="isMaxLevel"
-    :exp-to-next-level="expToNextLevel"
+    :loading="prizeUserLoading"
+    :exp-to-next-level="levelRewardExpToNextLevel"
     :level-reward-list="levelRewardList"
   />
 </template>

@@ -40,6 +40,11 @@ export interface LevelRewardItem {
   label: string;
   icon: string;
   desc: LevelRewardDesc;
+  reached: boolean;
+  expRequired: number;
+  isCurrent: boolean;
+  isCurrentMax: boolean;
+  isLocked: boolean;
 }
 
 export interface QuickActionItem {

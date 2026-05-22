@@ -18,7 +18,10 @@ export function useSecondAnniversary() {
   const growth = useAnniversaryGrowth(totalExp);
   const { syncExpStars, ...expStars } = useExpStars(totalExp);
   const tasks = useAnniversaryTasks(syncExpStars);
-  const { levelRewardList } = useLevelReward();
+  const { levelRewardList, levelRewardLevel, levelRewardIsMaxLevel, levelRewardExpToNextLevel, prizeUserLoading } = useLevelReward(
+    totalExp,
+    showLevelRewardPopup,
+  );
 
   const pullRefreshDisabled = computed(() => showRulesPopup.value || showLevelRewardPopup.value);
 
@@ -65,6 +68,10 @@ export function useSecondAnniversary() {
     handleQuickAction,
     onRefresh,
     levelRewardList,
+    levelRewardLevel,
+    levelRewardIsMaxLevel,
+    levelRewardExpToNextLevel,
+    prizeUserLoading,
     ...growth,
     ...expStars,
     ...tasks,

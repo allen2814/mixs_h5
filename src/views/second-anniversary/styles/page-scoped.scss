@@ -254,6 +254,84 @@
   object-fit: contain;
 }
 
+@keyframes level-reward-skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.level-reward-skeleton-list {
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  list-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.level-reward-skeleton-card {
+  display: flex;
+  box-sizing: border-box;
+  align-items: flex-start;
+  width: 323px;
+  height: 80px;
+  padding: 9px 7px;
+  border-radius: 8px;
+  background: #fff9db;
+  gap: 10px;
+
+  & + & {
+    margin-top: 8px;
+  }
+
+  &--tall {
+    height: 121px;
+    padding-top: 38px;
+  }
+}
+
+.level-reward-skeleton-card__icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  animation: level-reward-skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ecd89a 25%, #faf3d4 50%, #ecd89a 75%);
+  background-size: 200% 100%;
+}
+
+.level-reward-skeleton-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 4px;
+  gap: 10px;
+}
+
+.level-reward-skeleton-card__line {
+  height: 14px;
+  animation: level-reward-skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ecd89a 25%, #faf3d4 50%, #ecd89a 75%);
+  background-size: 200% 100%;
+
+  &--title {
+    width: 55%;
+    height: 16px;
+  }
+
+  &--desc {
+    width: 88%;
+    height: 12px;
+  }
+}
+
 .level-reward-list {
   max-height: 100%;
   margin: 0;
