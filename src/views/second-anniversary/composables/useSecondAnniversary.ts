@@ -1,4 +1,5 @@
 import { computed, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
 import { QUICK_ACTIONS } from '../constants/quick-actions';
 import { TOTAL_EXP_STORAGE_KEY } from '../constants/storage-keys';
@@ -8,6 +9,7 @@ import { useExpStars } from './useExpStars';
 import { useLevelReward } from './useLevelReward';
 
 export function useSecondAnniversary() {
+  const router = useRouter();
   const refreshing = ref(false);
   const showRulesPopup = ref(false);
   const showLevelRewardPopup = ref(false);
@@ -23,6 +25,10 @@ export function useSecondAnniversary() {
   const handleQuickAction = (id: string) => {
     if (id === 'level-reward') {
       showLevelRewardPopup.value = true;
+      return;
+    }
+    if (id === 'discount-mall') {
+      router.push('/second-anniversary/discount-mall');
       return;
     }
     const item = QUICK_ACTIONS.find((a) => a.id === id);

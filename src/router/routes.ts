@@ -184,6 +184,14 @@ export const routes = [
     },
   },
   {
+    path: '/second-anniversary/discount-mall',
+    component: () => import('@/views/second-anniversary/discount-mall/index.vue'),
+    meta: {
+      title: '折扣商城',
+      keepAlive: false,
+    },
+  },
+  {
     path: '/renewal',
     component: () => import('@/views/renewal/index.vue'),
     meta: {

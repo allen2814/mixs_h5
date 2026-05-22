@@ -1,0 +1,163 @@
+<script setup lang="ts">
+  import type { DiscountProduct } from '../types/product';
+
+  defineProps<{
+    product: DiscountProduct;
+  }>();
+
+  const IMG_CARROT_GOLD =
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
+  const IMG_CARROT_GRAY =
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/a79d7ecbbd448359e856f6a0985c429d/bddd1ab32d9324f2c0ba06b3caa4ed37.png';
+  const IMG_BUY_BTN =
+    'http://oss-api-audio.zuidie.net/h5/anniversary2x/b814111f255d69ac0b43b02b9d02c96a/59cd092343151f6244901d4241145094.png';
+</script>
+
+<template>
+  <article class="discount-product-card">
+    <div class="discount-product-card__cover" :style="{ backgroundImage: `url(${product.cover})` }"></div>
+    <div class="discount-product-card__body">
+      <h3 class="discount-product-card__title">{{ product.title }}</h3>
+      <p class="discount-product-card__cast">{{ product.cast }}</p>
+      <div class="discount-product-card__prices">
+        <span class="discount-product-card__discount">
+          折扣价：{{ product.discountPrice }}
+          <img class="discount-product-card__carrot" :src="IMG_CARROT_GOLD" alt="" />
+        </span>
+        <span class="discount-product-card__original">
+          <span class="discount-product-card__original-text">原价：{{ product.originalPrice }}</span>
+          <img class="discount-product-card__carrot discount-product-card__carrot--gray" :src="IMG_CARROT_GRAY" alt="" />
+        </span>
+      </div>
+      <button type="button" class="discount-product-card__buy" :style="{ backgroundImage: `url(${IMG_BUY_BTN})` }">
+        <span class="sr-only">立即购买</span>
+      </button>
+    </div>
+  </article>
+</template>
+
+<style lang="scss" scoped>
+  .discount-product-card {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 162px;
+    height: 261px;
+    overflow: hidden;
+    border: 1px solid #fce7a4;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .discount-product-card__cover {
+    width: 162px;
+    height: 162px;
+    border-radius: 6px 6px 0 0;
+    background-color: lightgray;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    background-size: cover;
+  }
+
+  .discount-product-card__body {
+    padding: 4px 8px 4px 4px;
+  }
+
+  .discount-product-card__title {
+    margin: 0;
+    color: #2c2c3c;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .discount-product-card__cast {
+    margin: 0;
+    color: #a6a7af;
+    font-family: 'Source Han Sans SC', 'PingFang SC', sans-serif;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .discount-product-card__prices {
+    display: flex;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .discount-product-card__discount {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: #ff5730;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  .discount-product-card__original {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-left: 5px;
+    white-space: nowrap;
+  }
+
+  .discount-product-card__original-text {
+    color: #a0a5b6;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration-line: line-through;
+  }
+
+  .discount-product-card__carrot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-left: 1px;
+    object-fit: contain;
+  }
+
+  .discount-product-card__buy {
+    display: block;
+    width: 86px;
+    height: 23px;
+    margin: 4px auto;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    cursor: pointer;
+
+    &:active {
+      opacity: 0.9;
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    white-space: nowrap;
+  }
+</style>
