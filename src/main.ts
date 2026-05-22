@@ -5,6 +5,7 @@ import router from '@/router';
 import store from '@/store';
 import './assets/font/iconfont.css';
 import './assets/app.css';
+import './styles/route-transition.scss';
 // 全局引入 Vant 组件样式
 import 'vant/es/dialog/style/index';
 import 'vant/es/toast/style/index';

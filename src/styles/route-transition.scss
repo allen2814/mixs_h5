@@ -1,0 +1,63 @@
+/* 全局页面切换（命名与 Vant 内置过渡一致） */
+
+.app-router-view {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-route-shell {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 仅切换动画期间叠层，结束后恢复文档流，页面可正常滚动 */
+.van-slide-left-enter-active,
+.van-slide-left-leave-active,
+.van-slide-right-enter-active,
+.van-slide-right-leave-active {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  transition:
+    transform 0.32s cubic-bezier(0.36, 0.66, 0.04, 1),
+    opacity 0.28s cubic-bezier(0.36, 0.66, 0.04, 1);
+}
+
+.van-slide-left-enter-active,
+.van-slide-right-enter-active {
+  z-index: 2;
+}
+
+.van-fade-enter-active,
+.van-fade-leave-active {
+  transition: opacity 0.28s ease;
+}
+
+.van-fade-enter-from,
+.van-fade-leave-to {
+  opacity: 0;
+}
+
+.van-slide-left-enter-from {
+  transform: translate3d(100%, 0, 0);
+  opacity: 0.96;
+}
+
+.van-slide-left-leave-to {
+  transform: translate3d(-24%, 0, 0);
+  opacity: 0.96;
+}
+
+.van-slide-right-enter-from {
+  transform: translate3d(-24%, 0, 0);
+  opacity: 0.96;
+}
+
+.van-slide-right-leave-to {
+  transform: translate3d(100%, 0, 0);
+  opacity: 0.96;
+}

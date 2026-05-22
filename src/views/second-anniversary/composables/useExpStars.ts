@@ -4,6 +4,7 @@ import {
   EXP_STAR_SIZE_ANCHOR,
   GARDEN_BOX_W,
   GARDEN_STARS_ZONE_H,
+  GROWTH_STAGES,
   MAX_EXP_STARS,
   MAX_TOTAL_EXP,
 } from '../constants/growth';
@@ -15,6 +16,9 @@ import {
 } from '../constants/storage-keys';
 import type { ExpStarItem, PendingExpReward } from '../types';
 import { getTodayDateKey, pxToVw } from '../utils/design';
+
+/** 临时：首页展示各等级经验星星效果，上线前改为 false */
+const ENABLE_PREVIEW_LEVEL_STARS = false;
 
 const getUpperZoneStarPositions = (count: number) => {
   const cx = 100;
@@ -43,7 +47,17 @@ const createExpStars = (rewards: PendingExpReward[]) => {
   }));
 };
 
+const getPreviewLevelStarRewards = (): PendingExpReward[] =>
+  GROWTH_STAGES.map((stage) => ({
+    id: `preview-${stage.threshold}`,
+    exp: stage.threshold,
+  }));
+
 const getPendingExpRewards = (): PendingExpReward[] => {
+  if (ENABLE_PREVIEW_LEVEL_STARS) {
+    return getPreviewLevelStarRewards();
+  }
+
   const pending: PendingExpReward[] = [];
   const today = getTodayDateKey();
 
@@ -57,6 +71,8 @@ const getPendingExpRewards = (): PendingExpReward[] => {
 
   return pending;
 };
+
+const isPreviewStar = (id: string) => id.startsWith('preview-');
 
 export function useExpStars(totalExp: Ref<number>) {
   const expStars = ref<ExpStarItem[]>(createExpStars(getPendingExpRewards()));
@@ -102,7 +118,9 @@ export function useExpStars(totalExp: Ref<number>) {
         localStorage.setItem(SIGNIN_STAR_COLLECTED_KEY, getTodayDateKey());
       }
       localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(totalExp.value));
-      syncExpStars();
+      if (!isPreviewStar(star.id)) {
+        syncExpStars();
+      }
     }, COLLECT_ANIM_MS);
   };
 

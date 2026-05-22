@@ -33,11 +33,11 @@
 
   /** 礼品盒周围漂浮问号气泡（最大 48px，原位轻微浮动） */
   const giftBubbles: GiftBubble[] = [
-    { size: 48, top: '-6px', left: '40px', floatDelay: 0 },
-    { size: 36, top: '62px', left: '8px', floatDelay: 0.35 },
-    { size: 24, top: '132px', left: '22px', floatDelay: 0.7 },
-    { size: 22, top: '138px', left: '178px', floatDelay: 1.05 },
-    { size: 40, top: '68px', left: '176px', floatDelay: 1.4 },
+    { size: 48, top: '-6px', left: '60px', floatDelay: 0 },
+    { size: 36, top: '62px', left: '20px', floatDelay: 0.35 },
+    { size: 24, top: '132px', left: '30px', floatDelay: 0.7 },
+    { size: 22, top: '138px', left: '185px', floatDelay: 1.05 },
+    { size: 40, top: '68px', left: '200px', floatDelay: 1.4 },
   ];
 
   /** 顶栏：44px + 24px 导航行 */
