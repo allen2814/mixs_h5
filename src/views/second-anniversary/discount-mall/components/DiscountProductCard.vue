@@ -15,7 +15,8 @@
 
 <template>
   <article class="discount-product-card">
-    <div class="discount-product-card__cover" :style="{ backgroundImage: `url(${product.cover})` }"></div>
+    <img v-if="product.cover" class="discount-product-card__cover" :src="product.cover" alt="" loading="lazy" />
+    <div v-else class="discount-product-card__cover discount-product-card__cover--empty"></div>
     <div class="discount-product-card__body">
       <h3 class="discount-product-card__title">{{ product.title }}</h3>
       <p class="discount-product-card__cast">{{ product.cast }}</p>
@@ -49,13 +50,15 @@
   }
 
   .discount-product-card__cover {
+    display: block;
     width: 162px;
     height: 162px;
     border-radius: 6px 6px 0 0;
-    background-color: lightgray;
-    background-repeat: no-repeat;
-    background-position: 50%;
-    background-size: cover;
+    object-fit: cover;
+
+    &--empty {
+      background-color: #f5f0e0;
+    }
   }
 
   .discount-product-card__body {

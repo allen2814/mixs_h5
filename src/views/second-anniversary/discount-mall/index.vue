@@ -1,9 +1,14 @@
 <script setup lang="ts" name="DiscountMallPage">
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
   import { useRouter } from 'vue-router';
+  import { showToast } from 'vant';
+  import { refreshAnniversaryShop } from '@/api/discount-mall';
+  import DiscountMallListSkeleton from './components/DiscountMallListSkeleton.vue';
   import DiscountProductCard from './components/DiscountProductCard.vue';
+  import { useDiscountMallCategories } from './composables/useDiscountMallCategories';
   import { useDiscountMallList } from './composables/useDiscountMallList';
-  import { createDefaultFilterState, FILTER_GROUPS, type FilterGroupKey } from './constants/filters';
+  import { useDiscountMallShop } from './composables/useDiscountMallShop';
+  import { createDefaultFilterState, FILTER_GROUPS, type FilterGroup, type FilterGroupKey } from './constants/filters';
 
   const IMG_PAGE_BG =
     'http://oss-api-audio.zuidie.net/h5/anniversary2x/74b8761b9acebc0924e1b3f3bbb0d72d/021b63e209de9626ffe087f870f9de05.png';
@@ -20,9 +25,9 @@
     'http://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
   const IMG_FILTER_ICON = 'http://oss-api-audio.zuidie.net/h5/index/03f00886e19e82b908bf635693a6af8d.png';
 
-  /** 余额展示（后续接接口） */
+  /** 金萝卜余额（后续接接口） */
   const carrotBalance = 123;
-  const lotteryTickets = 123;
+  const { currentDiscount, lotteryTickets, purchaseRemain, applyShopData } = useDiscountMallShop();
 
   interface GiftBubble {
     size: number;
@@ -47,7 +52,15 @@
 
   const filterCollapsed = ref(false);
   const selectedFilters = ref(createDefaultFilterState());
-  const { productList, loading, hasMore } = useDiscountMallList(selectedFilters);
+  const { categoryOptions } = useDiscountMallCategories();
+  const { productList, initialLoading, loadingMore, hasMore, reloadList } = useDiscountMallList(selectedFilters);
+  const refreshingShop = ref(false);
+
+  const filterGroups = computed<FilterGroup[]>(() =>
+    FILTER_GROUPS.map((group) =>
+      group.key === 'category' ? { ...group, options: categoryOptions.value } : { ...group, options: [...group.options] },
+    ),
+  );
 
   const router = useRouter();
 
@@ -74,6 +87,24 @@
     }
     router.replace('/second-anniversary');
   };
+
+  const handleRefreshShop = async () => {
+    if (refreshingShop.value) return;
+    refreshingShop.value = true;
+    try {
+      const res = await refreshAnniversaryShop();
+      if (res?.data) {
+        applyShopData(res.data);
+      }
+      await reloadList();
+      showToast(res.msg || '刷新成功');
+    } catch (error) {
+      const message = typeof error === 'string' ? error : '刷新失败，请稍后重试';
+      showToast(message);
+    } finally {
+      refreshingShop.value = false;
+    }
+  };
 </script>
 
 <template>
@@ -91,7 +122,7 @@
       <div class="discount-mall-gift__stage">
         <div class="discount-mall-gift__box" :style="{ backgroundImage: `url(${IMG_GIFT_BOX})` }">
           <div class="discount-mall-gift__discount">
-            <span class="discount-mall-gift__num">95</span>
+            <span class="discount-mall-gift__num">{{ currentDiscount ?? '--' }}</span>
             <span class="折">折</span>
           </div>
         </div>
@@ -110,7 +141,15 @@
           }"
         />
       </div>
-      <button type="button" class="discount-mall-refresh" :style="{ backgroundImage: `url(${IMG_REFRESH_BTN})` }">
+      <p v-if="currentDiscount != null" class="discount-mall-gift__remain">剩余购买次数：{{ purchaseRemain }}</p>
+      <button
+        type="button"
+        class="discount-mall-refresh"
+        :class="{ 'discount-mall-refresh--loading': refreshingShop }"
+        :disabled="refreshingShop"
+        :style="{ backgroundImage: `url(${IMG_REFRESH_BTN})` }"
+        @click="handleRefreshShop"
+      >
         <img class="discount-mall-refresh__icon" :src="IMG_COUPON_ICON" alt="" />
         <span class="discount-mall-refresh__text">10抽奖券</span>
         <span class="discount-mall-refresh__text">立即刷新</span>
@@ -131,7 +170,7 @@
 
       <div class="discount-mall-filters">
         <div
-          v-for="(group, rowIndex) in FILTER_GROUPS"
+          v-for="(group, rowIndex) in filterGroups"
           v-show="!filterCollapsed || rowIndex === 0"
           :key="group.key"
           class="discount-mall-filters__row"
@@ -165,19 +204,23 @@
       </div>
 
       <div class="discount-mall-list">
-        <div class="discount-mall-list__grid">
-          <DiscountProductCard v-for="item in productList" :key="item.id" :product="item" />
-        </div>
-        <p v-if="loading" class="discount-mall-list__footer">加载中...</p>
-        <p v-else-if="!hasMore && productList.length" class="discount-mall-list__footer">没有更多了</p>
+        <template v-if="initialLoading">
+          <DiscountMallListSkeleton />
+        </template>
+        <template v-else>
+          <div v-if="productList.length" class="discount-mall-list__grid">
+            <DiscountProductCard v-for="item in productList" :key="item.id" :product="item" />
+          </div>
+        </template>
+        <p v-if="loadingMore" class="discount-mall-list__footer">加载中...</p>
+        <p v-else-if="!initialLoading && !hasMore && productList.length" class="discount-mall-list__footer">没有更多了</p>
+        <p v-else-if="!initialLoading && !productList.length" class="discount-mall-list__footer">暂无广播剧</p>
       </div>
     </section>
   </div>
 </template>
 
 <style lang="scss" scoped>
-
-
   /* 原位轻柔上下浮动（百分比位移 + 多关键帧，避免抽搐感） */
   @keyframes discount-mall-bubble-float {
     0%,
@@ -291,6 +334,15 @@
     overflow: visible;
   }
 
+  .discount-mall-gift__remain {
+    margin: 8px 0 0;
+    color: #8b6914;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+  }
+
   .discount-mall-refresh {
     display: inline-flex;
     box-sizing: border-box;
@@ -307,8 +359,17 @@
     background-size: 100% 100%;
     cursor: pointer;
 
-    &:active {
+    &:active:not(:disabled) {
       opacity: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    &--loading {
+      pointer-events: none;
     }
   }
 

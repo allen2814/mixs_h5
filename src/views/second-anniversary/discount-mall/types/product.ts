@@ -2,6 +2,7 @@ export interface DiscountProduct {
   id: string;
   title: string;
   cast: string;
+  /** 接口返回的封面地址，无则留空不展示占位图 */
   cover: string;
   discountPrice: number;
   originalPrice: number;

@@ -11,52 +11,53 @@ export interface FilterGroup {
   options: FilterOption[];
 }
 
+/** 前端筛选项 key → 接口 query 字段名 */
+export const FILTER_API_KEY_MAP: Record<FilterGroupKey, string> = {
+  sort: 'sorts',
+  type: 'seriesType',
+  category: 'cate',
+  status: 'status',
+  fee: 'priceClass',
+};
+
 export const FILTER_GROUPS: readonly FilterGroup[] = [
   {
     key: 'sort',
     label: '排序',
     options: [
-      { label: '更新', value: 'update' },
-      { label: '上架', value: 'shelf' },
-      { label: '热度', value: 'hot' },
-      { label: '随机', value: 'random' },
+      { label: '更新', value: '1' },
+      { label: '上架', value: '2' },
+      { label: '热度', value: '3' },
+      { label: '随机', value: '4' },
     ],
   },
   {
     key: 'type',
     label: '类型',
     options: [
-      { label: '连续季', value: 'series' },
-      { label: '全一期', value: 'full' },
+      { label: '连续季', value: '3' },
+      { label: '全一期', value: '2' },
     ],
   },
   {
     key: 'category',
     label: '分类',
-    options: [
-      { label: '古风', value: 'ancient' },
-      { label: '现代', value: 'modern' },
-      { label: '言情', value: 'romance' },
-      { label: '猎奇', value: 'curiosity' },
-      { label: '分桃', value: 'bl' },
-      { label: '蔷薇', value: 'gl' },
-    ],
+    options: [],
   },
   {
     key: 'status',
     label: '状态',
     options: [
-      { label: '已完结', value: 'finished' },
-      { label: '连载中', value: 'ongoing' },
+      { label: '已完结', value: '1' },
+      { label: '连载中', value: '2' },
     ],
   },
   {
     key: 'fee',
     label: '资费',
     options: [
-      { label: '免费', value: 'free' },
-      { label: 'VIP', value: 'vip' },
-      { label: 'SVIP', value: 'svip' },
+      { label: 'VIP', value: '3' },
+      { label: 'SVIP', value: '4' },
     ],
   },
 ] as const;
@@ -71,13 +72,14 @@ export function createDefaultFilterState(): Record<FilterGroupKey, string | null
   };
 }
 
-/** 仅包含已选具体筛选项（类型标签选中时不传该字段） */
-export function toFilterParams(state: Record<FilterGroupKey, string | null>): Partial<Record<FilterGroupKey, string>> {
-  const params: Partial<Record<FilterGroupKey, string>> = {};
+/** 转为接口 query 参数（仅包含已选具体筛选项） */
+export function toApiFilterParams(state: Record<FilterGroupKey, string | null>): Partial<Record<string, string | number>> {
+  const params: Partial<Record<string, string | number>> = {};
   (Object.keys(state) as FilterGroupKey[]).forEach((key) => {
     const value = state[key];
-    if (value !== null) {
-      params[key] = value;
+    if (value !== null && value !== '') {
+      const apiKey = FILTER_API_KEY_MAP[key];
+      params[apiKey] = value;
     }
   });
   return params;
