@@ -18,24 +18,39 @@ import type { ExpStarItem, PendingExpReward } from '../types';
 import { getTodayDateKey, pxToVw } from '../utils/design';
 
 /** 临时：首页展示各等级经验星星效果，上线前改为 false */
-const ENABLE_PREVIEW_LEVEL_STARS = false;
+const ENABLE_PREVIEW_LEVEL_STARS = true;
 
-const getUpperZoneStarPositions = (count: number) => {
-  const cx = 100;
-  const cy = GARDEN_STARS_ZONE_H - 6;
-  const radius = 72;
+/** 底部条带内居中，微弧 + 交错偏移，避免排成一条线 */
+const STAGGER_OFFSETS = [
+  { dx: 0, dy: 0 },
+  { dx: 9, dy: -7 },
+  { dx: -7, dy: 5 },
+  { dx: 11, dy: -4 },
+  { dx: -9, dy: 8 },
+  { dx: 6, dy: -9 },
+  { dx: -11, dy: 3 },
+  { dx: 8, dy: -6 },
+  { dx: -6, dy: 7 },
+  { dx: 10, dy: -5 },
+];
+
+const getBottomStarPositions = (count: number) => {
+  const cx = GARDEN_BOX_W / 2;
+  const cy = GARDEN_STARS_ZONE_H - 10;
+  const radius = Math.min(88, 44 + count * 7);
   return Array.from({ length: count }, (_, i) => {
     const angle = -Math.PI + (i * Math.PI) / Math.max(count - 1, 1);
+    const { dx, dy } = STAGGER_OFFSETS[i % STAGGER_OFFSETS.length];
     return {
-      left: Math.round((cx + radius * Math.cos(angle)) * 10) / 10,
-      top: Math.round((cy + radius * Math.sin(angle)) * 10) / 10,
+      left: Math.round((cx + radius * Math.cos(angle) + dx) * 10) / 10,
+      top: Math.round((cy + radius * Math.sin(angle) + dy) * 10) / 10,
     };
   });
 };
 
 const createExpStars = (rewards: PendingExpReward[]) => {
   const count = Math.min(rewards.length, MAX_EXP_STARS);
-  const positions = getUpperZoneStarPositions(count);
+  const positions = getBottomStarPositions(count);
   return rewards.slice(0, count).map((reward, i) => ({
     id: reward.id,
     exp: reward.exp,
