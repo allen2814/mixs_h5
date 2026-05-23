@@ -46,7 +46,7 @@ export const MAX_EXP_STARS = 10;
 export const GARDEN_BOX_W = 200;
 /** 星星定位区高度（距 garden-box 底 20px 的条带内） */
 export const GARDEN_STARS_ZONE_H = 64;
-export const COLLECT_ANIM_MS = 1200;
+export const COLLECT_ANIM_MS = 720;
 
 export const getGrowthStageIndex = (exp: number) => {
   let idx = 0;

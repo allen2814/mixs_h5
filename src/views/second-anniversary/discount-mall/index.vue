@@ -126,19 +126,21 @@
           }"
         />
       </div>
-      <p v-if="currentDiscount != null" class="discount-mall-gift__remain">剩余购买次数：{{ purchaseRemain }}</p>
-      <button
-        type="button"
-        class="discount-mall-refresh"
-        :class="{ 'discount-mall-refresh--loading': refreshingShop }"
-        :disabled="refreshingShop"
-        :style="{ backgroundImage: `url(${IMG_REFRESH_BTN})` }"
-        @click="handleRefreshShop"
-      >
-        <img class="discount-mall-refresh__icon" :src="IMG_COUPON_ICON" alt="" />
-        <span class="discount-mall-refresh__text">10抽奖券</span>
-        <span class="discount-mall-refresh__text">立即刷新</span>
-      </button>
+      <div class="discount-mall-refresh-wrap">
+        <p class="discount-mall-refresh__quota"> 随机折扣可购买数量：{{ purchaseRemain }}部 </p>
+        <button
+          type="button"
+          class="discount-mall-refresh"
+          :class="{ 'discount-mall-refresh--loading': refreshingShop }"
+          :disabled="refreshingShop"
+          :style="{ backgroundImage: `url(${IMG_REFRESH_BTN})` }"
+          @click="handleRefreshShop"
+        >
+          <img class="discount-mall-refresh__icon" :src="IMG_COUPON_ICON" alt="" />
+          <span class="discount-mall-refresh__text">10抽奖券</span>
+          <span class="discount-mall-refresh__text">立即刷新</span>
+        </button>
+      </div>
 
       <div class="discount-mall-balance">
         <div class="discount-mall-balance__item">
@@ -278,6 +280,25 @@
     line-height: normal;
   }
 
+  .discount-mall-refresh-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .discount-mall-refresh__quota {
+    margin: 0 0 8px;
+    color: #56351e;
+    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+    text-shadow: 0 0 1.9px #fcf5baa8;
+  }
+
   .discount-mall-refresh {
     display: inline-flex;
     box-sizing: border-box;
@@ -285,7 +306,7 @@
     justify-content: center;
     width: 214px;
     height: 44px;
-    margin-top: 16px;
+    margin-top: 0;
     padding: 9px 20px;
     border: none;
     background-color: transparent;
