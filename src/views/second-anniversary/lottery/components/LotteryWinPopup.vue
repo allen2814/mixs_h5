@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { IMG_RULES_CLOSE } from '../../constants/images';
-  import { IMG_MY_PRIZE_COVER_FRAME } from '../constants/my-prizes';
   import { IMG_LOTTERY_WIN_ACCEPT_BTN, IMG_LOTTERY_WIN_PANEL_BG } from '../constants/win-popup';
   import type { LotteryWinPrize } from '../types/lottery-win';
 
@@ -38,23 +37,7 @@
     <div v-if="prize" class="lottery-win-popup">
       <div class="lottery-win-popup__panel" :style="{ backgroundImage: `url(${IMG_LOTTERY_WIN_PANEL_BG})` }">
         <div class="lottery-win-popup__content">
-          <img
-            v-if="prize.coverMode === 'full'"
-            class="lottery-win-popup__prize lottery-win-popup__prize--full"
-            :src="prize.cover"
-            alt=""
-          />
-          <div v-else class="lottery-win-popup__prize-frame" :style="{ backgroundImage: `url(${IMG_MY_PRIZE_COVER_FRAME})` }">
-            <img
-              class="lottery-win-popup__prize-inner"
-              :src="prize.cover"
-              :style="{
-                width: `${prize.prizeImageWidth}px`,
-                height: `${prize.prizeImageHeight}px`,
-              }"
-              alt=""
-            />
-          </div>
+          <img class="lottery-win-popup__prize" :src="prize.cover" alt="" />
 
           <p class="lottery-win-popup__title">{{ prize.title }}</p>
 
@@ -99,27 +82,10 @@
     padding: 96px 0 0;
   }
 
-  .lottery-win-popup__prize--full {
+  .lottery-win-popup__prize {
     display: block;
     width: 219px;
     height: 219px;
-    object-fit: contain;
-  }
-
-  .lottery-win-popup__prize-frame {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 219px;
-    height: 219px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
-  }
-
-  .lottery-win-popup__prize-inner {
-    display: block;
-    flex-shrink: 0;
     object-fit: contain;
   }
 

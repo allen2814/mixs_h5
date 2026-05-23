@@ -1,26 +1,11 @@
 <script setup lang="ts">
-  import { computed } from 'vue';
   import { showToast } from 'vant';
-  import {
-    IMG_CONTACT_SERVICE_BTN,
-    IMG_MY_PRIZE_COVER_FRAME,
-    IMG_MY_PRIZE_COVER_POSTCARD_SET,
-    IMG_MY_PRIZE_ITEM_BG,
-  } from '../constants/my-prizes';
+  import { IMG_CONTACT_SERVICE_BTN, IMG_MY_PRIZE_ITEM_BG } from '../constants/my-prizes';
   import type { MyPrizeItem } from '../types/my-prize';
 
-  const props = defineProps<{
+  defineProps<{
     item: MyPrizeItem;
   }>();
-
-  const isFullCover = computed(() => props.item.coverMode === 'full' || props.item.title.includes('明信片套装'));
-
-  const fullCoverSrc = computed(() => props.item.cover ?? IMG_MY_PRIZE_COVER_POSTCARD_SET);
-
-  const innerImageStyle = computed(() => ({
-    width: `${props.item.prizeImageWidth ?? 64}px`,
-    height: `${props.item.prizeImageHeight ?? 64}px`,
-  }));
 
   const handleContact = () => {
     showToast('联系客服待接入');
@@ -29,10 +14,7 @@
 
 <template>
   <article class="my-prize-item" :style="{ backgroundImage: `url(${IMG_MY_PRIZE_ITEM_BG})` }">
-    <img v-if="isFullCover" class="my-prize-item__cover my-prize-item__cover--full" :src="fullCoverSrc" alt="" />
-    <div v-else class="my-prize-item__cover-frame" :style="{ backgroundImage: `url(${IMG_MY_PRIZE_COVER_FRAME})` }">
-      <img v-if="item.cover" class="my-prize-item__cover-inner" :src="item.cover" :style="innerImageStyle" alt="" />
-    </div>
+    <img class="my-prize-item__cover" :src="item.cover" alt="" />
 
     <div class="my-prize-item__body">
       <p class="my-prize-item__title">{{ item.title }}</p>
@@ -64,29 +46,11 @@
     gap: 11px;
   }
 
-  .my-prize-item__cover--full {
+  .my-prize-item__cover {
     display: block;
     flex-shrink: 0;
     width: 82px;
     height: 82px;
-    object-fit: contain;
-  }
-
-  .my-prize-item__cover-frame {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 82px;
-    height: 82px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
-  }
-
-  .my-prize-item__cover-inner {
-    display: block;
-    flex-shrink: 0;
     object-fit: contain;
   }
 
