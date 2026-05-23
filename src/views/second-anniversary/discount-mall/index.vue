@@ -1,8 +1,9 @@
 <script setup lang="ts" name="DiscountMallPage">
   import { computed, ref } from 'vue';
-  import { useRouter } from 'vue-router';
   import { showToast } from 'vant';
   import { refreshAnniversaryShop } from '@/api/discount-mall';
+  import AnniversarySubPageHeader from '../components/AnniversarySubPageHeader.vue';
+  import { useAnniversarySubPageBack } from '../composables/useAnniversarySubPageBack';
   import DiscountMallListSkeleton from './components/DiscountMallListSkeleton.vue';
   import DiscountProductCard from './components/DiscountProductCard.vue';
   import { useDiscountMallCategories } from './composables/useDiscountMallCategories';
@@ -12,7 +13,6 @@
 
   const IMG_PAGE_BG =
     'http://oss-api-audio.zuidie.net/h5/anniversary2x/74b8761b9acebc0924e1b3f3bbb0d72d/021b63e209de9626ffe087f870f9de05.png';
-  const IMG_BACK = 'http://oss-api-audio.zuidie.net/h5/search/e0f397d570e632d9678d67d614085ef4.png';
   const IMG_GIFT_BOX =
     'http://oss-api-audio.zuidie.net/h5/anniversary2x/51c61ac12591d08e42e84a2ca259ff43/613b7ae42f4971dfe1c3101dbd086e83.png';
   const IMG_BUBBLE =
@@ -62,7 +62,7 @@
     ),
   );
 
-  const router = useRouter();
+  const { handleBack } = useAnniversarySubPageBack();
 
   const isCategoryActive = (key: FilterGroupKey) => selectedFilters.value[key] === null;
 
@@ -78,14 +78,6 @@
 
   const toggleFilterCollapse = () => {
     filterCollapsed.value = !filterCollapsed.value;
-  };
-
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      router.back();
-      return;
-    }
-    router.replace('/second-anniversary');
   };
 
   const handleRefreshShop = async () => {
@@ -109,14 +101,7 @@
 
 <template>
   <div class="discount-mall-page" :style="{ backgroundImage: `url(${IMG_PAGE_BG})` }">
-    <header class="discount-mall-header">
-      <div class="discount-mall-header__bar">
-        <button type="button" class="discount-mall-header__back" aria-label="返回" @click="handleBack">
-          <img class="discount-mall-header__back-img" :src="IMG_BACK" alt="" />
-        </button>
-        <h1 class="折扣商城">折扣商城</h1>
-      </div>
-    </header>
+    <AnniversarySubPageHeader title="折扣商城" @back="handleBack" />
 
     <section class="discount-mall-gift" :style="{ marginTop: `${giftSectionMarginTop}px` }">
       <div class="discount-mall-gift__stage">
@@ -267,56 +252,6 @@
     background-repeat: no-repeat;
     background-position: center top;
     background-size: 100% auto;
-  }
-
-  .discount-mall-header {
-    padding-top: 44px;
-  }
-
-  .discount-mall-header__bar {
-    display: flex;
-    position: relative;
-    align-items: center;
-    height: 24px;
-    padding: 0 12px;
-  }
-
-  .discount-mall-header__back {
-    position: relative;
-    z-index: 1;
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-
-    &:active {
-      opacity: 0.88;
-    }
-  }
-
-  .discount-mall-header__back-img {
-    display: block;
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
-
-  .折扣商城 {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-    color: #2c2c3c;
-    font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
-    font-size: 17px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-    white-space: nowrap;
   }
 
   .discount-mall-gift {

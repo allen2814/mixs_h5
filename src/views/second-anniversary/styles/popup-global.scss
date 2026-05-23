@@ -1,6 +1,8 @@
 /* teleport 到 body，需非 scoped 才能作用在 van-popup 根节点 */
 .rules-popup-wrap.van-popup,
-.level-reward-popup-wrap.van-popup {
+.level-reward-popup-wrap.van-popup,
+.my-prizes-popup-wrap.van-popup,
+.lottery-win-popup-wrap.van-popup {
   overflow: visible !important;
   overflow-y: visible !important;
   background: transparent !important;

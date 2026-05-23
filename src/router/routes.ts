@@ -192,6 +192,14 @@ export const routes = [
     },
   },
   {
+    path: '/second-anniversary/lottery',
+    component: () => import('@/views/second-anniversary/lottery/index.vue'),
+    meta: {
+      title: '抽奖',
+      keepAlive: false,
+    },
+  },
+  {
     path: '/renewal',
     component: () => import('@/views/renewal/index.vue'),
     meta: {

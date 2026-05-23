@@ -34,6 +34,10 @@ export function useSecondAnniversary() {
       router.push('/second-anniversary/discount-mall');
       return;
     }
+    if (id === 'lottery') {
+      router.push('/second-anniversary/lottery');
+      return;
+    }
     const item = QUICK_ACTIONS.find((a) => a.id === id);
     showToast(item?.label ?? '');
   };
