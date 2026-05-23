@@ -5,3 +5,8 @@ import type { LaborDayPrizeUserData } from '@/views/second-anniversary/types/pri
 export function getLaborDayPrizeUser() {
   return http.get<{ code: number; data: LaborDayPrizeUserData; msg?: string }>('/second-anniversary/v1/anniversary/level/list');
 }
+
+/** 抽奖：返回中奖格子序号 1–9（字段名以后端为准，前端在 parseLotteryDrawPrizeNo 兼容） */
+export function drawAnniversaryLottery() {
+  return http.post<{ code: number; data?: unknown; msg?: string }>('/second-anniversary/v1/anniversary/lottery/draw');
+}

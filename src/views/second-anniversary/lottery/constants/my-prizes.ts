@@ -1,5 +1,6 @@
 import { getPrizeDisplayCover } from './prize-display-covers';
 import { LOTTERY_PRIZE_POOL } from './prizes';
+import { getPrizeDisplayTitle } from '../utils/prize-title';
 import type { MyPrizeItem } from '../types/my-prize';
 
 export const IMG_MY_PRIZES_PANEL_BG =
@@ -24,14 +25,10 @@ const MOCK_DESC: Record<string, string> = {
 };
 
 /** 预览用：奖池全部奖品（后续接接口替换） */
-export const MOCK_MY_PRIZE_LIST: readonly MyPrizeItem[] = LOTTERY_PRIZE_POOL.map((prize) => {
-  const isPostcardSet = prize.id === '5';
-
-  return {
-    id: prize.id,
-    title: isPostcardSet ? `${prize.label} * 1套` : `${prize.label} * 1个`,
-    desc: MOCK_DESC[prize.id] ?? '实物邮寄',
-    wonAt: '2026/01/01',
-    cover: getPrizeDisplayCover(prize.id),
-  };
-});
+export const MOCK_MY_PRIZE_LIST: readonly MyPrizeItem[] = LOTTERY_PRIZE_POOL.map((prize) => ({
+  id: prize.id,
+  title: getPrizeDisplayTitle(prize),
+  desc: MOCK_DESC[prize.id] ?? '实物邮寄',
+  wonAt: '2026/01/01',
+  cover: getPrizeDisplayCover(prize.id),
+}));

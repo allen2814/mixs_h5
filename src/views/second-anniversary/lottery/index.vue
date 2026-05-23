@@ -1,5 +1,5 @@
 <script setup lang="ts" name="AnniversaryLotteryPage">
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
   import { showToast } from 'vant';
   import 'vant/es/popup/style/index';
   import AnniversarySubPageHeader from '../components/AnniversarySubPageHeader.vue';
@@ -7,12 +7,15 @@
   import LotteryPrizeCard from './components/LotteryPrizeCard.vue';
   import LotteryWinPopup from './components/LotteryWinPopup.vue';
   import MyPrizesPopup from './components/MyPrizesPopup.vue';
+  import { prizeNoToIndex, useLotterySpin } from './composables/useLotterySpin';
   import { IMG_DRAW_BTN, IMG_LOTTERY_BOX_BG, IMG_LOTTERY_PAGE_BG, IMG_NOTE_LINE_LEFT, IMG_NOTE_LINE_RIGHT } from './constants/images';
   import { LOTTERY_PRIZE_POOL } from './constants/prizes';
   import { buildLotteryWinPrize } from './utils/win-prize';
+  import { fetchLotteryDrawResult } from './utils/lottery-draw';
   import type { LotteryWinPrize } from './types/lottery-win';
 
   const { handleBack } = useAnniversarySubPageBack();
+  const { activeIndex, isSpinning, runSpin, resetHighlight } = useLotterySpin();
 
   /** 剩余抽奖次数（后续接接口） */
   const remainDrawCount = ref(2);
@@ -21,16 +24,33 @@
   const winPrize = ref<LotteryWinPrize | null>(null);
   const drawing = ref(false);
 
+  const isDrawDisabled = computed(() => drawing.value || isSpinning.value || remainDrawCount.value <= 0);
+
   const handleDraw = async () => {
-    if (drawing.value) return;
+    if (isDrawDisabled.value) {
+      if (remainDrawCount.value <= 0) showToast('抽奖次数不足');
+      return;
+    }
+
     drawing.value = true;
+
     try {
-      // TODO: 抽奖接口，用返回奖品替换 mock
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      const mockIndex = Math.floor(Math.random() * LOTTERY_PRIZE_POOL.length);
-      winPrize.value = buildLotteryWinPrize(LOTTERY_PRIZE_POOL[mockIndex]);
+      const { prizeNo } = await fetchLotteryDrawResult();
+      const targetIndex = prizeNoToIndex(prizeNo);
+      const prize = LOTTERY_PRIZE_POOL[targetIndex];
+
+      if (!prize) {
+        showToast('抽奖结果异常');
+        return;
+      }
+
+      await runSpin(targetIndex);
+      await new Promise((resolve) => setTimeout(resolve, 380));
+
+      winPrize.value = buildLotteryWinPrize(prize);
       showWinPopup.value = true;
     } catch {
+      resetHighlight();
       showToast('抽奖失败，请稍后重试');
     } finally {
       drawing.value = false;
@@ -41,6 +61,7 @@
     if (remainDrawCount.value > 0) {
       remainDrawCount.value -= 1;
     }
+    resetHighlight();
   };
 
   const handleViewPrizes = () => {
@@ -54,15 +75,16 @@
 
     <main class="lottery-page__main">
       <section class="lottery-box" :style="{ backgroundImage: `url(${IMG_LOTTERY_BOX_BG})` }">
-        <div class="lottery-box__inner">
+        <div class="lottery-box__inner" :class="{ 'lottery-box__inner--spinning': isSpinning }">
           <LotteryPrizeCard
-            v-for="prize in LOTTERY_PRIZE_POOL"
+            v-for="(prize, index) in LOTTERY_PRIZE_POOL"
             :key="prize.id"
             :label="prize.label"
             :image="prize.image"
             :image-width="prize.imageWidth"
             :image-height="prize.imageHeight"
             :card-bg="prize.cardBg"
+            :active="activeIndex === index"
           />
         </div>
       </section>
@@ -70,7 +92,9 @@
       <button
         type="button"
         class="lottery-draw-btn"
+        :class="{ 'lottery-draw-btn--disabled': isDrawDisabled }"
         :style="{ backgroundImage: `url(${IMG_DRAW_BTN})` }"
+        :disabled="isDrawDisabled"
         aria-label="立即抽奖"
         @click="handleDraw"
       ></button>
@@ -136,6 +160,10 @@
     grid-template-columns: repeat(3, 100px);
     gap: 7px;
     justify-content: center;
+
+    &--spinning {
+      pointer-events: none;
+    }
   }
 
   .lottery-draw-btn {
@@ -150,8 +178,14 @@
     background-size: 100% 100%;
     cursor: pointer;
 
-    &:active {
+    &:active:not(:disabled) {
       opacity: 0.9;
+    }
+
+    &--disabled,
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
   }
 

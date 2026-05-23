@@ -8,6 +8,8 @@
     imageWidth: number;
     imageHeight: number;
     cardBg?: string;
+    /** 转圈高亮：略放大 + 外描边 */
+    active?: boolean;
   }>();
 
   const cardBgUrl = computed(() => props.cardBg ?? IMG_PRIZE_CARD_BG);
@@ -22,7 +24,7 @@
 </script>
 
 <template>
-  <div class="lottery-prize-card" :style="{ backgroundImage: `url(${cardBgUrl})` }">
+  <div class="lottery-prize-card" :class="{ 'lottery-prize-card--active': active }" :style="{ backgroundImage: `url(${cardBgUrl})` }">
     <div class="lottery-prize-card__display" :class="{ 'lottery-prize-card__display--alt': isAltCardFrame }">
       <img class="lottery-prize-card__img" :src="image" :style="imageStyle" alt="" />
     </div>
@@ -33,13 +35,25 @@
 <style lang="scss" scoped>
   .lottery-prize-card {
     display: flex;
+    position: relative;
+    z-index: 0;
     flex-direction: column;
     align-items: center;
     width: 100px;
     height: 120px;
+    transform: scale(1);
+    transition: transform 0.12s ease-out;
+    border-radius: 10px;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
+    will-change: transform;
+
+    &--active {
+      z-index: 2;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 1px #915d15;
+    }
   }
 
   .lottery-prize-card__display {
