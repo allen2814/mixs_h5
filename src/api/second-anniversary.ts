@@ -1,5 +1,11 @@
 import { http } from '@/utils/request';
+import type { AnniversaryInfoData } from '@/views/second-anniversary/types/anniversary-info';
 import type { LaborDayPrizeUserData } from '@/views/second-anniversary/types/prize-user';
+
+/** 二周年活动用户信息 */
+export function getAnniversaryInfo() {
+  return http.get<{ code: number; data: AnniversaryInfoData; msg?: string }>('/second-anniversary/v1/anniversary/info');
+}
 
 /** 等级奖励弹窗：用户奖品/等级权益 */
 export function getLaborDayPrizeUser() {

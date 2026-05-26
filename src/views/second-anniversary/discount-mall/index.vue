@@ -1,7 +1,9 @@
 <script setup lang="ts" name="DiscountMallPage">
-  import { computed, ref } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
+  import { useRouter } from 'vue-router';
   import { showToast } from 'vant';
   import { refreshAnniversaryShop } from '@/api/discount-mall';
+  import { useAnniversaryStore } from '@/store/modules/anniversary';
   import AnniversarySubPageHeader from '../components/AnniversarySubPageHeader.vue';
   import { useAnniversarySubPageBack } from '../composables/useAnniversarySubPageBack';
   import DiscountMallListSkeleton from './components/DiscountMallListSkeleton.vue';
@@ -25,9 +27,31 @@
     'http://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
   const IMG_FILTER_ICON = 'http://oss-api-audio.zuidie.net/h5/index/03f00886e19e82b908bf635693a6af8d.png';
 
-  /** 金萝卜余额（后续接接口） */
-  const carrotBalance = 123;
-  const { currentDiscount, lotteryTickets, purchaseRemain, applyShopData } = useDiscountMallShop();
+  const anniversaryStore = useAnniversaryStore();
+  const carrotBalance = computed(() => anniversaryStore.goldenTurnip);
+  const myLotteryTickets = computed(() => anniversaryStore.ticketCount);
+  const { currentDiscount, purchaseRemain, applyShopData } = useDiscountMallShop();
+
+  const syncShopFromAnniversaryInfo = () => {
+    const info = anniversaryStore.info;
+    if (!info) return;
+    applyShopData({
+      currentDiscount: info.currentDiscount,
+      ticketCount: info.ticketCount,
+      purchaseRemain: info.purchaseRemain,
+    });
+  };
+
+  onMounted(async () => {
+    if (!anniversaryStore.loaded) {
+      try {
+        await anniversaryStore.fetchInfo();
+      } catch {
+        // 首页未拉取到时，进入页补拉一次
+      }
+    }
+    syncShopFromAnniversaryInfo();
+  });
 
   interface GiftBubble {
     size: number;
@@ -62,7 +86,12 @@
     ),
   );
 
+  const router = useRouter();
   const { handleBack } = useAnniversarySubPageBack();
+
+  const handleGoGetTickets = () => {
+    router.push('/second-anniversary');
+  };
 
   const isCategoryActive = (key: FilterGroupKey) => selectedFilters.value[key] === null;
 
@@ -89,6 +118,8 @@
         applyShopData(res.data);
       }
       await reloadList();
+      await anniversaryStore.fetchInfo(true);
+      syncShopFromAnniversaryInfo();
       showToast(res.msg || '刷新成功');
     } catch (error) {
       const message = typeof error === 'string' ? error : '刷新失败，请稍后重试';
@@ -137,7 +168,7 @@
           @click="handleRefreshShop"
         >
           <img class="discount-mall-refresh__icon" :src="IMG_COUPON_ICON" alt="" />
-          <span class="discount-mall-refresh__text">10抽奖券</span>
+          <span class="discount-mall-refresh__text">{{ myLotteryTickets }}抽奖券</span>
           <span class="discount-mall-refresh__text">立即刷新</span>
         </button>
       </div>
@@ -150,8 +181,8 @@
         </div>
         <div class="discount-mall-balance__item">
           <img class="discount-mall-balance__icon" :src="IMG_COUPON_ICON" alt="" />
-          <span class="discount-mall-balance__text">我的抽奖券：{{ lotteryTickets }}</span>
-          <span class="去获取">去获取</span>
+          <span class="discount-mall-balance__text">我的抽奖券：{{ myLotteryTickets }}</span>
+          <button type="button" class="去获取" @click="handleGoGetTickets">去获取</button>
         </div>
       </div>
 
@@ -392,6 +423,9 @@
   .去获取 {
     flex-shrink: 0;
     margin-left: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
     color: #669745;
     font-family: 'Source Han Sans SC', 'PingFang SC', sans-serif;
     font-size: 10px;

@@ -62,7 +62,7 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       proxy: {
         /** 仅代理 API，避免与前端路由 /second-anniversary 冲突导致页面 404 */
         '/second-anniversary/v1': {
-          target: 'http://192.168.8.82:8891',
+          target: 'http://192.168.8.90:8891',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(/^\/second-anniversary/, ''),

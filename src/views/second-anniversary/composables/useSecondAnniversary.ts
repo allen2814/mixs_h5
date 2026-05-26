@@ -1,6 +1,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
+import { useAnniversaryStore } from '@/store/modules/anniversary';
 import { QUICK_ACTIONS } from '../constants/quick-actions';
 import { TOTAL_EXP_STORAGE_KEY } from '../constants/storage-keys';
 import { useAnniversaryGrowth } from './useAnniversaryGrowth';
@@ -10,6 +11,7 @@ import { useLevelReward } from './useLevelReward';
 
 export function useSecondAnniversary() {
   const router = useRouter();
+  const anniversaryStore = useAnniversaryStore();
   const refreshing = ref(false);
   const showRulesPopup = ref(false);
   const showLevelRewardPopup = ref(false);
@@ -42,14 +44,27 @@ export function useSecondAnniversary() {
     showToast(item?.label ?? '');
   };
 
+  const applyAnniversaryInfo = () => {
+    if (!anniversaryStore.info) return;
+    totalExp.value = anniversaryStore.experience;
+    localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(anniversaryStore.experience));
+  };
+
+  const fetchAnniversaryUserInfo = async (force = false) => {
+    await anniversaryStore.fetchInfo(force);
+    applyAnniversaryInfo();
+  };
+
   const loadPageData = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    totalExp.value = Number(localStorage.getItem(TOTAL_EXP_STORAGE_KEY) || 0) || 0;
     tasks.initTaskState();
+    if (!anniversaryStore.info) {
+      totalExp.value = Number(localStorage.getItem(TOTAL_EXP_STORAGE_KEY) || 0) || 0;
+    }
   };
 
   const onRefresh = async () => {
     try {
+      await fetchAnniversaryUserInfo(true);
       await loadPageData();
     } catch {
       showToast('刷新失败，请稍后重试');
@@ -58,8 +73,13 @@ export function useSecondAnniversary() {
     }
   };
 
-  onMounted(() => {
-    loadPageData();
+  onMounted(async () => {
+    try {
+      await fetchAnniversaryUserInfo();
+    } catch {
+      showToast(anniversaryStore.error || '获取活动信息失败');
+    }
+    await loadPageData();
   });
 
   return {
@@ -76,6 +96,7 @@ export function useSecondAnniversary() {
     levelRewardIsMaxLevel,
     levelRewardExpToNextLevel,
     prizeUserLoading,
+    anniversaryStore,
     ...growth,
     ...expStars,
     ...tasks,
