@@ -34,6 +34,8 @@
     levelRewardList,
     levelRewardExpToNextLevel,
     prizeUserLoading,
+    claimLoading,
+    handleClaimLevelReward,
   } = useSecondAnniversary();
 </script>
 
@@ -67,8 +69,10 @@
   <LevelRewardPopup
     v-model:show="showLevelRewardPopup"
     :loading="prizeUserLoading"
+    :claim-loading="claimLoading"
     :exp-to-next-level="levelRewardExpToNextLevel"
     :level-reward-list="levelRewardList"
+    @claim="handleClaimLevelReward"
   />
 </template>
 

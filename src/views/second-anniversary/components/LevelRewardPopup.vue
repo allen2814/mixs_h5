@@ -1,16 +1,18 @@
 <script setup lang="ts">
-  import { IMG_LEVEL_REWARD_LOCK, IMG_LEVEL_REWARD_PANEL_BG, IMG_RULES_CLOSE } from '../constants/images';
+  import { IMG_LEVEL_REWARD_CLAIM, IMG_LEVEL_REWARD_LOCK, IMG_LEVEL_REWARD_PANEL_BG, IMG_RULES_CLOSE } from '../constants/images';
   import type { LevelRewardItem } from '../types';
 
   defineProps<{
     show: boolean;
     loading: boolean;
+    claimLoading: boolean;
     expToNextLevel: number;
     levelRewardList: LevelRewardItem[];
   }>();
 
   const emit = defineEmits<{
     'update:show': [value: boolean];
+    claim: [];
   }>();
 </script>
 
@@ -64,6 +66,16 @@
                         <span class="level-reward-suffix">{{ item.desc.suffix }}</span>
                       </p>
                     </div>
+                    <button
+                      v-if="item.canClaim"
+                      type="button"
+                      class="level-reward-card__claim"
+                      :disabled="claimLoading"
+                      aria-label="领奖"
+                      @click="emit('claim')"
+                    >
+                      <img class="level-reward-card__claim-img" :src="IMG_LEVEL_REWARD_CLAIM" alt="" />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -79,6 +91,16 @@
                     <span class="level-reward-suffix">{{ item.desc.suffix }}</span>
                   </p>
                 </div>
+                <button
+                  v-if="item.canClaim"
+                  type="button"
+                  class="level-reward-card__claim"
+                  :disabled="claimLoading"
+                  aria-label="领奖"
+                  @click="emit('claim')"
+                >
+                  <img class="level-reward-card__claim-img" :src="IMG_LEVEL_REWARD_CLAIM" alt="" />
+                </button>
               </div>
             </template>
             <template v-else>

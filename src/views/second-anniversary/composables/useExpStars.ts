@@ -18,7 +18,7 @@ import type { ExpStarItem, PendingExpReward } from '../types';
 import { getTodayDateKey, pxToVw } from '../utils/design';
 
 /** 临时：首页展示各等级经验星星效果，上线前改为 false */
-const ENABLE_PREVIEW_LEVEL_STARS = true;
+const ENABLE_PREVIEW_LEVEL_STARS = false;
 
 /** 底部条带内居中，微弧 + 交错偏移，避免排成一条线 */
 const STAGGER_OFFSETS = [

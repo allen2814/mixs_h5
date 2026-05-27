@@ -16,3 +16,8 @@ export function getLaborDayPrizeUser() {
 export function drawAnniversaryLottery() {
   return http.post<{ code: number; data?: unknown; msg?: string }>('/second-anniversary/v1/anniversary/lottery/draw');
 }
+
+/** 等级奖励手动领取 */
+export function claimAnniversaryLevelReward(data?: { levelId?: number }) {
+  return http.post<{ code: number; data?: unknown; msg?: string }>('/second-anniversary/v1/anniversary/level/claim', data ?? {});
+}

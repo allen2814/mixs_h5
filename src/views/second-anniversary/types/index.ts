@@ -45,6 +45,8 @@ export interface LevelRewardItem {
   isCurrent: boolean;
   isCurrentMax: boolean;
   isLocked: boolean;
+  /** 当前档展示手动领奖按钮 */
+  canClaim: boolean;
 }
 
 export interface QuickActionItem {
