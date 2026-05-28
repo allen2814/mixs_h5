@@ -1,15 +1,22 @@
-export type TaskActionType = 'signin' | 'go' | 'done' | 'tomorrow';
+import type { AnniversaryTaskStatus } from './daily-task';
+
+export type TaskActionType = 'signin' | 'go' | 'done' | 'tomorrow' | 'claim';
 
 export interface TaskItem {
   id: string;
+  /** 与接口 taskId 对应 */
+  taskId: number;
   icon: string;
   title: string;
   exp: number;
   ticket: number;
   action: TaskActionType;
+  taskStatus?: AnniversaryTaskStatus;
 }
 
 export interface ExpStarItem {
+  /** 与任务 taskId 一一对应 */
+  taskId: number;
   id: string;
   exp: number;
   left: number;
@@ -20,7 +27,7 @@ export interface ExpStarItem {
 }
 
 export interface PendingExpReward {
-  id: string;
+  taskId: number;
   exp: number;
 }
 
@@ -45,8 +52,6 @@ export interface LevelRewardItem {
   isCurrent: boolean;
   isCurrentMax: boolean;
   isLocked: boolean;
-  /** 当前档展示手动领奖按钮 */
-  canClaim: boolean;
 }
 
 export interface QuickActionItem {

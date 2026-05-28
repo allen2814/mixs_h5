@@ -20,7 +20,7 @@
     <div class="garden-box__stars">
       <button
         v-for="star in visibleExpStars"
-        :key="star.id"
+        :key="star.taskId"
         type="button"
         class="exp-star"
         :class="{ 'exp-star--collecting': star.collecting }"

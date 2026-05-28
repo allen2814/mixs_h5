@@ -1,5 +1,5 @@
 <script setup lang="ts" name="AnniversaryLotteryPage">
-  import { computed, ref } from 'vue';
+  import { computed, ref, watch } from 'vue';
   import { showToast } from 'vant';
   import 'vant/es/popup/style/index';
   import AnniversarySubPageHeader from '../components/AnniversarySubPageHeader.vue';
@@ -44,8 +44,12 @@
         return;
       }
 
+      if (remainDrawCount.value > 0) {
+        remainDrawCount.value -= 1;
+      }
+
       await runSpin(targetIndex);
-      await new Promise((resolve) => setTimeout(resolve, 380));
+      await new Promise((resolve) => setTimeout(resolve, 180));
 
       winPrize.value = buildLotteryWinPrize(prize);
       showWinPopup.value = true;
@@ -57,12 +61,11 @@
     }
   };
 
-  const handleWinAccept = () => {
-    if (remainDrawCount.value > 0) {
-      remainDrawCount.value -= 1;
+  watch(showWinPopup, (show) => {
+    if (!show) {
+      resetHighlight();
     }
-    resetHighlight();
-  };
+  });
 
   const handleViewPrizes = () => {
     showMyPrizesPopup.value = true;
@@ -119,7 +122,7 @@
     </main>
 
     <MyPrizesPopup v-model:show="showMyPrizesPopup" />
-    <LotteryWinPopup v-model:show="showWinPopup" :prize="winPrize" @accept="handleWinAccept" />
+    <LotteryWinPopup v-model:show="showWinPopup" :prize="winPrize" />
   </div>
 </template>
 

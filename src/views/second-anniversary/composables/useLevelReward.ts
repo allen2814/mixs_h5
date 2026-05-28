@@ -1,13 +1,12 @@
 import { computed, ref, watch, type Ref } from 'vue';
 import { showToast } from 'vant';
-import { claimAnniversaryLevelReward, getLaborDayPrizeUser } from '@/api/second-anniversary';
-import { useAnniversaryStore } from '@/store/modules/anniversary';
+import { getLaborDayPrizeUser } from '@/api/second-anniversary';
 import { LEVEL_REWARD_ICONS } from '../constants/images';
 import type { LaborDayPrizeLevelItem, LaborDayPrizeUserData } from '../types/prize-user';
 import type { LevelRewardItem } from '../types';
 import { parseRewardDesc } from '../utils/reward-desc';
 
-const mapLevelItem = (item: LaborDayPrizeLevelItem): Omit<LevelRewardItem, 'isCurrent' | 'isCurrentMax' | 'isLocked' | 'canClaim'> => ({
+const mapLevelItem = (item: LaborDayPrizeLevelItem): Omit<LevelRewardItem, 'isCurrent' | 'isCurrentMax' | 'isLocked'> => ({
   level: item.levelId,
   label: item.title,
   icon: LEVEL_REWARD_ICONS[item.levelId - 1] ?? LEVEL_REWARD_ICONS[0],
@@ -17,10 +16,8 @@ const mapLevelItem = (item: LaborDayPrizeLevelItem): Omit<LevelRewardItem, 'isCu
 });
 
 export function useLevelReward(totalExp: Ref<number>, showPopup: Ref<boolean>) {
-  const anniversaryStore = useAnniversaryStore();
   const prizeUserData = ref<LaborDayPrizeUserData | null>(null);
   const prizeUserLoading = ref(false);
-  const claimLoading = ref(false);
 
   const currentLevel = computed(() => {
     const list = prizeUserData.value?.list ?? [];
@@ -51,13 +48,11 @@ export function useLevelReward(totalExp: Ref<number>, showPopup: Ref<boolean>) {
       const base = mapLevelItem(item);
       const isCurrent = base.level === cur && !max;
       const isCurrentMax = base.level === cur && max;
-      const canClaim = isCurrent || isCurrentMax;
       return {
         ...base,
         isCurrent,
         isCurrentMax,
         isLocked: !item.reached,
-        canClaim,
       };
     });
   });
@@ -80,23 +75,6 @@ export function useLevelReward(totalExp: Ref<number>, showPopup: Ref<boolean>) {
     }
   };
 
-  const handleClaimLevelReward = async () => {
-    if (claimLoading.value) return;
-    const levelId = currentLevel.value;
-    claimLoading.value = true;
-    try {
-      const res = await claimAnniversaryLevelReward({ levelId });
-      showToast(res?.msg || '领奖成功');
-      await Promise.all([fetchPrizeUser(), anniversaryStore.fetchInfo(true)]);
-      totalExp.value = anniversaryStore.experience;
-    } catch (error) {
-      const message = typeof error === 'string' ? error : '领奖失败，请稍后重试';
-      showToast(message);
-    } finally {
-      claimLoading.value = false;
-    }
-  };
-
   watch(showPopup, (show) => {
     if (show) fetchPrizeUser();
   });
@@ -107,7 +85,5 @@ export function useLevelReward(totalExp: Ref<number>, showPopup: Ref<boolean>) {
     levelRewardIsMaxLevel: isMaxLevel,
     levelRewardExpToNextLevel: expToNextLevel,
     prizeUserLoading,
-    claimLoading,
-    handleClaimLevelReward,
   };
 }

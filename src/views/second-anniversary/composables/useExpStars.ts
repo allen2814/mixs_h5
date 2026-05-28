@@ -1,4 +1,5 @@
 import { computed, ref, type Ref } from 'vue';
+import { showToast } from 'vant';
 import {
   COLLECT_ANIM_MS,
   EXP_STAR_SIZE_ANCHOR,
@@ -8,19 +9,13 @@ import {
   MAX_EXP_STARS,
   MAX_TOTAL_EXP,
 } from '../constants/growth';
-import {
-  FIRST_ENTRY_STAR_COLLECTED_KEY,
-  SIGNIN_STAR_COLLECTED_KEY,
-  SIGNIN_STAR_PENDING_KEY,
-  TOTAL_EXP_STORAGE_KEY,
-} from '../constants/storage-keys';
+import { TOTAL_EXP_STORAGE_KEY } from '../constants/storage-keys';
 import type { ExpStarItem, PendingExpReward } from '../types';
-import { getTodayDateKey, pxToVw } from '../utils/design';
+import { pxToVw } from '../utils/design';
 
 /** 临时：首页展示各等级经验星星效果，上线前改为 false */
 const ENABLE_PREVIEW_LEVEL_STARS = false;
 
-/** 底部条带内居中，微弧 + 交错偏移，避免排成一条线 */
 const STAGGER_OFFSETS = [
   { dx: 0, dy: 0 },
   { dx: 9, dy: -7 },
@@ -48,11 +43,14 @@ const getBottomStarPositions = (count: number) => {
   });
 };
 
+const toStarId = (taskId: number) => `task-${taskId}`;
+
 const createExpStars = (rewards: PendingExpReward[]) => {
   const count = Math.min(rewards.length, MAX_EXP_STARS);
   const positions = getBottomStarPositions(count);
   return rewards.slice(0, count).map((reward, i) => ({
-    id: reward.id,
+    taskId: reward.taskId,
+    id: toStarId(reward.taskId),
     exp: reward.exp,
     left: positions[i].left,
     top: positions[i].top,
@@ -63,38 +61,43 @@ const createExpStars = (rewards: PendingExpReward[]) => {
 };
 
 const getPreviewLevelStarRewards = (): PendingExpReward[] =>
-  GROWTH_STAGES.map((stage) => ({
-    id: `preview-${stage.threshold}`,
+  GROWTH_STAGES.map((stage, index) => ({
+    taskId: 9000 + index,
     exp: stage.threshold,
   }));
 
-const getPendingExpRewards = (): PendingExpReward[] => {
-  if (ENABLE_PREVIEW_LEVEL_STARS) {
-    return getPreviewLevelStarRewards();
-  }
-
-  const pending: PendingExpReward[] = [];
-  const today = getTodayDateKey();
-
-  if (localStorage.getItem(FIRST_ENTRY_STAR_COLLECTED_KEY) !== '1') {
-    pending.push({ id: 'first-entry', exp: 50 });
-  }
-
-  if (localStorage.getItem(SIGNIN_STAR_PENDING_KEY) === today && localStorage.getItem(SIGNIN_STAR_COLLECTED_KEY) !== today) {
-    pending.push({ id: 'login-signin', exp: 20 });
-  }
-
-  return pending;
+type ExpStarsOptions = {
+  onCollectTaskReward: (taskId: number) => Promise<void>;
 };
 
-const isPreviewStar = (id: string) => id.startsWith('preview-');
+export function useExpStars(totalExp: Ref<number>, options: ExpStarsOptions) {
+  const revealedTaskStars = ref<PendingExpReward[]>([]);
+  const expStars = ref<ExpStarItem[]>([]);
 
-export function useExpStars(totalExp: Ref<number>) {
-  const expStars = ref<ExpStarItem[]>(createExpStars(getPendingExpRewards()));
+  const getPendingExpRewards = (): PendingExpReward[] => {
+    if (ENABLE_PREVIEW_LEVEL_STARS) {
+      return getPreviewLevelStarRewards();
+    }
+    return [...revealedTaskStars.value];
+  };
 
   const syncExpStars = () => {
     expStars.value = createExpStars(getPendingExpRewards());
   };
+
+  /** 点击任务「领取」后展示对应 taskId 的经验星 */
+  const addTaskExpStar = (reward: PendingExpReward) => {
+    if (revealedTaskStars.value.some((item) => item.taskId === reward.taskId)) return;
+    revealedTaskStars.value = [...revealedTaskStars.value, reward];
+    syncExpStars();
+  };
+
+  const removeTaskExpStar = (taskId: number) => {
+    revealedTaskStars.value = revealedTaskStars.value.filter((item) => item.taskId !== taskId);
+    syncExpStars();
+  };
+
+  syncExpStars();
 
   const visibleExpStars = computed(() => expStars.value.filter((s) => !s.collected));
 
@@ -119,30 +122,43 @@ export function useExpStars(totalExp: Ref<number>) {
     };
   };
 
-  const collectExpStar = (star: ExpStarItem) => {
+  const isPreviewStar = (taskId: number) => taskId >= 9000;
+
+  const collectExpStar = async (star: ExpStarItem) => {
     if (star.collected || star.collecting) return;
+
+    if (isPreviewStar(star.taskId)) {
+      star.collecting = true;
+      window.setTimeout(() => {
+        star.collected = true;
+        star.collecting = false;
+        totalExp.value = Math.min(MAX_TOTAL_EXP, totalExp.value + star.exp);
+        localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(totalExp.value));
+        removeTaskExpStar(star.taskId);
+      }, COLLECT_ANIM_MS);
+      return;
+    }
+
     star.collecting = true;
-    window.setTimeout(() => {
-      star.collected = true;
+    try {
+      await options.onCollectTaskReward(star.taskId);
+      window.setTimeout(() => {
+        star.collected = true;
+        star.collecting = false;
+        removeTaskExpStar(star.taskId);
+      }, COLLECT_ANIM_MS);
+    } catch {
       star.collecting = false;
-      totalExp.value = Math.min(MAX_TOTAL_EXP, totalExp.value + star.exp);
-      if (star.id === 'first-entry') {
-        localStorage.setItem(FIRST_ENTRY_STAR_COLLECTED_KEY, '1');
-      }
-      if (star.id === 'login-signin') {
-        localStorage.setItem(SIGNIN_STAR_COLLECTED_KEY, getTodayDateKey());
-      }
-      localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(totalExp.value));
-      if (!isPreviewStar(star.id)) {
-        syncExpStars();
-      }
-    }, COLLECT_ANIM_MS);
+      showToast('领取失败，请稍后重试');
+    }
   };
 
   return {
     expStars,
     visibleExpStars,
     syncExpStars,
+    addTaskExpStar,
+    removeTaskExpStar,
     getExpStarStyle,
     collectExpStar,
   };

@@ -28,14 +28,13 @@
     handleQuickAction,
     taskCardBg,
     currentTasks,
+    tasksLoading,
     isTaskBtnDisabled,
     getTaskBtnImg,
     handleTask,
     levelRewardList,
     levelRewardExpToNextLevel,
     prizeUserLoading,
-    claimLoading,
-    handleClaimLevelReward,
   } = useSecondAnniversary();
 </script>
 
@@ -55,6 +54,7 @@
       :quick-actions="quickActions"
       :task-card-bg="taskCardBg"
       :current-tasks="currentTasks"
+      :tasks-loading="tasksLoading"
       :is-task-btn-disabled="isTaskBtnDisabled"
       :get-task-btn-img="getTaskBtnImg"
       @open-rules="showRulesPopup = true"
@@ -69,10 +69,8 @@
   <LevelRewardPopup
     v-model:show="showLevelRewardPopup"
     :loading="prizeUserLoading"
-    :claim-loading="claimLoading"
     :exp-to-next-level="levelRewardExpToNextLevel"
     :level-reward-list="levelRewardList"
-    @claim="handleClaimLevelReward"
   />
 </template>
 

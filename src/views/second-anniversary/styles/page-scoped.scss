@@ -409,11 +409,6 @@
   padding: 9px 7px;
 }
 
-.level-reward-card--current .level-reward-card__body,
-.level-reward-card--current-max .level-reward-card__body {
-  align-items: center;
-}
-
 .level-reward-card__icon {
   flex-shrink: 0;
   width: 52px;
@@ -468,34 +463,6 @@
   font-style: normal;
   font-weight: 500;
   line-height: normal;
-}
-
-.level-reward-card__claim {
-  flex-shrink: 0;
-  align-self: center;
-  width: 40px;
-  height: 40px;
-  margin-left: 6px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-  }
-
-  &:active:not(:disabled) {
-    opacity: 0.88;
-  }
-}
-
-.level-reward-card__claim-img {
-  display: block;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
 }
 
 .level-reward-card__lock-mask {
@@ -854,6 +821,79 @@
   color: #577827;
   font-size: 14px;
   text-align: center;
+}
+
+@keyframes task-skeleton-shimmer {
+  0% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.task-skeleton-item {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  width: 307px;
+  height: 55px;
+  min-height: 55px;
+  max-height: 55px;
+  padding: 9px 10px;
+  border-radius: 7.85px;
+  background: #fff9db;
+
+  & + & {
+    margin-top: 12px;
+  }
+}
+
+.task-skeleton-item__icon {
+  flex-shrink: 0;
+  width: 33px;
+  height: 33px;
+  animation: task-skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: 50%;
+  background: #ebe3c4;
+}
+
+.task-skeleton-item__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 12px;
+}
+
+.task-skeleton-item__line {
+  animation: task-skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: 4px;
+  background: #ebe3c4;
+
+  &--title {
+    width: 72%;
+    height: 13px;
+    margin-bottom: 6px;
+  }
+
+  &--reward {
+    width: 48%;
+    height: 10px;
+  }
+}
+
+.task-skeleton-item__btn {
+  flex-shrink: 0;
+  width: 63px;
+  height: 26px;
+  margin-left: 8px;
+  animation: task-skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: 13px;
+  background: #ebe3c4;
 }
 
 .task-item {

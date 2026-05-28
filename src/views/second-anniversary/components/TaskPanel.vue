@@ -1,13 +1,17 @@
 <script setup lang="ts">
+  import { computed } from 'vue';
   import type { TaskActionType, TaskItem } from '../types';
 
-  defineProps<{
+  const props = defineProps<{
     activeTaskTab: 'daily' | 'global';
     taskCardBg: string;
     currentTasks: TaskItem[];
+    tasksLoading: boolean;
     isTaskBtnDisabled: (action: TaskActionType) => boolean;
     getTaskBtnImg: (action: TaskActionType) => string;
   }>();
+
+  const skeletonCount = computed(() => (props.activeTaskTab === 'daily' ? 8 : 5));
 
   const emit = defineEmits<{
     'update:activeTaskTab': [tab: 'daily' | 'global'];
@@ -26,7 +30,17 @@
       <button type="button" class="task-panel__tab 全局任务" @click="emit('update:activeTaskTab', 'global')">全局任务</button>
     </div>
 
-    <ul v-if="currentTasks.length" class="task-list">
+    <ul v-if="tasksLoading" class="task-list task-skeleton-list" aria-busy="true" aria-label="任务加载中">
+      <li v-for="n in skeletonCount" :key="n" class="task-skeleton-item">
+        <div class="task-skeleton-item__icon"></div>
+        <div class="task-skeleton-item__body">
+          <div class="task-skeleton-item__line task-skeleton-item__line--title"></div>
+          <div class="task-skeleton-item__line task-skeleton-item__line--reward"></div>
+        </div>
+        <div class="task-skeleton-item__btn"></div>
+      </li>
+    </ul>
+    <ul v-else-if="currentTasks.length" class="task-list">
       <li v-for="task in currentTasks" :key="task.id" class="task-item">
         <img class="task-item__icon" :src="task.icon" alt="" />
         <div class="task-item__body">
@@ -34,8 +48,10 @@
           <p class="task-item__reward">
             <span class="经验">经验 </span>
             <span class="reward-num">+{{ task.exp }}</span>
-            <span class="抽奖券"> 抽奖券 </span>
-            <span class="reward-num">+{{ task.ticket }}</span>
+            <template v-if="task.ticket > 0">
+              <span class="抽奖券"> 抽奖券 </span>
+              <span class="reward-num">+{{ task.ticket }}</span>
+            </template>
           </p>
         </div>
         <button

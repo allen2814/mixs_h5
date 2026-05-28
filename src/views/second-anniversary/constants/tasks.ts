@@ -1,9 +1,11 @@
 import type { TaskItem } from '../types';
 import { IMG_GLOBAL_TASK_ICON, IMG_TASK_ICON } from './images';
 
+/** 每日任务（与设计稿一致，共 8 项；taskId 与接口一致） */
 export const createDailyTasks = (): TaskItem[] => [
   {
     id: 'login',
+    taskId: 1,
     icon: IMG_TASK_ICON.login,
     title: '登录兔U 每日签到',
     exp: 20,
@@ -12,6 +14,7 @@ export const createDailyTasks = (): TaskItem[] => [
   },
   {
     id: 'listen',
+    taskId: 2,
     icon: IMG_TASK_ICON.listen,
     title: '收听任意广播剧满10分钟',
     exp: 30,
@@ -20,6 +23,7 @@ export const createDailyTasks = (): TaskItem[] => [
   },
   {
     id: 'read',
+    taskId: 3,
     icon: IMG_TASK_ICON.read,
     title: '阅读站内任意小说满10分钟',
     exp: 25,
@@ -28,6 +32,7 @@ export const createDailyTasks = (): TaskItem[] => [
   },
   {
     id: 'like',
+    taskId: 4,
     icon: IMG_TASK_ICON.preview,
     title: '浏览APP社区动态并点赞1次',
     exp: 15,
@@ -36,6 +41,7 @@ export const createDailyTasks = (): TaskItem[] => [
   },
   {
     id: 'post',
+    taskId: 5,
     icon: IMG_TASK_ICON.post,
     title: '发布1条社区普通动态',
     exp: 40,
@@ -43,15 +49,17 @@ export const createDailyTasks = (): TaskItem[] => [
     action: 'go',
   },
   {
-    id: 'lottery-daily',
-    icon: IMG_GLOBAL_TASK_ICON.lottery,
-    title: '参与周年庆抽奖1次',
-    exp: 20,
+    id: 'comment',
+    taskId: 6,
+    icon: IMG_GLOBAL_TASK_ICON.comment,
+    title: '评论任意广播剧/小说作品1次',
+    exp: 35,
     ticket: 1,
     action: 'go',
   },
   {
     id: 'share-daily',
+    taskId: 7,
     icon: IMG_GLOBAL_TASK_ICON.share,
     title: '分享任意作品至社交平台',
     exp: 20,
@@ -59,18 +67,21 @@ export const createDailyTasks = (): TaskItem[] => [
     action: 'go',
   },
   {
-    id: 'shop-daily',
-    icon: IMG_GLOBAL_TASK_ICON.shop,
-    title: '完成1次折扣商店购买',
-    exp: 20,
-    ticket: 1,
+    id: 'lottery-daily',
+    taskId: 8,
+    icon: IMG_GLOBAL_TASK_ICON.lottery,
+    title: '参与周年庆抽奖1次',
+    exp: 10,
+    ticket: 0,
     action: 'go',
   },
 ];
 
+/** 全局任务（与设计稿一致，共 5 项） */
 export const createGlobalTasks = (): TaskItem[] => [
   {
     id: 'first-entry',
+    taskId: 9,
     icon: IMG_GLOBAL_TASK_ICON.firstEntry,
     title: '首次进入二周年活动主页',
     exp: 50,
@@ -79,34 +90,38 @@ export const createGlobalTasks = (): TaskItem[] => [
   },
   {
     id: 'shop-buy',
+    taskId: 10,
     icon: IMG_GLOBAL_TASK_ICON.shop,
     title: '完成1次折扣商店购买',
-    exp: 20,
-    ticket: 1,
+    exp: 60,
+    ticket: 3,
     action: 'go',
   },
   {
     id: 'refresh-shop',
+    taskId: 11,
     icon: IMG_GLOBAL_TASK_ICON.refreshShop,
     title: '首次使用抽奖券刷新商店折扣',
-    exp: 20,
-    ticket: 1,
+    exp: 40,
+    ticket: 0,
     action: 'go',
   },
   {
-    id: 'comment',
-    icon: IMG_GLOBAL_TASK_ICON.comment,
-    title: '评论任意广播剧/小说作品1次',
-    exp: 20,
-    ticket: 1,
+    id: 'login-days',
+    taskId: 12,
+    icon: IMG_GLOBAL_TASK_ICON.loginDays,
+    title: '累计登录活动页面7天',
+    exp: 120,
+    ticket: 15,
     action: 'go',
   },
   {
-    id: 'share',
-    icon: IMG_GLOBAL_TASK_ICON.share,
-    title: '分享任意作品至社交平台',
-    exp: 20,
-    ticket: 1,
+    id: 'lottery-total',
+    taskId: 13,
+    icon: IMG_GLOBAL_TASK_ICON.lottery,
+    title: '累计参与周年庆抽奖10次',
+    exp: 80,
+    ticket: 10,
     action: 'go',
   },
 ];

@@ -54,10 +54,6 @@ export const IMG_LEVEL_REWARD_LOCK =
   // 等级奖励锁定
   'http://oss-api-audio.zuidie.net/h5/anniversary2x/5c368b5ad2f0bef30e4d7f0989d8d0c7/bb882724a6b7bdb42d0b6111f31583fc.png';
 
-export const IMG_LEVEL_REWARD_CLAIM =
-  // 等级奖励手动领奖按钮
-  'http://oss-api-audio.zuidie.net/h5/anniversary2x/d9079d770bce79159d7b5a505cdbec9f/f2ef42596bc4aadb3a44f6ab7514ebd8.png';
-
 /** 等级奖励各档位图标（1～6 级，对应 GROWTH_STAGES） */
 export const LEVEL_REWARD_ICONS = [
   'http://oss-api-audio.zuidie.net/h5/anniversary2x/598ec185ef632efb512c813d43b6974e/7739c6c90f611a44cd161d833c1bdb12.png',
@@ -103,6 +99,8 @@ export const IMG_TASK_BTN = {
   signin: 'http://oss-api-audio.zuidie.net/h5/anniversary2x/46ad39ffd6f93209a5ad168dd0f8ce67/de735d8de5fe1735e3892e6c209b700e.png',
   // 按钮图去完成
   go: 'http://oss-api-audio.zuidie.net/h5/anniversary2x/973cc322fb769bcf83c0d602a457f2bd/eedeb7dd96c01532d08d969a92f9c469.png',
+  // 按钮图领取（与等级奖励领奖按钮一致）
+  claim: 'http://oss-api-audio.zuidie.net/h5/anniversary2x/d9079d770bce79159d7b5a505cdbec9f/f2ef42596bc4aadb3a44f6ab7514ebd8.png',
   // 按钮图已完成
   done: 'http://oss-api-audio.zuidie.net/h5/anniversary2x/3259bcb8d0ad380a350d493dfbd62a39/6d515ede6ad750c45e837edee6453a02.png',
   // 按钮图明日来

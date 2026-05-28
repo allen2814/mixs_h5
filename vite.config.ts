@@ -61,12 +61,12 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
       ...(devPublicUrl && devServerHmr ? { origin: devPublicUrl, hmr: devServerHmr } : {}),
       proxy: {
         /** 仅代理 API，避免与前端路由 /second-anniversary 冲突导致页面 404 */
-        '/second-anniversary/v1': {
-          target: 'http://192.168.8.86:8891',
-          changeOrigin: true,
-          ws: true,
-          rewrite: (path) => path.replace(/^\/second-anniversary/, ''),
-        },
+        // '/second-anniversary/v1': {
+        //   target: 'http://192.168.8.86:8891',
+        //   changeOrigin: true,
+        //   ws: true,
+        //   rewrite: (path) => path.replace(/^\/second-anniversary/, ''),
+        // },
         '/wechat-api': {
           target: 'http://121.40.198.105:9250',
           changeOrigin: true,
@@ -74,14 +74,14 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           rewrite: (path) => path.replace(new RegExp(`^/wechat-api`), ''),
         },
         '/api': {
-          target: 'https://bunnyu.mixs.cn',
+          target: 'http://dev.bunnyweb.mixs.cn',
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
         },
         /** 动漫等 /app/v1/* 接口（开发环境经域名访问时需走代理） */
         '/app': {
-          target: 'https://bunnyu.mixs.cn',
+          target: 'https://dev.bunnyweb.mixs.cn',
           changeOrigin: true,
           ws: true,
         },

@@ -1,6 +1,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
+import { getAnniversaryDailyTaskReward } from '@/api/second-anniversary';
 import { useAnniversaryStore } from '@/store/modules/anniversary';
 import { QUICK_ACTIONS } from '../constants/quick-actions';
 import { TOTAL_EXP_STORAGE_KEY } from '../constants/storage-keys';
@@ -18,17 +19,31 @@ export function useSecondAnniversary() {
   const totalExp = ref(0);
 
   const growth = useAnniversaryGrowth(totalExp);
-  const { syncExpStars, ...expStars } = useExpStars(totalExp);
-  const tasks = useAnniversaryTasks(syncExpStars);
-  const {
-    levelRewardList,
-    levelRewardLevel,
-    levelRewardIsMaxLevel,
-    levelRewardExpToNextLevel,
-    prizeUserLoading,
-    claimLoading,
-    handleClaimLevelReward,
-  } = useLevelReward(totalExp, showLevelRewardPopup);
+
+  const applyAnniversaryInfo = () => {
+    if (!anniversaryStore.info) return;
+    totalExp.value = anniversaryStore.experience;
+    localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(anniversaryStore.experience));
+  };
+
+  const refreshTaskListRef = ref<(() => Promise<void>) | null>(null);
+
+  const { addTaskExpStar, ...expStars } = useExpStars(totalExp, {
+    onCollectTaskReward: async (taskId) => {
+      await getAnniversaryDailyTaskReward(taskId);
+      await anniversaryStore.fetchInfo(true);
+      applyAnniversaryInfo();
+      await refreshTaskListRef.value?.();
+    },
+  });
+
+  const tasks = useAnniversaryTasks({ addTaskExpStar });
+  refreshTaskListRef.value = tasks.refreshTaskList;
+
+  const { levelRewardList, levelRewardLevel, levelRewardIsMaxLevel, levelRewardExpToNextLevel, prizeUserLoading } = useLevelReward(
+    totalExp,
+    showLevelRewardPopup,
+  );
 
   const pullRefreshDisabled = computed(() => showRulesPopup.value || showLevelRewardPopup.value);
 
@@ -49,22 +64,21 @@ export function useSecondAnniversary() {
     showToast(item?.label ?? '');
   };
 
-  const applyAnniversaryInfo = () => {
-    if (!anniversaryStore.info) return;
-    totalExp.value = anniversaryStore.experience;
-    localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(anniversaryStore.experience));
-  };
-
   const fetchAnniversaryUserInfo = async (force = false) => {
     await anniversaryStore.fetchInfo(force);
     applyAnniversaryInfo();
   };
 
   const loadPageData = async () => {
-    tasks.initTaskState();
     if (!anniversaryStore.info) {
       totalExp.value = Number(localStorage.getItem(TOTAL_EXP_STORAGE_KEY) || 0) || 0;
     }
+    try {
+      await tasks.fetchTasksOnEnter();
+    } catch {
+      showToast('任务加载失败，请稍后重试');
+    }
+    tasks.initTaskState();
   };
 
   const onRefresh = async () => {
@@ -101,8 +115,6 @@ export function useSecondAnniversary() {
     levelRewardIsMaxLevel,
     levelRewardExpToNextLevel,
     prizeUserLoading,
-    claimLoading,
-    handleClaimLevelReward,
     anniversaryStore,
     ...growth,
     ...expStars,

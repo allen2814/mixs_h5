@@ -19,6 +19,7 @@
     quickActions: readonly QuickActionItem[];
     taskCardBg: string;
     currentTasks: TaskItem[];
+    tasksLoading: boolean;
     isTaskBtnDisabled: (action: TaskActionType) => boolean;
     getTaskBtnImg: (action: TaskActionType) => string;
   }>();
@@ -70,6 +71,7 @@
       :active-task-tab="activeTaskTab"
       :task-card-bg="taskCardBg"
       :current-tasks="currentTasks"
+      :tasks-loading="tasksLoading"
       :is-task-btn-disabled="isTaskBtnDisabled"
       :get-task-btn-img="getTaskBtnImg"
       @update:active-task-tab="emit('update:activeTaskTab', $event)"
