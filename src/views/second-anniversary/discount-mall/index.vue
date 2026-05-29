@@ -288,6 +288,8 @@
 </template>
 
 <style lang="scss" scoped>
+  @import '../styles/safe-bottom.scss';
+
   /* 原位轻柔上下浮动（百分比位移 + 多关键帧，避免抽搐感） */
   @keyframes discount-mall-moon-exit {
     0% {
@@ -359,6 +361,8 @@
   }
 
   .discount-mall-page {
+    @include anniversary-safe-bottom;
+
     box-sizing: border-box;
     width: 100%;
     min-height: 100vh;
@@ -624,7 +628,6 @@
     align-self: stretch;
     width: 100%;
     margin-top: 16px;
-    padding-bottom: 32px;
   }
 
   .discount-mall-list__grid {
@@ -721,3 +724,5 @@
     line-height: normal;
   }
 </style>
+
+<style lang="scss" src="../styles/popup-global.scss"></style>

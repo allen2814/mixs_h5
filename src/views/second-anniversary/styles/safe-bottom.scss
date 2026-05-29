@@ -1,0 +1,12 @@
+/** App 底部 TabBar 高度（WebView 内 H5 需让出） */
+$anniversary-tabbar-height: 80px;
+
+/** 页面底部留白（外边距，不影响 teleport 弹层） */
+@mixin anniversary-safe-bottom {
+  margin-bottom: calc(#{$anniversary-tabbar-height} + env(safe-area-inset-bottom, 0px));
+}
+
+/** 底部弹层：整体上移，避开 App TabBar + 系统安全区 */
+@mixin anniversary-popup-safe-bottom {
+  bottom: calc(#{$anniversary-tabbar-height} + env(safe-area-inset-bottom, 0px)) !important;
+}

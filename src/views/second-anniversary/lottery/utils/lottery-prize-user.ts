@@ -41,17 +41,28 @@ const findLocalPrize = (item: AnniversaryLotteryPrizeUserItem, pool: LotteryPriz
   return undefined;
 };
 
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+const formatDateTime = (d: Date): string => {
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(
+    d.getSeconds(),
+  )}`;
+};
+
 const formatWonAt = (raw: unknown): string => {
   if (raw == null || raw === '') return '';
   if (typeof raw === 'number') {
     const ms = raw > 1e12 ? raw : raw * 1000;
-    const d = new Date(ms);
-    if (!Number.isNaN(d.getTime())) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}/${m}/${day}`;
+    return formatDateTime(new Date(ms));
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    const parsed = new Date(trimmed.includes('-') ? trimmed.replace(/-/g, '/') : trimmed);
+    if (!Number.isNaN(parsed.getTime())) {
+      return formatDateTime(parsed);
     }
+    return trimmed;
   }
   return String(raw);
 };

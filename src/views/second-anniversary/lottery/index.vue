@@ -135,14 +135,18 @@
 </template>
 
 <style lang="scss" scoped>
+  @import '../styles/safe-bottom.scss';
+
   .lottery-page {
+    @include anniversary-safe-bottom;
+
     display: flex;
     box-sizing: border-box;
     flex-direction: column;
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 0 14px 12px;
+    padding: 0 14px;
     background-repeat: no-repeat;
     background-position: center top;
     background-size: 100% 100%;

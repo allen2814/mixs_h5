@@ -1,3 +1,5 @@
+@import './safe-bottom.scss';
+
 @keyframes flower-stage-enter {
   0% {
     transform: translateX(-50%) scale(0.7);
@@ -88,6 +90,9 @@
 }
 
 .pull-refresh {
+  @include anniversary-safe-bottom;
+
+  box-sizing: border-box;
   min-height: 100vh;
   min-height: 100dvh;
   overflow: visible;
@@ -106,12 +111,12 @@
 }
 
 .anniversary-page--daily {
-  height: 1059px;
+  min-height: 1059px;
   background-size: 100% 1059px;
 }
 
 .anniversary-page--global {
-  height: 857px;
+  min-height: 857px;
   background-size: 100% 857px;
 }
 
