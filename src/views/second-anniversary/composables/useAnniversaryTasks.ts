@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
-import { clockinAnniversaryDailyTask, getAnniversaryDailyTaskList } from '@/api/second-anniversary';
+import { clockinAnniversaryDailyTask, getAnniversaryDailyTaskList, postAnniversaryUserEntry } from '@/api/second-anniversary';
 import { IMG_BG, IMG_BG_GLOBAL, IMG_TASK_BTN, IMG_TASK_CARD, IMG_TASK_CARD_GLOBAL } from '../constants/images';
 import { DAILY_TASK_ROUTE_MAP } from '../constants/daily-task-navigation';
 import { createDailyTasks, createGlobalTasks } from '../constants/tasks';
@@ -139,11 +139,12 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
     showToast('去完成');
   };
 
-  /** 进入首页：拉取任务列表 */
+  /** 进入首页：先上报 user_entry，成功后再拉取任务列表 */
   const fetchTasksOnEnter = async () => {
     if (tasksLoading.value) return;
     tasksLoading.value = true;
     try {
+      await postAnniversaryUserEntry();
       await refreshTaskList();
     } finally {
       tasksLoading.value = false;

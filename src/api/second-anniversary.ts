@@ -46,6 +46,11 @@ export function postAnniversaryDailyTaskReward(taskId: number) {
   );
 }
 
+/** 首次进入活动页上报（进入首页时先于任务列表调用） */
+export function postAnniversaryUserEntry(data?: Record<string, unknown>) {
+  return http.post<{ code: number; data?: unknown; msg?: string }>('/api/v1/anniversary/user_entry', data ?? {});
+}
+
 /** 每日任务 + 全局任务列表 */
 export function getAnniversaryDailyTaskList() {
   return http.get<{ code: number; data: AnniversaryDailyTaskListData; msg?: string }>('/api/v1/anniversary/dailytask');
