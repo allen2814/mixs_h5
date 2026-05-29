@@ -76,6 +76,13 @@ export function getBuyoutBalance(price: number) {
   return http.get<{ code: number; data?: unknown; msg?: string }>(`${API_PREFIX}/buyout/balance`, { params: { price } });
 }
 
+export interface BuyoutAlbumAddResult {
+  code: number;
+  msg?: string;
+  isPopup?: number;
+  data?: { msg?: string };
+}
+
 /** 折扣商城 - 购买广播剧（multipart/form-data） */
 export function postBuyoutAlbumAdd(params: BuyoutAlbumAddParams) {
   const formData = new FormData();
@@ -83,7 +90,8 @@ export function postBuyoutAlbumAdd(params: BuyoutAlbumAddParams) {
   formData.append('years', String(params.years));
   formData.append('sign', String(params.sign ?? 1));
 
-  return http.post<{ code: number; data?: unknown; msg?: string }>(`${API_PREFIX}/buyout/album_add`, formData, {
+  return http.post<BuyoutAlbumAddResult>(`${API_PREFIX}/buyout/album_add`, formData, {
+    skipBusinessCode: true,
     headers: {
       'Content-Type': 'multipart/form-data',
     },

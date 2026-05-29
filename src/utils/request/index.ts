@@ -2,6 +2,11 @@ import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, In
 import { showToast } from 'vant';
 import { useUserStore } from '@/store/modules/user';
 
+export interface RequestConfig extends AxiosRequestConfig {
+  /** 为 true 时不按 code 拦截，直接返回完整 body（如 buyout/album_add） */
+  skipBusinessCode?: boolean;
+}
+
 const service: AxiosInstance = axios.create({
   withCredentials: false,
   timeout: 10000,
@@ -23,6 +28,10 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
+    const config = response.config as RequestConfig;
+    if (config.skipBusinessCode) {
+      return res;
+    }
     if (res.code === 200 || res.code === 0 || res.code === '00') {
       return res;
     } else {
@@ -40,7 +49,7 @@ export const http = {
     return service.get(url, config);
   },
 
-  post<T = any>(url: string, data?: object, config?: AxiosRequestConfig): Promise<T> {
+  post<T = any>(url: string, data?: object, config?: RequestConfig): Promise<T> {
     return service.post(url, data, config);
   },
 

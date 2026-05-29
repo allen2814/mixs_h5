@@ -48,13 +48,15 @@ export function useDiscountMallPurchase({ getPurchaseRemain, onPurchaseSuccess }
     }
 
     try {
-      await postBuyoutAlbumAdd({
+      const res = await postBuyoutAlbumAdd({
         album_id: product.albumId,
         years: product.years,
         sign: 1,
       });
-      showToast('购买成功');
-      await onPurchaseSuccess();
+      if (res.code === 0 || res.code === 200) {
+        showToast(res.data?.msg);
+        await onPurchaseSuccess();
+      }
     } catch (err) {
       const message = typeof err === 'string' ? err : '购买失败，请稍后重试';
       showToast(message);

@@ -3,9 +3,23 @@ import { useCookies } from '@vueuse/integrations/useCookies';
 import { defineStore } from 'pinia';
 
 const { VITE_TOKEN_KEY } = import.meta.env;
-const token =
-  useCookies().get(VITE_TOKEN_KEY as string) ||
+const TOKEN_KEY = VITE_TOKEN_KEY as string;
+
+const DEFAULT_TOKEN =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaGFubmVsIjoiMSIsImV4cCI6MTc4NTM3NTgxMSwiaWF0IjoxNzUzODM5ODExLCJ1c2VyaWQiOiI2MDAwMzUyIn0.9jlz7NF0M7yVRDbC9bzxx9eRKucj7v8g4AYZWcBnNDA';
+
+/** 优先 URL query（如 ?tokenKey=xxx），其次 Cookie，最后默认值 */
+const getInitialToken = (): string => {
+  const fromUrl = new URLSearchParams(window.location.search).get(TOKEN_KEY);
+  if (fromUrl) return fromUrl;
+
+  const fromCookie = useCookies().get(TOKEN_KEY);
+  if (fromCookie) return fromCookie;
+
+  return DEFAULT_TOKEN;
+};
+
+const token = getInitialToken();
 
 interface StoreUser {
   token: string;
