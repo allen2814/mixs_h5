@@ -4,13 +4,13 @@ import { getPrizeDisplayTitle } from '../utils/prize-title';
 import type { MyPrizeItem } from '../types/my-prize';
 
 export const IMG_MY_PRIZES_PANEL_BG =
-  'http://oss-api-audio.zuidie.net/h5/anniversary2x/43e6a6dde00b2b0643c05edf878adc49/694bc8014a8d25ff531e0bd1b98ef000.png';
+  'https://oss-api-audio.zuidie.net/h5/anniversary2x/43e6a6dde00b2b0643c05edf878adc49/694bc8014a8d25ff531e0bd1b98ef000.png';
 
 export const IMG_MY_PRIZE_ITEM_BG =
-  'http://oss-api-audio.zuidie.net/h5/anniversary2x/de1446496a66348d18bd9c01376286f6/2af873a4ec159486050cd44d175d5415.png';
+  'https://oss-api-audio.zuidie.net/h5/anniversary2x/de1446496a66348d18bd9c01376286f6/2af873a4ec159486050cd44d175d5415.png';
 
 export const IMG_CONTACT_SERVICE_BTN =
-  'http://oss-api-audio.zuidie.net/h5/anniversary2x/fce8a2f5bec06599a606aba75ac53e18/4198123825a6c70821fb0d5eb6423139.png';
+  'https://oss-api-audio.zuidie.net/h5/anniversary2x/fce8a2f5bec06599a606aba75ac53e18/4198123825a6c70821fb0d5eb6423139.png';
 
 const MOCK_DESC: Record<string, string> = {
   '1': '随机亲签，实物邮寄',

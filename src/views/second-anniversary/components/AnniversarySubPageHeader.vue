@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  const IMG_BACK = 'http://oss-api-audio.zuidie.net/h5/search/e0f397d570e632d9678d67d614085ef4.png';
+  const IMG_BACK = 'https://oss-api-audio.zuidie.net/h5/search/e0f397d570e632d9678d67d614085ef4.png';
 
   defineProps<{
     title: string;

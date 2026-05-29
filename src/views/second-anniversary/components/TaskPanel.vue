@@ -57,7 +57,10 @@
         <button
           type="button"
           class="task-item__btn"
-          :class="{ 'task-item__btn--disabled': isTaskBtnDisabled(task.action) }"
+          :class="{
+            'task-item__btn--disabled': isTaskBtnDisabled(task.action),
+            'task-item__btn--claim': task.action === 'claim',
+          }"
           :disabled="isTaskBtnDisabled(task.action)"
           @click="emit('taskClick', task)"
         >

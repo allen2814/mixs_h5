@@ -994,6 +994,16 @@
     opacity: 0.85;
     cursor: default;
   }
+
+  &--claim {
+    width: 40px;
+    height: 40px;
+
+    .task-item__btn-img {
+      width: 40px;
+      height: 40px;
+    }
+  }
 }
 
 .task-item__btn-img {

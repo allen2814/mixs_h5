@@ -15,18 +15,18 @@
   import { createDefaultFilterState, FILTER_GROUPS, type FilterGroup, type FilterGroupKey } from './constants/filters';
 
   const IMG_PAGE_BG =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/74b8761b9acebc0924e1b3f3bbb0d72d/021b63e209de9626ffe087f870f9de05.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/74b8761b9acebc0924e1b3f3bbb0d72d/021b63e209de9626ffe087f870f9de05.png';
   const IMG_GIFT_BOX =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/51c61ac12591d08e42e84a2ca259ff43/613b7ae42f4971dfe1c3101dbd086e83.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/51c61ac12591d08e42e84a2ca259ff43/613b7ae42f4971dfe1c3101dbd086e83.png';
   const IMG_BUBBLE =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/e3fc3800b5483f49935d8474855d6aed/289afc4f0ae1f3e96c9385b359cc3373.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/e3fc3800b5483f49935d8474855d6aed/289afc4f0ae1f3e96c9385b359cc3373.png';
   const IMG_REFRESH_BTN =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/898f8d60bb885e5a232c92b1e75631af/4401046191333543555333fad27ae589.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/898f8d60bb885e5a232c92b1e75631af/4401046191333543555333fad27ae589.png';
   const IMG_COUPON_ICON =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/263dfcf4ca0f370c4d82691bd495c98c/4fd3bd8719705b216deb7fc43d43fa1e.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/263dfcf4ca0f370c4d82691bd495c98c/4fd3bd8719705b216deb7fc43d43fa1e.png';
   const IMG_CARROT_ICON =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
-  const IMG_FILTER_ICON = 'http://oss-api-audio.zuidie.net/h5/index/03f00886e19e82b908bf635693a6af8d.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
+  const IMG_FILTER_ICON = 'https://oss-api-audio.zuidie.net/h5/index/03f00886e19e82b908bf635693a6af8d.png';
 
   const anniversaryStore = useAnniversaryStore();
   const carrotBalance = computed(() => anniversaryStore.goldenTurnip);

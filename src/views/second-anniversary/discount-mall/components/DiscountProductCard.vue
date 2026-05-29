@@ -11,11 +11,11 @@
   }>();
 
   const IMG_CARROT_GOLD =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/c77976f0c404de988e933cfbda7c9a0d/c9348aed0b5b7cd531a555ba647434ec.png';
   const IMG_CARROT_GRAY =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/a79d7ecbbd448359e856f6a0985c429d/bddd1ab32d9324f2c0ba06b3caa4ed37.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/a79d7ecbbd448359e856f6a0985c429d/bddd1ab32d9324f2c0ba06b3caa4ed37.png';
   const IMG_BUY_BTN =
-    'http://oss-api-audio.zuidie.net/h5/anniversary2x/b814111f255d69ac0b43b02b9d02c96a/59cd092343151f6244901d4241145094.png';
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/b814111f255d69ac0b43b02b9d02c96a/59cd092343151f6244901d4241145094.png';
 </script>
 
 <template>
