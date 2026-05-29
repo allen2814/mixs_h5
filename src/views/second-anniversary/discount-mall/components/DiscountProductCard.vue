@@ -24,7 +24,7 @@
     <div v-else class="discount-product-card__cover discount-product-card__cover--empty"></div>
     <div class="discount-product-card__body">
       <h3 class="discount-product-card__title">{{ product.title }}</h3>
-      <p class="discount-product-card__cast">{{ product.cast }}</p>
+      <p class="discount-product-card__cast">{{ product.cv_nicknames }}</p>
       <div class="discount-product-card__prices">
         <span class="discount-product-card__discount">
           折扣价：{{ product.discountPrice }}
@@ -79,12 +79,15 @@
 
   .discount-product-card__title {
     margin: 0;
+    overflow: hidden;
     color: #2c2c3c;
     font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
     font-size: 13px;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .discount-product-card__cast {

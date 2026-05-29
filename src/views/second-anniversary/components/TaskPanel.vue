@@ -48,10 +48,10 @@
           <p class="task-item__reward">
             <span class="经验">经验 </span>
             <span class="reward-num">+{{ task.exp }}</span>
-            <template v-if="task.ticket > 0">
+            <span v-if="task.ticket > 0" style="margin-left: 6px">
               <span class="抽奖券"> 抽奖券 </span>
               <span class="reward-num">+{{ task.ticket }}</span>
-            </template>
+            </span>
           </p>
         </div>
         <button

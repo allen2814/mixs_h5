@@ -41,9 +41,9 @@
     align-items: center;
     width: 100px;
     height: 120px;
+    overflow: visible;
     transform: scale(1);
     transition: transform 0.12s ease-out;
-    border-radius: 10px;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
@@ -63,6 +63,7 @@
     width: 94px;
     height: 96px;
     margin-top: 3px;
+    overflow: visible;
     border-radius: 9px;
     background: #dfe174;
 

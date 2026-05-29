@@ -3,7 +3,7 @@ export interface DiscountProduct {
   albumId: number;
   years: number | string;
   title: string;
-  cast: string;
+  cv_nicknames: string;
   /** 接口返回的封面地址，无则留空不展示占位图 */
   cover: string;
   discountPrice: number;

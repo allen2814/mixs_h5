@@ -152,7 +152,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 208px;
+    padding-top: 190px;
   }
 
   .lottery-box {
@@ -171,6 +171,7 @@
     grid-template-columns: repeat(3, 100px);
     gap: 7px;
     justify-content: center;
+    overflow: visible;
 
     &--spinning {
       pointer-events: none;

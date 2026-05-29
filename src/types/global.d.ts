@@ -7,6 +7,7 @@ declare global {
     AlipayJSBridge: {
       call(api: string, config: any, callback: (res: any) => void): void;
     };
+    navigateToPage: (route: string, params?: Record<string, unknown>) => void;
   }
 }
 

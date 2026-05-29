@@ -13,7 +13,7 @@ export function mapAnniversaryAlbumToProduct(item: AnniversaryAlbumItem): Discou
     albumId,
     years: item.years ?? 1,
     title: item.name ?? '',
-    cast: item.author ?? '',
+    cv_nicknames: String(item.cv_nicknames ?? '').trim(),
     cover: String(item.cover ?? item.thumbUrl ?? '').trim(),
     discountPrice: Number(discountPrice) || 0,
     originalPrice: Number(originalPrice) || 0,

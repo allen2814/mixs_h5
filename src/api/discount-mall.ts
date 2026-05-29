@@ -19,6 +19,7 @@ export interface AnniversaryAlbumItem {
   album_id?: number;
   name?: string;
   author?: string;
+  cv_nicknames?: string;
   cover?: string;
   thumbUrl?: string;
   discounted_price?: number;

@@ -3,6 +3,7 @@ import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
 import { clockinAnniversaryDailyTask, getAnniversaryDailyTaskList } from '@/api/second-anniversary';
 import { IMG_BG, IMG_BG_GLOBAL, IMG_TASK_BTN, IMG_TASK_CARD, IMG_TASK_CARD_GLOBAL } from '../constants/images';
+import { DAILY_TASK_ROUTE_MAP } from '../constants/daily-task-navigation';
 import { createDailyTasks, createGlobalTasks } from '../constants/tasks';
 import type { AnniversaryDailyTaskListData, AnniversaryTaskDetailItem } from '../types/daily-task';
 import type { PendingExpReward, TaskActionType, TaskItem } from '../types';
@@ -112,12 +113,25 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
       return;
     }
 
+    if (task.action === 'go') {
+      if (task.id === 'lottery-daily') {
+        router.push('/second-anniversary/lottery');
+        return;
+      }
+
+      const navigate = DAILY_TASK_ROUTE_MAP[task.id];
+      if (navigate) {
+        window.navigateToPage(navigate.route, navigate.params ?? {});
+        return;
+      }
+    }
+
     if (task.id === 'shop-buy' || task.id === 'refresh-shop') {
       router.push('/second-anniversary/discount-mall');
       return;
     }
 
-    if (task.id === 'lottery-total' || task.id === 'lottery-daily') {
+    if (task.id === 'lottery-total') {
       router.push('/second-anniversary/lottery');
       return;
     }

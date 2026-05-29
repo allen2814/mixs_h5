@@ -71,4 +71,8 @@ declare global {
       [elem: string]: any;
     }
   }
+
+  interface Window {
+    navigateToPage: (route: string, params?: Record<string, unknown>) => void;
+  }
 }
