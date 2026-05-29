@@ -88,6 +88,14 @@
   });
   const refreshingShop = ref(false);
 
+  type DiscountAnimPhase = 'idle' | 'exit' | 'enter';
+  const discountAnimPhase = ref<DiscountAnimPhase>('idle');
+
+  const DISCOUNT_ANIM_EXIT_MS = 550;
+  const DISCOUNT_ANIM_ENTER_MS = 550;
+
+  const waitMs = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
   const filterGroups = computed<FilterGroup[]>(() =>
     FILTER_GROUPS.map((group) =>
       group.key === 'category' ? { ...group, options: categoryOptions.value } : { ...group, options: [...group.options] },
@@ -124,20 +132,31 @@
   const handleRefreshShop = async () => {
     if (refreshingShop.value) return;
     refreshingShop.value = true;
+
     try {
+      discountAnimPhase.value = 'exit';
+      await waitMs(DISCOUNT_ANIM_EXIT_MS);
+
       const res = await refreshAnniversaryShop();
+      if (res?.data?.code === 1) {
+        discountAnimPhase.value = 'idle';
+        showToast(res.data.msg);
+        return;
+      }
+
       if (res?.data) {
-        if (res.data.code === 1) {
-          showToast(res.data.msg);
-          return;
-        }
         applyShopData(res.data);
       }
       await reloadList();
       await anniversaryStore.fetchInfo(true);
       syncShopFromAnniversaryInfo();
+
+      discountAnimPhase.value = 'enter';
+      await waitMs(DISCOUNT_ANIM_ENTER_MS);
+      discountAnimPhase.value = 'idle';
       showToast(res.msg || '刷新成功');
     } catch (error) {
+      discountAnimPhase.value = 'idle';
       const message = typeof error === 'string' ? error : '刷新失败，请稍后重试';
       showToast(message);
     } finally {
@@ -153,9 +172,17 @@
     <section class="discount-mall-gift" :style="{ marginTop: `${giftSectionMarginTop}px` }">
       <div class="discount-mall-gift__stage">
         <div class="discount-mall-gift__box" :style="{ backgroundImage: `url(${IMG_GIFT_BOX})` }">
-          <div class="discount-mall-gift__discount">
-            <span class="discount-mall-gift__num">{{ currentDiscount ?? '--' }}</span>
-            <span class="折">折</span>
+          <div
+            class="discount-mall-gift__discount"
+            :class="{
+              'discount-mall-gift__discount--exit': discountAnimPhase === 'exit',
+              'discount-mall-gift__discount--enter': discountAnimPhase === 'enter',
+            }"
+          >
+            <div class="discount-mall-gift__discount-inner">
+              <span class="discount-mall-gift__num">{{ currentDiscount ?? '--' }}</span>
+              <span class="折">折</span>
+            </div>
           </div>
         </div>
         <img
@@ -262,6 +289,40 @@
 
 <style lang="scss" scoped>
   /* 原位轻柔上下浮动（百分比位移 + 多关键帧，避免抽搐感） */
+  @keyframes discount-mall-moon-exit {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    65% {
+      transform: scale(0.42);
+      opacity: 0.4;
+    }
+
+    100% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes discount-mall-moon-enter {
+    0% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+
+    35% {
+      transform: scale(0.42);
+      opacity: 0.4;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
   @keyframes discount-mall-bubble-float {
     0%,
     100% {
@@ -617,6 +678,23 @@
     justify-content: center;
     padding: 68px 55.11px 69px 46.89px;
     inset: 0;
+    pointer-events: none;
+  }
+
+  .discount-mall-gift__discount-inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  .discount-mall-gift__discount--exit .discount-mall-gift__discount-inner {
+    animation: discount-mall-moon-exit 0.55s ease-in forwards;
+  }
+
+  .discount-mall-gift__discount--enter .discount-mall-gift__discount-inner {
+    animation: discount-mall-moon-enter 0.55s ease-out forwards;
   }
 
   .discount-mall-gift__num {
