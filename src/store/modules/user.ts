@@ -5,8 +5,7 @@ import { defineStore } from 'pinia';
 const { VITE_TOKEN_KEY } = import.meta.env;
 const TOKEN_KEY = VITE_TOKEN_KEY as string;
 
-const DEFAULT_TOKEN =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaGFubmVsIjoiMSIsImV4cCI6MTgxMTU3MzQ5NCwiaWF0IjoxNzgwMDM3NDk0LCJ1c2VyaWQiOiI4MTcyNzkwIn0.ATA4qxsIg6vAXI3IsCP8EyEGzRnY3jEqzfXn2l1IoLE';
+const DEFAULT_TOKEN = '';
 
 /** 优先 URL query（如 ?tokenKey=xxx），其次 Cookie，最后默认值 */
 const getInitialToken = (): string => {
