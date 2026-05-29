@@ -19,7 +19,7 @@ export interface ExpStarItem {
   taskId: number;
   id: string;
   exp: number;
-  /** 固定槽位，避免领取后其余星星重排 */
+  /** 历史字段，随机落点后不再使用固定槽位 */
   slotIndex: number;
   left: number;
   top: number;

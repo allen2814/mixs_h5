@@ -1,4 +1,4 @@
-import { computed, ref, type Ref } from 'vue';
+import { computed, nextTick, ref, type Ref } from 'vue';
 import { showToast } from 'vant';
 import {
   COLLECT_ANIM_MS,
@@ -29,53 +29,100 @@ const STAGGER_OFFSETS = [
   { dx: 10, dy: -5 },
 ];
 
-const getBottomStarPositions = (count: number) => {
-  const cx = GARDEN_BOX_W / 2;
-  const cy = GARDEN_STARS_ZONE_H - 10;
-  const radius = Math.min(88, 44 + count * 7);
-  return Array.from({ length: count }, (_, i) => {
-    const angle = -Math.PI + (i * Math.PI) / Math.max(count - 1, 1);
-    const { dx, dy } = STAGGER_OFFSETS[i % STAGGER_OFFSETS.length];
-    return {
-      left: Math.round((cx + radius * Math.cos(angle) + dx) * 10) / 10,
-      top: Math.round((cy + radius * Math.sin(angle) + dy) * 10) / 10,
-    };
-  });
+const STAR_ZONE = {
+  cx: GARDEN_BOX_W / 2,
+  cy: GARDEN_STARS_ZONE_H - 10,
+  radius: Math.min(88, 44 + MAX_EXP_STARS * 7),
+  minLeft: 8,
+  maxLeft: GARDEN_BOX_W - 8,
+  minTop: 8,
+  maxTop: GARDEN_STARS_ZONE_H - 4,
 };
 
-/** 固定槽位坐标，星星领取后其余位置不变 */
-const FIXED_STAR_POSITIONS = getBottomStarPositions(MAX_EXP_STARS);
+const clampStarCoord = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+/** 底部弧形区域内随机落点，尽量与已有太阳保持距离 */
+const getRandomStarPosition = (existingStars: ExpStarItem[]) => {
+  const minDist = 28;
+  const maxAttempts = 16;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const angle = -Math.PI + Math.random() * Math.PI;
+    const jitter = STAGGER_OFFSETS[Math.floor(Math.random() * STAGGER_OFFSETS.length)];
+    const left = clampStarCoord(
+      Math.round((STAR_ZONE.cx + STAR_ZONE.radius * Math.cos(angle) + jitter.dx) * 10) / 10,
+      STAR_ZONE.minLeft,
+      STAR_ZONE.maxLeft,
+    );
+    const top = clampStarCoord(
+      Math.round((STAR_ZONE.cy + STAR_ZONE.radius * Math.sin(angle) + jitter.dy) * 10) / 10,
+      STAR_ZONE.minTop,
+      STAR_ZONE.maxTop,
+    );
+
+    const tooClose = existingStars.some((star) => {
+      if (star.collected) return false;
+      const dx = star.left - left;
+      const dy = star.top - top;
+      return Math.hypot(dx, dy) < minDist;
+    });
+
+    if (!tooClose) {
+      return {
+        left,
+        top,
+        floatDelay: Number((Math.random() * 1.8).toFixed(2)),
+      };
+    }
+  }
+
+  const fallbackAngle = -Math.PI + Math.random() * Math.PI;
+  return {
+    left: clampStarCoord(
+      Math.round((STAR_ZONE.cx + STAR_ZONE.radius * Math.cos(fallbackAngle)) * 10) / 10,
+      STAR_ZONE.minLeft,
+      STAR_ZONE.maxLeft,
+    ),
+    top: clampStarCoord(
+      Math.round((STAR_ZONE.cy + STAR_ZONE.radius * Math.sin(fallbackAngle)) * 10) / 10,
+      STAR_ZONE.minTop,
+      STAR_ZONE.maxTop,
+    ),
+    floatDelay: Number((Math.random() * 1.8).toFixed(2)),
+  };
+};
 
 const toStarId = (taskId: number) => `task-${taskId}`;
 
-const getNextAvailableSlot = (stars: ExpStarItem[]) => {
-  const used = new Set(stars.map((star) => star.slotIndex));
-  for (let i = 0; i < MAX_EXP_STARS; i++) {
-    if (!used.has(i)) return i;
-  }
-  return MAX_EXP_STARS - 1;
-};
-
-const buildExpStar = (reward: PendingExpReward, slotIndex: number): ExpStarItem => {
-  const pos = FIXED_STAR_POSITIONS[slotIndex];
+const buildExpStar = (reward: PendingExpReward, existingStars: ExpStarItem[]): ExpStarItem => {
+  const { left, top, floatDelay } = getRandomStarPosition(existingStars);
   return {
     taskId: reward.taskId,
     id: toStarId(reward.taskId),
     exp: reward.exp,
-    slotIndex,
-    left: pos.left,
-    top: pos.top,
-    floatDelay: Number(((slotIndex * 0.22) % 1.8).toFixed(2)),
+    slotIndex: -1,
+    left,
+    top,
+    floatDelay,
     collected: false,
     collecting: false,
   };
 };
-
 const getPreviewLevelStarRewards = (): PendingExpReward[] =>
   GROWTH_STAGES.map((stage, index) => ({
     taskId: 9000 + index,
     exp: stage.threshold,
   }));
+
+const createPreviewStars = (): ExpStarItem[] => {
+  const previewStars: ExpStarItem[] = [];
+  getPreviewLevelStarRewards()
+    .slice(0, MAX_EXP_STARS)
+    .forEach((reward) => {
+      previewStars.push(buildExpStar(reward, previewStars));
+    });
+  return previewStars;
+};
 
 type ExpStarsOptions = {
   onCollectTaskReward: (taskId: number) => Promise<void>;
@@ -83,26 +130,61 @@ type ExpStarsOptions = {
 
 export function useExpStars(totalExp: Ref<number>, options: ExpStarsOptions) {
   const revealedTaskStars = ref<PendingExpReward[]>([]);
-  const expStars = ref<ExpStarItem[]>(
-    ENABLE_PREVIEW_LEVEL_STARS
-      ? getPreviewLevelStarRewards()
-          .slice(0, MAX_EXP_STARS)
-          .map((reward, index) => buildExpStar(reward, index))
-      : [],
-  );
+  const expStars = ref<ExpStarItem[]>(ENABLE_PREVIEW_LEVEL_STARS ? createPreviewStars() : []);
 
   if (ENABLE_PREVIEW_LEVEL_STARS) {
     revealedTaskStars.value = getPreviewLevelStarRewards();
   }
 
-  /** 点击任务「领取」后展示对应 taskId 的经验星 */
-  const addTaskExpStar = (reward: PendingExpReward) => {
+  const isPreviewStar = (taskId: number) => taskId >= 9000;
+
+  const findExpStar = (taskId: number) => expStars.value.find((item) => item.taskId === taskId);
+
+  const collectExpStar = async (starOrTaskId: ExpStarItem | number) => {
+    const taskId = typeof starOrTaskId === 'number' ? starOrTaskId : starOrTaskId.taskId;
+    const star = findExpStar(taskId);
+    if (!star || star.collected || star.collecting) return;
+
+    if (isPreviewStar(star.taskId)) {
+      star.collecting = true;
+      window.setTimeout(() => {
+        star.collected = true;
+        star.collecting = false;
+        totalExp.value = Math.min(MAX_TOTAL_EXP, totalExp.value + star.exp);
+        localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(totalExp.value));
+        removeTaskExpStar(star.taskId);
+      }, COLLECT_ANIM_MS);
+      return;
+    }
+
+    star.collecting = true;
+    try {
+      await options.onCollectTaskReward(star.taskId);
+      window.setTimeout(() => {
+        star.collected = true;
+        star.collecting = false;
+        removeTaskExpStar(star.taskId);
+      }, COLLECT_ANIM_MS);
+    } catch {
+      star.collecting = false;
+      showToast('领取失败，请稍后重试');
+    }
+  };
+
+  /** 点击任务「领取」后展示对应 taskId 的经验星；autoCollect 为 true 时自动收星（等同再点太阳） */
+  const addTaskExpStar = (reward: PendingExpReward, autoCollect = false) => {
     if (revealedTaskStars.value.some((item) => item.taskId === reward.taskId)) return;
     if (expStars.value.some((item) => item.taskId === reward.taskId)) return;
 
     revealedTaskStars.value = [...revealedTaskStars.value, reward];
-    const slotIndex = getNextAvailableSlot(expStars.value);
-    expStars.value = [...expStars.value, buildExpStar(reward, slotIndex)];
+    const star = buildExpStar(reward, expStars.value);
+    expStars.value = [...expStars.value, star];
+
+    if (autoCollect) {
+      void nextTick(() => {
+        void collectExpStar(reward.taskId);
+      });
+    }
   };
 
   const removeTaskExpStar = (taskId: number) => {
@@ -131,37 +213,6 @@ export function useExpStars(totalExp: Ref<number>, options: ExpStarsOptions) {
       '--star-h': pxToVw(size.h),
       '--float-delay': `${star.floatDelay}s`,
     };
-  };
-
-  const isPreviewStar = (taskId: number) => taskId >= 9000;
-
-  const collectExpStar = async (star: ExpStarItem) => {
-    if (star.collected || star.collecting) return;
-
-    if (isPreviewStar(star.taskId)) {
-      star.collecting = true;
-      window.setTimeout(() => {
-        star.collected = true;
-        star.collecting = false;
-        totalExp.value = Math.min(MAX_TOTAL_EXP, totalExp.value + star.exp);
-        localStorage.setItem(TOTAL_EXP_STORAGE_KEY, String(totalExp.value));
-        removeTaskExpStar(star.taskId);
-      }, COLLECT_ANIM_MS);
-      return;
-    }
-
-    star.collecting = true;
-    try {
-      await options.onCollectTaskReward(star.taskId);
-      window.setTimeout(() => {
-        star.collected = true;
-        star.collecting = false;
-        removeTaskExpStar(star.taskId);
-      }, COLLECT_ANIM_MS);
-    } catch {
-      star.collecting = false;
-      showToast('领取失败，请稍后重试');
-    }
   };
 
   return {

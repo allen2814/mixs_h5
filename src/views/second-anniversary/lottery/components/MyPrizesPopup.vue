@@ -47,7 +47,7 @@
 </template>
 
 <style lang="scss" scoped>
-  @import '../styles/safe-bottom.scss';
+  @import '../../styles/safe-bottom.scss';
 
   .my-prizes-popup {
     box-sizing: border-box;

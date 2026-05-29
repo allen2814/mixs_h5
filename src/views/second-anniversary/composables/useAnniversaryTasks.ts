@@ -11,7 +11,7 @@ import { getDailyTaskDetailsFromResponse, getGlobalTaskDetailsFromResponse } fro
 import { getClaimedTaskAction, mapTaskStatusToAction } from '../utils/task-status';
 
 type TaskDeps = {
-  addTaskExpStar: (reward: PendingExpReward) => void;
+  addTaskExpStar: (reward: PendingExpReward, autoCollect?: boolean) => void;
 };
 
 export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
@@ -92,7 +92,7 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
       try {
         addPendingRewardTask(task.taskId);
         task.action = getClaimedTaskAction(task.id);
-        addTaskExpStar({ taskId: task.taskId, exp: task.exp });
+        addTaskExpStar({ taskId: task.taskId, exp: task.exp }, true);
       } finally {
         claimLoadingTaskId.value = null;
       }
