@@ -1,7 +1,7 @@
 import { http } from '@/utils/request';
 import type { AnniversaryShopRefreshData } from '@/views/second-anniversary/discount-mall/types/shop';
 
-const API_PREFIX = '/api/v1';
+const API_PREFIX = '/v1';
 
 export interface AnniversaryAlbumListParams {
   page: number;
