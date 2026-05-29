@@ -6,7 +6,7 @@ $anniversary-tabbar-height: 80px;
   margin-bottom: calc(#{$anniversary-tabbar-height} + env(safe-area-inset-bottom, 0px));
 }
 
-/** 底部弹层：整体上移，避开 App TabBar + 系统安全区 */
-@mixin anniversary-popup-safe-bottom {
-  bottom: calc(#{$anniversary-tabbar-height} + env(safe-area-inset-bottom, 0px)) !important;
+/** 弹层内容区底部内边距，滚动到底时避开 TabBar */
+@mixin anniversary-popup-inner-bottom {
+  padding-bottom: calc(#{$anniversary-tabbar-height} + env(safe-area-inset-bottom, 0px));
 }

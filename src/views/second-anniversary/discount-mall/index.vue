@@ -724,5 +724,3 @@
     line-height: normal;
   }
 </style>
-
-<style lang="scss" src="../styles/popup-global.scss"></style>

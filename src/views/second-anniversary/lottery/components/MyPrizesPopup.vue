@@ -47,6 +47,8 @@
 </template>
 
 <style lang="scss" scoped>
+  @import '../styles/safe-bottom.scss';
+
   .my-prizes-popup {
     box-sizing: border-box;
     width: 100%;
@@ -59,6 +61,8 @@
   }
 
   .my-prizes-popup__scroll {
+    @include anniversary-popup-inner-bottom;
+
     display: flex;
     flex-direction: column;
     align-items: center;
