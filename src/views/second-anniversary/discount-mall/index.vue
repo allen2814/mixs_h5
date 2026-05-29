@@ -102,6 +102,10 @@
     router.push('/second-anniversary');
   };
 
+  const handleGoRecharge = () => {
+    window.navigateToPage('/recharge', {});
+  };
+
   const isCategoryActive = (key: FilterGroupKey) => selectedFilters.value[key] === null;
 
   const isOptionActive = (key: FilterGroupKey, value: string) => selectedFilters.value[key] === value;
@@ -190,7 +194,7 @@
         <div class="discount-mall-balance__item">
           <img class="discount-mall-balance__icon" :src="IMG_CARROT_ICON" alt="" />
           <span class="discount-mall-balance__text">金萝卜余额：{{ carrotBalance }}</span>
-          <span class="去充值">去充值</span>
+          <button type="button" class="去充值" @click="handleGoRecharge">去充值</button>
         </div>
         <div class="discount-mall-balance__item">
           <img class="discount-mall-balance__icon" :src="IMG_COUPON_ICON" alt="" />
