@@ -87,6 +87,7 @@
     },
   });
   const refreshingShop = ref(false);
+  const isRefreshDisabled = computed(() => purchaseRemain.value >= 5);
 
   type DiscountAnimPhase = 'idle' | 'exit' | 'enter';
   const discountAnimPhase = ref<DiscountAnimPhase>('idle');
@@ -130,7 +131,7 @@
   };
 
   const handleRefreshShop = async () => {
-    if (refreshingShop.value) return;
+    if (refreshingShop.value || isRefreshDisabled.value) return;
     refreshingShop.value = true;
 
     try {
@@ -206,7 +207,7 @@
           type="button"
           class="discount-mall-refresh"
           :class="{ 'discount-mall-refresh--loading': refreshingShop }"
-          :disabled="refreshingShop"
+          :disabled="refreshingShop || isRefreshDisabled"
           :style="{ backgroundImage: `url(${IMG_REFRESH_BTN})` }"
           @click="handleRefreshShop"
         >

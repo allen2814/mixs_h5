@@ -46,10 +46,12 @@
         <div class="task-item__body">
           <p class="task-item__title">{{ task.title }}</p>
           <p class="task-item__reward">
-            <span class="经验">经验 </span>
-            <span class="reward-num">+{{ task.exp }}</span>
-            <span v-if="task.ticket > 0" style="margin-left: 6px">
-              <span class="抽奖券"> 抽奖券 </span>
+            <span class="task-item__reward-group">
+              <span class="经验">经验</span>
+              <span class="reward-num">+{{ task.exp }}</span>
+            </span>
+            <span v-if="task.ticket > 0" class="task-item__reward-group">
+              <span class="抽奖券">抽奖券</span>
               <span class="reward-num">+{{ task.ticket }}</span>
             </span>
           </p>

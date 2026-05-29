@@ -966,28 +966,47 @@
   flex-wrap: nowrap;
   align-items: center;
   margin: 0;
-  gap: 2px;
+  gap: 6px;
   line-height: 1;
   white-space: nowrap;
 }
 
+.task-item__reward-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0;
+}
+
 .经验,
 .抽奖券 {
+  flex-shrink: 0;
   color: #56351ecc;
   font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
   font-size: 10px;
   font-style: normal;
   font-weight: 500;
   line-height: normal;
+  text-align: left;
+}
+
+.经验 {
+  width: 20px;
+}
+
+.抽奖券 {
+  width: 30px;
 }
 
 .reward-num {
+  flex-shrink: 0;
   color: #f3b913;
   font-family: 'Source Han Sans CN', 'PingFang SC', sans-serif;
   font-size: 10px;
   font-style: normal;
   font-weight: 500;
   line-height: normal;
+  font-variant-numeric: tabular-nums;
 }
 
 .task-item__btn {
