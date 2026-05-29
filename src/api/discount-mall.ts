@@ -30,6 +30,8 @@ export interface AnniversaryAlbumItem {
   price?: number;
   carrot_price?: number;
   years?: number | string;
+  /** 1-已买断 0-未买断 */
+  is_buyout?: number | string;
   [key: string]: unknown;
 }
 

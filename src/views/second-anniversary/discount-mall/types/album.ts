@@ -17,6 +17,7 @@ export function mapAnniversaryAlbumToProduct(item: AnniversaryAlbumItem): Discou
     cover: String(item.cover ?? item.thumbUrl ?? '').trim(),
     discountPrice: Number(discountPrice) || 0,
     originalPrice: Number(originalPrice) || 0,
+    isBuyout: Number(item.is_buyout) === 1,
   };
 }
 

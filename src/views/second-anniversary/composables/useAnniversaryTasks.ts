@@ -67,6 +67,7 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
   };
 
   const refreshTaskList = async () => {
+    await postAnniversaryUserEntry();
     const res = await getAnniversaryDailyTaskList();
     taskListData.value = res?.data ?? null;
     applyTaskListFromApi(taskListData.value);
@@ -139,12 +140,11 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
     showToast('去完成');
   };
 
-  /** 进入首页：先上报 user_entry，成功后再拉取任务列表 */
+  /** 进入首页：拉取任务列表（内部会先调 user_entry） */
   const fetchTasksOnEnter = async () => {
     if (tasksLoading.value) return;
     tasksLoading.value = true;
     try {
-      await postAnniversaryUserEntry();
       await refreshTaskList();
     } finally {
       tasksLoading.value = false;

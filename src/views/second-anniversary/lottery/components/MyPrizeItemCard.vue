@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import { showToast } from 'vant';
   import { IMG_CONTACT_SERVICE_BTN, IMG_MY_PRIZE_ITEM_BG } from '../constants/my-prizes';
   import type { MyPrizeItem } from '../types/my-prize';
 
@@ -8,7 +7,7 @@
   }>();
 
   const handleContact = () => {
-    showToast('联系客服待接入');
+    window.navigateToPage('/customer_service', {});
   };
 </script>
 

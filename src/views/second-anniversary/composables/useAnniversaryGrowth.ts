@@ -1,5 +1,5 @@
 import { computed, ref, watch, type Ref } from 'vue';
-import { FLOWER_STAGE_ANIM_MS, getGrowthStageIndex, GROWTH_STAGES, MAX_TOTAL_EXP } from '../constants/growth';
+import { FLOWER_STAGE_ANIM_MS, getGrowthStageIndex, getLevelProgressPercent, GROWTH_STAGES } from '../constants/growth';
 
 export function useAnniversaryGrowth(totalExp: Ref<number>) {
   const currentGrowthStage = computed(() => GROWTH_STAGES[getGrowthStageIndex(totalExp.value)]);
@@ -12,7 +12,7 @@ export function useAnniversaryGrowth(totalExp: Ref<number>) {
     const idx = growthStageIndex.value;
     return Math.max(0, GROWTH_STAGES[idx + 1].threshold - totalExp.value);
   });
-  const progressPercent = computed(() => Math.min(100, (totalExp.value / MAX_TOTAL_EXP) * 100));
+  const progressPercent = computed(() => getLevelProgressPercent(totalExp.value));
 
   const flowerImgCurrent = ref<string>(GROWTH_STAGES[0].flower);
   const flowerImgPrev = ref<string | null>(null);

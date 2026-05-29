@@ -184,7 +184,7 @@
           @click="handleRefreshShop"
         >
           <img class="discount-mall-refresh__icon" :src="IMG_COUPON_ICON" alt="" />
-          <span class="discount-mall-refresh__text">{{ myLotteryTickets }}抽奖券</span>
+          <span class="discount-mall-refresh__text">10抽奖券</span>
           <span class="discount-mall-refresh__text">立即刷新</span>
         </button>
       </div>

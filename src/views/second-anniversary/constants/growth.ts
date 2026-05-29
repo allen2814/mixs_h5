@@ -55,3 +55,16 @@ export const getGrowthStageIndex = (exp: number) => {
   }
   return idx;
 };
+
+/** 当前等级内进度（每升一级进度条从 0 重新累计） */
+export const getLevelProgressPercent = (exp: number): number => {
+  const idx = getGrowthStageIndex(exp);
+  if (idx >= GROWTH_STAGES.length - 1) return 100;
+
+  const levelStart = idx === 0 ? 0 : GROWTH_STAGES[idx].threshold;
+  const levelEnd = GROWTH_STAGES[idx + 1].threshold;
+  const span = levelEnd - levelStart;
+  if (span <= 0) return 100;
+
+  return Math.min(100, Math.max(0, ((exp - levelStart) / span) * 100));
+};

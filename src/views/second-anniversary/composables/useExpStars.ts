@@ -43,21 +43,32 @@ const getBottomStarPositions = (count: number) => {
   });
 };
 
+/** 固定槽位坐标，星星领取后其余位置不变 */
+const FIXED_STAR_POSITIONS = getBottomStarPositions(MAX_EXP_STARS);
+
 const toStarId = (taskId: number) => `task-${taskId}`;
 
-const createExpStars = (rewards: PendingExpReward[]) => {
-  const count = Math.min(rewards.length, MAX_EXP_STARS);
-  const positions = getBottomStarPositions(count);
-  return rewards.slice(0, count).map((reward, i) => ({
+const getNextAvailableSlot = (stars: ExpStarItem[]) => {
+  const used = new Set(stars.map((star) => star.slotIndex));
+  for (let i = 0; i < MAX_EXP_STARS; i++) {
+    if (!used.has(i)) return i;
+  }
+  return MAX_EXP_STARS - 1;
+};
+
+const buildExpStar = (reward: PendingExpReward, slotIndex: number): ExpStarItem => {
+  const pos = FIXED_STAR_POSITIONS[slotIndex];
+  return {
     taskId: reward.taskId,
     id: toStarId(reward.taskId),
     exp: reward.exp,
-    left: positions[i].left,
-    top: positions[i].top,
-    floatDelay: Number(((i * 0.22) % 1.8).toFixed(2)),
+    slotIndex,
+    left: pos.left,
+    top: pos.top,
+    floatDelay: Number(((slotIndex * 0.22) % 1.8).toFixed(2)),
     collected: false,
     collecting: false,
-  }));
+  };
 };
 
 const getPreviewLevelStarRewards = (): PendingExpReward[] =>
@@ -72,32 +83,32 @@ type ExpStarsOptions = {
 
 export function useExpStars(totalExp: Ref<number>, options: ExpStarsOptions) {
   const revealedTaskStars = ref<PendingExpReward[]>([]);
-  const expStars = ref<ExpStarItem[]>([]);
+  const expStars = ref<ExpStarItem[]>(
+    ENABLE_PREVIEW_LEVEL_STARS
+      ? getPreviewLevelStarRewards()
+          .slice(0, MAX_EXP_STARS)
+          .map((reward, index) => buildExpStar(reward, index))
+      : [],
+  );
 
-  const getPendingExpRewards = (): PendingExpReward[] => {
-    if (ENABLE_PREVIEW_LEVEL_STARS) {
-      return getPreviewLevelStarRewards();
-    }
-    return [...revealedTaskStars.value];
-  };
-
-  const syncExpStars = () => {
-    expStars.value = createExpStars(getPendingExpRewards());
-  };
+  if (ENABLE_PREVIEW_LEVEL_STARS) {
+    revealedTaskStars.value = getPreviewLevelStarRewards();
+  }
 
   /** 点击任务「领取」后展示对应 taskId 的经验星 */
   const addTaskExpStar = (reward: PendingExpReward) => {
     if (revealedTaskStars.value.some((item) => item.taskId === reward.taskId)) return;
+    if (expStars.value.some((item) => item.taskId === reward.taskId)) return;
+
     revealedTaskStars.value = [...revealedTaskStars.value, reward];
-    syncExpStars();
+    const slotIndex = getNextAvailableSlot(expStars.value);
+    expStars.value = [...expStars.value, buildExpStar(reward, slotIndex)];
   };
 
   const removeTaskExpStar = (taskId: number) => {
     revealedTaskStars.value = revealedTaskStars.value.filter((item) => item.taskId !== taskId);
-    syncExpStars();
+    expStars.value = expStars.value.filter((item) => item.taskId !== taskId);
   };
-
-  syncExpStars();
 
   const visibleExpStars = computed(() => expStars.value.filter((s) => !s.collected));
 
@@ -156,7 +167,6 @@ export function useExpStars(totalExp: Ref<number>, options: ExpStarsOptions) {
   return {
     expStars,
     visibleExpStars,
-    syncExpStars,
     addTaskExpStar,
     removeTaskExpStar,
     getExpStarStyle,

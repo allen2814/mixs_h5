@@ -8,4 +8,6 @@ export interface DiscountProduct {
   cover: string;
   discountPrice: number;
   originalPrice: number;
+  /** 是否已买断 */
+  isBuyout: boolean;
 }

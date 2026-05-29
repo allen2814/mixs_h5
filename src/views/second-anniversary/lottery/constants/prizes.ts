@@ -1,5 +1,3 @@
-import { IMG_PRIZE_CARD_BG_POSTCARD } from './images';
-
 export interface LotteryPrizeItem {
   /** 本地资源序号 1–9（图片、弹层封面映射） */
   id: string;
@@ -48,7 +46,6 @@ export const LOTTERY_PRIZE_POOL: readonly LotteryPrizeItem[] = [
     image: 'https://oss-api-audio.zuidie.net/h5/anniversary2x/3c177c7a0cd3da2cb48fa28b40586199/811e8e1c7b7de395fbb0be9db75cec17.png',
     imageWidth: 80,
     imageHeight: 72,
-    cardBg: IMG_PRIZE_CARD_BG_POSTCARD,
   },
   {
     id: '6',

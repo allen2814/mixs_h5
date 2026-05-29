@@ -1,7 +1,8 @@
 <script setup lang="ts">
+  import { computed } from 'vue';
   import type { DiscountProduct } from '../types/product';
 
-  defineProps<{
+  const props = defineProps<{
     product: DiscountProduct;
     buying?: boolean;
   }>();
@@ -16,6 +17,11 @@
     'https://oss-api-audio.zuidie.net/h5/anniversary2x/a79d7ecbbd448359e856f6a0985c429d/bddd1ab32d9324f2c0ba06b3caa4ed37.png';
   const IMG_BUY_BTN =
     'https://oss-api-audio.zuidie.net/h5/anniversary2x/b814111f255d69ac0b43b02b9d02c96a/59cd092343151f6244901d4241145094.png';
+  const IMG_BUYOUT_BTN =
+    'https://oss-api-audio.zuidie.net/h5/anniversary2x/3f3b2d38d8dd7c4c07e8a48d7d225eb0/3366dbb6de8529749dac2e5dc01173fd.png';
+
+  const buyBtnImage = computed(() => (props.product.isBuyout ? IMG_BUYOUT_BTN : IMG_BUY_BTN));
+  const isBuyDisabled = computed(() => props.buying || props.product.isBuyout);
 </script>
 
 <template>
@@ -38,12 +44,15 @@
       <button
         type="button"
         class="discount-product-card__buy"
-        :class="{ 'discount-product-card__buy--disabled': buying }"
-        :style="{ backgroundImage: `url(${IMG_BUY_BTN})` }"
-        :disabled="buying"
+        :class="{
+          'discount-product-card__buy--disabled': buying,
+          'discount-product-card__buy--buyout': product.isBuyout,
+        }"
+        :style="{ backgroundImage: `url(${buyBtnImage})` }"
+        :disabled="isBuyDisabled"
         @click="emit('buy')"
       >
-        <span class="sr-only">立即购买</span>
+        <span class="sr-only">{{ product.isBuyout ? '已买断' : '立即购买' }}</span>
       </button>
     </div>
   </article>
@@ -167,9 +176,15 @@
     }
 
     &--disabled,
-    &:disabled {
+    &:disabled:not(.discount-product-card__buy--buyout) {
       opacity: 0.55;
       cursor: not-allowed;
+    }
+
+    &--buyout,
+    &--buyout:disabled {
+      opacity: 1;
+      cursor: default;
     }
   }
 

@@ -13,6 +13,8 @@ export function useDiscountMallPurchase({ onPurchaseSuccess }: PurchaseDeps) {
   const handleBuy = async (product: DiscountProduct) => {
     if (buyingProductId.value) return;
 
+    if (product.isBuyout) return;
+
     if (!product.albumId) {
       showToast('商品信息异常');
       return;
