@@ -69,7 +69,7 @@ export function getSearchCondition() {
 
 /** 折扣商城 - 立即刷新（消耗抽奖券刷新礼盒折扣） */
 export function refreshAnniversaryShop(data?: Record<string, unknown>) {
-  return http.post<{ code: number; data: AnniversaryShopRefreshData; msg?: string }>(`${API_PREFIX}/anniversary/shop/refresh`, data ?? {});
+  return http.post<{ code: number; data?: AnniversaryShopRefreshData; msg?: string }>(`${API_PREFIX}/anniversary/shop/refresh`, data ?? {});
 }
 
 /** 购买前校验金萝卜余额（query: price 为折扣价，成功表示余额足够） */

@@ -6,4 +6,6 @@ export interface AnniversaryShopRefreshData {
   ticketCount: number;
   /** 剩余可购买次数 */
   purchaseRemain: number;
+  code?: number;
+  msg?: string;
 }

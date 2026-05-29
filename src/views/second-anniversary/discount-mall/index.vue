@@ -124,6 +124,10 @@
     try {
       const res = await refreshAnniversaryShop();
       if (res?.data) {
+        if (res.data.code === 1) {
+          showToast(res.data.msg);
+          return;
+        }
         applyShopData(res.data);
       }
       await reloadList();
