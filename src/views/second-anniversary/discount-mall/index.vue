@@ -80,7 +80,6 @@
   const { categoryOptions } = useDiscountMallCategories();
   const { productList, initialLoading, loadingMore, hasMore, reloadList } = useDiscountMallList(selectedFilters);
   const { handleBuy, isProductBuying } = useDiscountMallPurchase({
-    getPurchaseRemain: () => purchaseRemain.value,
     onPurchaseSuccess: async () => {
       await anniversaryStore.fetchInfo(true);
       syncShopFromAnniversaryInfo();
@@ -175,7 +174,7 @@
         />
       </div>
       <div class="discount-mall-refresh-wrap">
-        <p class="discount-mall-refresh__quota"> 随机折扣可购买数量：{{ purchaseRemain }}部 </p>
+        <p class="discount-mall-refresh__quota"> 随机折扣可购买数量：{{ 5 - purchaseRemain }}部 </p>
         <button
           type="button"
           class="discount-mall-refresh"

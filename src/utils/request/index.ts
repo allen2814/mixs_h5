@@ -7,6 +7,11 @@ export interface RequestConfig extends AxiosRequestConfig {
   skipBusinessCode?: boolean;
 }
 
+interface ApiErrorBody {
+  msg?: string;
+  message?: string;
+}
+
 const service: AxiosInstance = axios.create({
   withCredentials: false,
   timeout: 10000,
@@ -38,9 +43,10 @@ service.interceptors.response.use(
       return Promise.reject(res.message || res.msg || 'Error');
     }
   },
-  (error: AxiosError) => {
-    showToast(error.message);
-    return Promise.reject(error.message);
+  (error: AxiosError<ApiErrorBody>) => {
+    const message = error.response?.data?.msg ?? error.response?.data?.message ?? error.message;
+    showToast(message);
+    return Promise.reject(message);
   },
 );
 

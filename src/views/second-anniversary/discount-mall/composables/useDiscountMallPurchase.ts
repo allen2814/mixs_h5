@@ -4,11 +4,10 @@ import { getBuyoutBalance, postBuyoutAlbumAdd } from '@/api/discount-mall';
 import type { DiscountProduct } from '../types/product';
 
 type PurchaseDeps = {
-  getPurchaseRemain: () => number;
   onPurchaseSuccess: () => Promise<void>;
 };
 
-export function useDiscountMallPurchase({ getPurchaseRemain, onPurchaseSuccess }: PurchaseDeps) {
+export function useDiscountMallPurchase({ onPurchaseSuccess }: PurchaseDeps) {
   const buyingProductId = ref<string | null>(null);
 
   const handleBuy = async (product: DiscountProduct) => {
@@ -16,11 +15,6 @@ export function useDiscountMallPurchase({ getPurchaseRemain, onPurchaseSuccess }
 
     if (!product.albumId) {
       showToast('商品信息异常');
-      return;
-    }
-
-    if (getPurchaseRemain() <= 0) {
-      showToast('可购买数量不足');
       return;
     }
 
