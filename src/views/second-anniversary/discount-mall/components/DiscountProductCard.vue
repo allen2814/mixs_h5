@@ -3,6 +3,11 @@
 
   defineProps<{
     product: DiscountProduct;
+    buying?: boolean;
+  }>();
+
+  const emit = defineEmits<{
+    buy: [];
   }>();
 
   const IMG_CARROT_GOLD =
@@ -30,7 +35,14 @@
           <img class="discount-product-card__carrot discount-product-card__carrot--gray" :src="IMG_CARROT_GRAY" alt="" />
         </span>
       </div>
-      <button type="button" class="discount-product-card__buy" :style="{ backgroundImage: `url(${IMG_BUY_BTN})` }">
+      <button
+        type="button"
+        class="discount-product-card__buy"
+        :class="{ 'discount-product-card__buy--disabled': buying }"
+        :style="{ backgroundImage: `url(${IMG_BUY_BTN})` }"
+        :disabled="buying"
+        @click="emit('buy')"
+      >
         <span class="sr-only">立即购买</span>
       </button>
     </div>
@@ -147,8 +159,14 @@
     background-size: 100% 100%;
     cursor: pointer;
 
-    &:active {
+    &:active:not(:disabled) {
       opacity: 0.9;
+    }
+
+    &--disabled,
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
   }
 

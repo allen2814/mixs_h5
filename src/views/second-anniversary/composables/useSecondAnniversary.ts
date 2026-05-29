@@ -1,7 +1,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
-import { getAnniversaryDailyTaskReward } from '@/api/second-anniversary';
+import { postAnniversaryDailyTaskReward } from '@/api/second-anniversary';
 import { useAnniversaryStore } from '@/store/modules/anniversary';
 import { QUICK_ACTIONS } from '../constants/quick-actions';
 import { TOTAL_EXP_STORAGE_KEY } from '../constants/storage-keys';
@@ -30,7 +30,7 @@ export function useSecondAnniversary() {
 
   const { addTaskExpStar, ...expStars } = useExpStars(totalExp, {
     onCollectTaskReward: async (taskId) => {
-      await getAnniversaryDailyTaskReward(taskId);
+      await postAnniversaryDailyTaskReward(taskId);
       await anniversaryStore.fetchInfo(true);
       applyAnniversaryInfo();
       await refreshTaskListRef.value?.();
@@ -78,7 +78,6 @@ export function useSecondAnniversary() {
     } catch {
       showToast('任务加载失败，请稍后重试');
     }
-    tasks.initTaskState();
   };
 
   const onRefresh = async () => {

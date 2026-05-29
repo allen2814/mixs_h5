@@ -2,11 +2,16 @@ import type { AnniversaryAlbumItem } from '@/api/discount-mall';
 import type { DiscountProduct } from './product';
 
 export function mapAnniversaryAlbumToProduct(item: AnniversaryAlbumItem): DiscountProduct {
-  const discountPrice = item.discount_price ?? item.discountPrice ?? item.carrot_price ?? (item.price as number | undefined) ?? 0;
+  const discountPrice =
+    item.discounted_price ?? item.discount_price ?? item.discountPrice ?? item.carrot_price ?? (item.price as number | undefined) ?? 0;
   const originalPrice = item.original_price ?? item.originalPrice ?? (item.price as number | undefined) ?? discountPrice;
 
+  const albumId = Number(item.album_id ?? item.id ?? 0);
+
   return {
-    id: String(item.album_id ?? item.id ?? ''),
+    id: String(albumId || (item.album_id ?? item.id ?? '')),
+    albumId,
+    years: item.years ?? 1,
     title: item.name ?? '',
     cast: item.author ?? '',
     cover: String(item.cover ?? item.thumbUrl ?? '').trim(),

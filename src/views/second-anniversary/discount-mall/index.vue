@@ -3,6 +3,7 @@
   import { useRouter } from 'vue-router';
   import { showToast } from 'vant';
   import { refreshAnniversaryShop } from '@/api/discount-mall';
+  import { useDiscountMallPurchase } from './composables/useDiscountMallPurchase';
   import { useAnniversaryStore } from '@/store/modules/anniversary';
   import AnniversarySubPageHeader from '../components/AnniversarySubPageHeader.vue';
   import { useAnniversarySubPageBack } from '../composables/useAnniversarySubPageBack';
@@ -78,6 +79,14 @@
   const selectedFilters = ref(createDefaultFilterState());
   const { categoryOptions } = useDiscountMallCategories();
   const { productList, initialLoading, loadingMore, hasMore, reloadList } = useDiscountMallList(selectedFilters);
+  const { handleBuy, isProductBuying } = useDiscountMallPurchase({
+    getPurchaseRemain: () => purchaseRemain.value,
+    onPurchaseSuccess: async () => {
+      await anniversaryStore.fetchInfo(true);
+      syncShopFromAnniversaryInfo();
+      await reloadList();
+    },
+  });
   const refreshingShop = ref(false);
 
   const filterGroups = computed<FilterGroup[]>(() =>
@@ -227,7 +236,13 @@
         </template>
         <template v-else>
           <div v-if="productList.length" class="discount-mall-list__grid">
-            <DiscountProductCard v-for="item in productList" :key="item.id" :product="item" />
+            <DiscountProductCard
+              v-for="item in productList"
+              :key="item.id"
+              :product="item"
+              :buying="isProductBuying(item.id)"
+              @buy="handleBuy(item)"
+            />
           </div>
         </template>
         <p v-if="loadingMore" class="discount-mall-list__footer">加载中...</p>

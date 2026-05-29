@@ -1,7 +1,7 @@
 import { http } from '@/utils/request';
 import type { AnniversaryShopRefreshData } from '@/views/second-anniversary/discount-mall/types/shop';
 
-const API_PREFIX = '/second-anniversary/v1';
+const API_PREFIX = '/api/v1';
 
 export interface AnniversaryAlbumListParams {
   page: number;
@@ -21,13 +21,21 @@ export interface AnniversaryAlbumItem {
   author?: string;
   cover?: string;
   thumbUrl?: string;
+  discounted_price?: number;
   discount_price?: number;
   discountPrice?: number;
   original_price?: number;
   originalPrice?: number;
   price?: number;
   carrot_price?: number;
+  years?: number | string;
   [key: string]: unknown;
+}
+
+export interface BuyoutAlbumAddParams {
+  album_id: number;
+  years: number | string;
+  sign?: number;
 }
 
 export interface AnniversaryAlbumListData {
@@ -61,4 +69,23 @@ export function getSearchCondition() {
 /** 折扣商城 - 立即刷新（消耗抽奖券刷新礼盒折扣） */
 export function refreshAnniversaryShop(data?: Record<string, unknown>) {
   return http.post<{ code: number; data: AnniversaryShopRefreshData; msg?: string }>(`${API_PREFIX}/anniversary/shop/refresh`, data ?? {});
+}
+
+/** 购买前校验金萝卜余额（query: price 为折扣价，成功表示余额足够） */
+export function getBuyoutBalance(price: number) {
+  return http.get<{ code: number; data?: unknown; msg?: string }>(`${API_PREFIX}/buyout/balance`, { params: { price } });
+}
+
+/** 折扣商城 - 购买广播剧（multipart/form-data） */
+export function postBuyoutAlbumAdd(params: BuyoutAlbumAddParams) {
+  const formData = new FormData();
+  formData.append('album_id', String(params.album_id));
+  formData.append('years', String(params.years));
+  formData.append('sign', String(params.sign ?? 1));
+
+  return http.post<{ code: number; data?: unknown; msg?: string }>(`${API_PREFIX}/buyout/album_add`, formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
 }

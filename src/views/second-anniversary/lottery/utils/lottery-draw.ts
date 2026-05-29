@@ -1,50 +1,53 @@
 import { drawAnniversaryLottery } from '@/api/second-anniversary';
+import type { LotteryPrizeItem } from '../constants/prizes';
+import type { AnniversaryLotteryDrawData } from '../types/lottery-draw-api';
 
 export interface LotteryDrawResult {
-  /** 中奖格子序号 1–9（横向从左到右） */
-  prizeNo: number;
+  /** 九宫格序号 0–8 */
+  targetIndex: number;
+  /** 接口返回的中奖奖品 */
+  drawData: AnniversaryLotteryDrawData;
+  /** 与奖池对齐后的展示数据（文案用接口，图片用本地） */
+  prize: LotteryPrizeItem;
 }
 
-const isValidPrizeNo = (value: unknown): value is number => {
-  const n = Number(value);
-  return Number.isInteger(n) && n >= 1 && n <= 9;
+/** 中奖 id 与奖池 prizeId 对齐，合并展示字段 */
+export const mergeDrawPrizeWithPool = (
+  draw: AnniversaryLotteryDrawData,
+  pool: LotteryPrizeItem[],
+): { targetIndex: number; prize: LotteryPrizeItem } => {
+  const targetIndex = pool.findIndex((p) => p.prizeId === draw.id);
+  if (targetIndex < 0) {
+    throw new Error('draw prize not in pool');
+  }
+
+  const local = pool[targetIndex];
+  const label = draw.shortName || draw.name || local.label;
+
+  return {
+    targetIndex,
+    prize: {
+      ...local,
+      prizeId: draw.id,
+      label,
+    },
+  };
 };
 
-/** 解析抽奖接口返回的中奖序号 */
-export const parseLotteryDrawPrizeNo = (payload: unknown): number | null => {
-  if (payload == null) return null;
+/** 立即抽奖 */
+export const fetchLotteryDrawResult = async (pool: LotteryPrizeItem[]): Promise<LotteryDrawResult> => {
+  const res = await drawAnniversaryLottery();
+  const drawData = res?.data;
 
-  if (typeof payload === 'number' || typeof payload === 'string') {
-    const n = Number(payload);
-    return isValidPrizeNo(n) ? n : null;
+  if (!drawData?.id) {
+    throw new Error('invalid draw result');
   }
 
-  if (typeof payload === 'object') {
-    const obj = payload as Record<string, unknown>;
-    const candidates = [obj.prizeNo, obj.prizeIndex, obj.index, obj.slot, obj.id, obj.prizeId];
+  const { targetIndex, prize } = mergeDrawPrizeWithPool(drawData, pool);
 
-    for (const raw of candidates) {
-      const n = Number(raw);
-      if (isValidPrizeNo(n)) return n;
-    }
-  }
-
-  return null;
-};
-
-/** 抽奖：返回中奖序号 1–9 */
-export const fetchLotteryDrawResult = async (): Promise<LotteryDrawResult> => {
-  try {
-    const res = await drawAnniversaryLottery();
-    const prizeNo = parseLotteryDrawPrizeNo(res?.data ?? res);
-
-    if (prizeNo != null) {
-      return { prizeNo };
-    }
-  } catch {
-    // 接口未就绪时使用 mock
-  }
-
-  await new Promise((resolve) => setTimeout(resolve, 280));
-  return { prizeNo: Math.floor(Math.random() * 9) + 1 };
+  return {
+    targetIndex,
+    drawData,
+    prize,
+  };
 };

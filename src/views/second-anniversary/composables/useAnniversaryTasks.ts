@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { showToast } from 'vant';
-import { clockinAnniversaryDailyTask, getAnniversaryDailyTaskList, postAnniversaryUserEntry } from '@/api/second-anniversary';
+import { clockinAnniversaryDailyTask, getAnniversaryDailyTaskList } from '@/api/second-anniversary';
 import { IMG_BG, IMG_BG_GLOBAL, IMG_TASK_BTN, IMG_TASK_CARD, IMG_TASK_CARD_GLOBAL } from '../constants/images';
 import { createDailyTasks, createGlobalTasks } from '../constants/tasks';
 import type { AnniversaryDailyTaskListData, AnniversaryTaskDetailItem } from '../types/daily-task';
@@ -22,8 +22,6 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
   const tasksLoading = ref(false);
   const signinLoading = ref(false);
   const claimLoadingTaskId = ref<number | null>(null);
-  /** user_entry.status === true 时，首次进入任务永久展示已完成 */
-  const userEntryClaimed = ref(false);
   /** 已点领取、待点击经验星：接口仍为 status 1 时保持页面上「已完成」 */
   const pendingRewardTaskIds = ref<Set<number>>(new Set());
 
@@ -36,12 +34,6 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
     const next = new Set(pendingRewardTaskIds.value);
     next.delete(taskId);
     pendingRewardTaskIds.value = next;
-  };
-
-  const applyFirstEntryOverride = () => {
-    const firstEntryTask = globalTasks.value.find((t) => t.id === 'first-entry');
-    if (!firstEntryTask || !userEntryClaimed.value) return;
-    firstEntryTask.action = 'done';
   };
 
   const applyTaskStatusToList = (tasks: TaskItem[], apiList: AnniversaryTaskDetailItem[]) => {
@@ -71,8 +63,6 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
     if (globalList.length) {
       applyTaskStatusToList(globalTasks.value, globalList);
     }
-
-    applyFirstEntryOverride();
   };
 
   const refreshTaskList = async () => {
@@ -135,25 +125,15 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
     showToast('去完成');
   };
 
-  const fetchUserEntryStatus = async () => {
-    const res = await postAnniversaryUserEntry();
-    userEntryClaimed.value = Boolean(res?.data?.status);
-  };
-
-  /** 进入首页：user_entry（首次进入检测）→ 任务列表 */
+  /** 进入首页：拉取任务列表 */
   const fetchTasksOnEnter = async () => {
     if (tasksLoading.value) return;
     tasksLoading.value = true;
     try {
-      await fetchUserEntryStatus();
       await refreshTaskList();
     } finally {
       tasksLoading.value = false;
     }
-  };
-
-  const initTaskState = () => {
-    applyFirstEntryOverride();
   };
 
   return {
@@ -164,12 +144,10 @@ export function useAnniversaryTasks({ addTaskExpStar }: TaskDeps) {
     isTaskBtnDisabled,
     getTaskBtnImg,
     handleTask,
-    initTaskState,
     fetchTasksOnEnter,
     refreshTaskList,
     taskListData,
     tasksLoading,
-    userEntryClaimed,
     signinLoading,
     claimLoadingTaskId,
     activityStartTime: computed(() => taskListData.value?.activityStartTime ?? 0),

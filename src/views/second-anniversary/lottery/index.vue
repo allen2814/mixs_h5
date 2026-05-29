@@ -7,27 +7,31 @@
   import LotteryPrizeCard from './components/LotteryPrizeCard.vue';
   import LotteryWinPopup from './components/LotteryWinPopup.vue';
   import MyPrizesPopup from './components/MyPrizesPopup.vue';
-  import { prizeNoToIndex, useLotterySpin } from './composables/useLotterySpin';
+  import { useLotteryPrizePool } from './composables/useLotteryPrizePool';
+  import { useMyPrizeList } from './composables/useMyPrizeList';
+  import { useLotterySpin } from './composables/useLotterySpin';
   import { IMG_DRAW_BTN, IMG_LOTTERY_BOX_BG, IMG_LOTTERY_PAGE_BG, IMG_NOTE_LINE_LEFT, IMG_NOTE_LINE_RIGHT } from './constants/images';
-  import { LOTTERY_PRIZE_POOL } from './constants/prizes';
   import { buildLotteryWinPrize } from './utils/win-prize';
   import { fetchLotteryDrawResult } from './utils/lottery-draw';
   import type { LotteryWinPrize } from './types/lottery-win';
 
   const { handleBack } = useAnniversarySubPageBack();
+  const { prizePool, prizePoolLoading, remainDrawCount, fetchPrizePool } = useLotteryPrizePool();
+  const { myPrizeList, myPrizeLoading, fetchMyPrizeList } = useMyPrizeList(() => prizePool.value);
   const { activeIndex, isSpinning, runSpin, resetHighlight } = useLotterySpin();
 
-  /** 剩余抽奖次数（后续接接口） */
-  const remainDrawCount = ref(2);
   const showMyPrizesPopup = ref(false);
   const showWinPopup = ref(false);
   const winPrize = ref<LotteryWinPrize | null>(null);
   const drawing = ref(false);
 
-  const isDrawDisabled = computed(() => drawing.value || isSpinning.value || remainDrawCount.value <= 0);
+  const isDrawDisabled = computed(
+    () => prizePoolLoading.value || drawing.value || isSpinning.value || remainDrawCount.value <= 0 || prizePool.value.length === 0,
+  );
 
   const handleDraw = async () => {
     if (isDrawDisabled.value) {
+      if (prizePoolLoading.value) return;
       if (remainDrawCount.value <= 0) showToast('抽奖次数不足');
       return;
     }
@@ -35,24 +39,14 @@
     drawing.value = true;
 
     try {
-      const { prizeNo } = await fetchLotteryDrawResult();
-      const targetIndex = prizeNoToIndex(prizeNo);
-      const prize = LOTTERY_PRIZE_POOL[targetIndex];
-
-      if (!prize) {
-        showToast('抽奖结果异常');
-        return;
-      }
-
-      if (remainDrawCount.value > 0) {
-        remainDrawCount.value -= 1;
-      }
+      const { targetIndex, prize } = await fetchLotteryDrawResult(prizePool.value);
 
       await runSpin(targetIndex);
       await new Promise((resolve) => setTimeout(resolve, 180));
 
       winPrize.value = buildLotteryWinPrize(prize);
       showWinPopup.value = true;
+      await fetchPrizePool();
     } catch {
       resetHighlight();
       showToast('抽奖失败，请稍后重试');
@@ -64,6 +58,12 @@
   watch(showWinPopup, (show) => {
     if (!show) {
       resetHighlight();
+    }
+  });
+
+  watch(showMyPrizesPopup, (show) => {
+    if (show) {
+      void fetchMyPrizeList();
     }
   });
 
@@ -79,16 +79,24 @@
     <main class="lottery-page__main">
       <section class="lottery-box" :style="{ backgroundImage: `url(${IMG_LOTTERY_BOX_BG})` }">
         <div class="lottery-box__inner" :class="{ 'lottery-box__inner--spinning': isSpinning }">
-          <LotteryPrizeCard
-            v-for="(prize, index) in LOTTERY_PRIZE_POOL"
-            :key="prize.id"
-            :label="prize.label"
-            :image="prize.image"
-            :image-width="prize.imageWidth"
-            :image-height="prize.imageHeight"
-            :card-bg="prize.cardBg"
-            :active="activeIndex === index"
-          />
+          <template v-if="prizePoolLoading">
+            <div v-for="n in 9" :key="n" class="lottery-prize-skeleton" aria-hidden="true">
+              <div class="lottery-prize-skeleton__img"></div>
+              <div class="lottery-prize-skeleton__label"></div>
+            </div>
+          </template>
+          <template v-else>
+            <LotteryPrizeCard
+              v-for="(prize, index) in prizePool"
+              :key="prize.id"
+              :label="prize.label"
+              :image="prize.image"
+              :image-width="prize.imageWidth"
+              :image-height="prize.imageHeight"
+              :card-bg="prize.cardBg"
+              :active="activeIndex === index"
+            />
+          </template>
         </div>
       </section>
 
@@ -121,7 +129,7 @@
       </div>
     </main>
 
-    <MyPrizesPopup v-model:show="showMyPrizesPopup" />
+    <MyPrizesPopup v-model:show="showMyPrizesPopup" :loading="myPrizeLoading" :prize-list="myPrizeList" />
     <LotteryWinPopup v-model:show="showWinPopup" :prize="winPrize" />
   </div>
 </template>
@@ -167,6 +175,50 @@
     &--spinning {
       pointer-events: none;
     }
+  }
+
+  @keyframes lottery-prize-skeleton-shimmer {
+    0% {
+      opacity: 0.55;
+    }
+
+    50% {
+      opacity: 0.9;
+    }
+
+    100% {
+      opacity: 0.55;
+    }
+  }
+
+  .lottery-prize-skeleton {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 120px;
+    padding: 8px 6px 6px;
+    border-radius: 8px;
+    background: rgb(255 249 219 / 72%);
+  }
+
+  .lottery-prize-skeleton__img {
+    width: 64px;
+    height: 64px;
+    animation: lottery-prize-skeleton-shimmer 1.2s ease-in-out infinite;
+    border-radius: 6px;
+    background: #ebe3c4;
+  }
+
+  .lottery-prize-skeleton__label {
+    width: 72px;
+    height: 10px;
+    margin-top: 8px;
+    animation: lottery-prize-skeleton-shimmer 1.2s ease-in-out infinite;
+    border-radius: 4px;
+    background: #ebe3c4;
   }
 
   .lottery-draw-btn {

@@ -1,7 +1,10 @@
 import { IMG_PRIZE_CARD_BG_POSTCARD } from './images';
 
 export interface LotteryPrizeItem {
+  /** 本地资源序号 1–9（图片、弹层封面映射） */
   id: string;
+  /** 接口奖品 id */
+  prizeId?: number;
   label: string;
   image: string;
   imageWidth: number;
