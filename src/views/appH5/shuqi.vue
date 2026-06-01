@@ -4,9 +4,9 @@
   import { getPermissionInfoStatus, postPromotionParams } from '@/api';
   import { useRoute } from 'vue-router';
 
-  const IMG_LOGIN_BTN = 'http://oss-api-audio.zuidie.net/h5/bunnyu/a6d9d4871f8f7d7dfab4b21ad58f2735.png';
-  const IMG_AGREE_OFF = 'http://oss-api-audio.zuidie.net/h5/bunnyu/bdf21b00fcc804c9645d4ed938f2174b.png';
-  const IMG_AGREE_ON = 'http://oss-api-audio.zuidie.net/h5/bunnyu/891575fc0d6d903269a44d50f5defd5a.png';
+  const IMG_LOGIN_BTN = 'https://oss-api-audio.zuidie.net/h5/bunnyu/a6d9d4871f8f7d7dfab4b21ad58f2735.png';
+  const IMG_AGREE_OFF = 'https://oss-api-audio.zuidie.net/h5/bunnyu/bdf21b00fcc804c9645d4ed938f2174b.png';
+  const IMG_AGREE_ON = 'https://oss-api-audio.zuidie.net/h5/bunnyu/891575fc0d6d903269a44d50f5defd5a.png';
 
   const PRIVACY_URL = 'https://store.0168.net.cn/activity-mall/privacy/content.html';
   const BENEFIT_PLATFORM_URL = 'https://mf.0168.net.cn/benefit-platform';
@@ -77,7 +77,7 @@
 
 <template>
   <div class="shuqi-page">
-    <img class="bg" src="http://oss-api-audio.zuidie.net/h5/bunnyu/b9cfcfd0406ca2bebddde614ba61d849.jpg" alt="兔U" />
+    <img class="bg" src="https://oss-api-audio.zuidie.net/h5/bunnyu/b9cfcfd0406ca2bebddde614ba61d849.jpg" alt="兔U" />
     <div class="shuqi-content">
       <div class="shuqi-content-item-container">
         <div class="login-form">
@@ -155,8 +155,8 @@
           </div>
         </div>
       </Teleport>
-      <img class="bg2" src="http://oss-api-audio.zuidie.net/h5/bunnyu/0569ff48ca9ca0b1fc2fae5b030467d5.jpg" alt="兔U" />
-      <img class="bg2" src="http://oss-api-audio.zuidie.net/h5/bunnyu/23faced26229326336a08b81247de8a1.png" alt="兔U" />
+      <img class="bg2" src="https://oss-api-audio.zuidie.net/h5/bunnyu/0569ff48ca9ca0b1fc2fae5b030467d5.jpg" alt="兔U" />
+      <img class="bg2" src="https://oss-api-audio.zuidie.net/h5/bunnyu/23faced26229326336a08b81247de8a1.png" alt="兔U" />
     </div>
   </div>
 </template>

@@ -67,7 +67,7 @@
   .lottery-win-popup__panel {
     box-sizing: border-box;
     width: 311px;
-    height: 482px;
+    height: 449px;
     background-color: transparent;
     background-repeat: no-repeat;
     background-position: center;

@@ -444,7 +444,7 @@
               <img
                 v-if="item.coverTag === '爆剧'"
                 class="recommend-badge"
-                src="http://oss-api-audio.zuidie.net/h5/acitve_26/xs/e91915bd16dcd9352df53a19bc55849d/5ccb763ced71e40b781e30640da902ea.png"
+                src="https://oss-api-audio.zuidie.net/h5/acitve_26/xs/e91915bd16dcd9352df53a19bc55849d/5ccb763ced71e40b781e30640da902ea.png"
                 alt="爆剧"
               />
               <div class="recommend-cover-badges" aria-hidden="true">
