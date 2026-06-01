@@ -32,6 +32,10 @@
   const carrotBalance = computed(() => anniversaryStore.goldenTurnip);
   const myLotteryTickets = computed(() => anniversaryStore.ticketCount);
   const { currentDiscount, purchaseRemain, applyShopData } = useDiscountMallShop();
+  const displayCurrentDiscount = computed(() => {
+    if (currentDiscount.value == null) return '--';
+    return (currentDiscount.value / 10).toFixed(1);
+  });
 
   const syncShopFromAnniversaryInfo = () => {
     const info = anniversaryStore.info;
@@ -181,7 +185,7 @@
             }"
           >
             <div class="discount-mall-gift__discount-inner">
-              <span class="discount-mall-gift__num">{{ currentDiscount ?? '--' }}</span>
+              <span class="discount-mall-gift__num">{{ displayCurrentDiscount }}</span>
               <span class="折">折</span>
             </div>
           </div>

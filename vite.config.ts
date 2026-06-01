@@ -73,11 +73,11 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/wechat-api`), ''),
         },
-        '/api': {
-          target: 'http://dev.bunnyweb.mixs.cn',
+        '/v1': {
+          target: 'http://bunnyweb.mixs.cn',
           changeOrigin: true,
           ws: true,
-          rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
+          // rewrite: (path) => path.replace(new RegExp(`^/v1`), ''),
         },
         /** 动漫等 /app/v1/* 接口（开发环境经域名访问时需走代理） */
         '/app': {

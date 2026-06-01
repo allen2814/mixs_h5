@@ -48,7 +48,7 @@ export const IMG_RULES_CLOSE =
 
 export const IMG_LEVEL_REWARD_PANEL_BG =
   // 等级奖励弹窗背景
-  'https://oss-api-audio.zuidie.net/h5/anniversary2x/527a8f1d4073354c78b02b11eed80d8e/51db41e45acd4cc590b3247296f02d76.png';
+  'http://oss-api-audio.zuidie.net/h5/anniversary2x/1a96ce26b840d3d8ff481969f2054011/582a89146a9fa83b6320f3520635adf3.png';
 
 export const IMG_LEVEL_REWARD_LOCK =
   // 等级奖励锁定
