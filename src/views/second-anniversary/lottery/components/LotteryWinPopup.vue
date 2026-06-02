@@ -62,6 +62,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-top: -15px;
   }
 
   .lottery-win-popup__panel {
@@ -79,7 +80,7 @@
     box-sizing: border-box;
     flex-direction: column;
     align-items: center;
-    padding: 96px 0 0;
+    padding: 76px 0 0;
   }
 
   .lottery-win-popup__prize {
