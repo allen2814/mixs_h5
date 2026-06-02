@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { IMG_RULES_CLOSE, IMG_RULES_CONTENT, IMG_RULES_PANEL_BG, IMG_RULES_TITLE } from '../constants/images';
+  import { IMG_RULES_CLOSE, IMG_RULES_CONTENT, IMG_RULES_PANEL_BG } from '../constants/images';
 
   defineProps<{
     show: boolean;
@@ -23,7 +23,6 @@
   >
     <div class="rules-popup">
       <div class="rules-popup__panel" :style="{ backgroundImage: `url(${IMG_RULES_PANEL_BG})` }">
-        <img class="rules-popup__title" :src="IMG_RULES_TITLE" alt="活动规则" />
         <div class="rules-popup__scroll">
           <img class="rules-popup__content" :src="IMG_RULES_CONTENT" alt="" />
         </div>

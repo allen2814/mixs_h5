@@ -32,7 +32,7 @@ export const IMG_RULES_ENTRY =
 
 export const IMG_RULES_PANEL_BG =
   // 规则弹窗背景
-  'https://oss-api-audio.zuidie.net/h5/anniversary2x/977a8427d6b234ab172db2bb29770f33/ef271985703bca9dacaae6d070ba4095.png';
+  'http://oss-api-audio.zuidie.net/h5/anniversary2x/b36223b015494ddefe5737b5dc58f106/b0b95949ba4c6822383f6b8938688581.png';
 
 export const IMG_RULES_TITLE =
   // 规则弹窗标题
@@ -40,7 +40,7 @@ export const IMG_RULES_TITLE =
 
 export const IMG_RULES_CONTENT =
   // 规则弹窗正文
-  'https://oss-api-audio.zuidie.net/h5/anniversary2x/d67a858200e7380a637b6fc61f5bce96/9afcf60523888a2b85dc541613187a21.png';
+  'http://oss-api-audio.zuidie.net/h5/anniversary2x/0966f98a6f02a61575663e209ed4f1bf/a9eba095066d090bb25e03a9cffa2a89.png';
 
 export const IMG_RULES_CLOSE =
   // 规则弹窗关闭

@@ -7,10 +7,27 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    BasicModal: typeof import('./../src/components/Modal/src/BasicModal.vue')['default']
-    PaymentButton: typeof import('./../src/components/PaymentButton.vue')['default']
-    RouterLink: typeof import('vue-router')['RouterLink']
-    RouterView: typeof import('vue-router')['RouterView']
-    WechatGuideModal: typeof import('./../src/components/WechatGuideModal.vue')['default']
+    BasicModal: typeof import('./../src/components/Modal/src/BasicModal.vue')['default'];
+    NutAvatar: typeof import('@nutui/nutui')['Avatar'];
+    NutButton: typeof import('@nutui/nutui')['Button'];
+    NutCard: typeof import('@nutui/nutui')['Card'];
+    NutForm: typeof import('@nutui/nutui')['Form'];
+    NutFormItem: typeof import('@nutui/nutui')['FormItem'];
+    NutGrid: typeof import('@nutui/nutui')['Grid'];
+    NutGridItem: typeof import('@nutui/nutui')['GridItem'];
+    NutSwiper: typeof import('@nutui/nutui')['Swiper'];
+    NutSwiperItem: typeof import('@nutui/nutui')['SwiperItem'];
+    PaymentButton: typeof import('./../src/components/PaymentButton.vue')['default'];
+    RouterLink: typeof import('vue-router')['RouterLink'];
+    RouterView: typeof import('vue-router')['RouterView'];
+    VanButton: typeof import('vant/es')['Button'];
+    VanDialog: typeof import('vant/es')['Dialog'];
+    VanEmpty: typeof import('vant/es')['Empty'];
+    VanField: typeof import('vant/es')['Field'];
+    VanIcon: typeof import('vant/es')['Icon'];
+    VanLoading: typeof import('vant/es')['Loading'];
+    VanPopup: typeof import('vant/es')['Popup'];
+    VanPullRefresh: typeof import('vant/es')['PullRefresh'];
+    WechatGuideModal: typeof import('./../src/components/WechatGuideModal.vue')['default'];
   }
 }
