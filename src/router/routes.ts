@@ -160,6 +160,14 @@ export const routes = [
     },
   },
   {
+    path: '/envelope',
+    component: () => import('@/views/appH5/envelope.vue'),
+    meta: {
+      title: 'envelope',
+      keepAlive: true,
+    },
+  },
+  {
     path: '/tiktok_course',
     component: () => import('@/views/tiktok/tiktok_course.vue'),
     meta: {
