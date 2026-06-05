@@ -2,13 +2,14 @@
   import { onMounted, onUnmounted, ref } from 'vue';
 
   const IMG_ENVELOPE_BG =
-    'http://oss-api-audio.zuidie.net/h5/acitve_26/xs/a63f68cdc777741482347c52d93b737d/5d0c8b1c115d24cdcc0cda5c249663da.png';
+    'https://oss-api-audio.zuidie.net/h5/acitve_26/xs/a63f68cdc777741482347c52d93b737d/5d0c8b1c115d24cdcc0cda5c249663da.png';
   const IMG_AMOUNT_BG =
-    'http://oss-api-audio.zuidie.net/h5/acitve_26/xs/96921e7c790d5481d84675153c2724e4/c10e4ad4753181cd1128b2e31a6be67b.png';
+    'https://oss-api-audio.zuidie.net/h5/acitve_26/xs/96921e7c790d5481d84675153c2724e4/c10e4ad4753181cd1128b2e31a6be67b.png';
   const IMG_ENVELOPE_COVER =
-    'http://oss-api-audio.zuidie.net/h5/acitve_26/xs/cf2b9f7a2f1744e57078a3cc9021460d/3e711c316f896d7bc9ca5cdd4dc9f469.png';
-  const IMG_SUCCESS = 'http://oss-api-audio.zuidie.net/d1de2e546353e5358d21a16b30075e79/6a573ecbe5cd61dc9b720f462488fb4a.png';
-  const IMG_CLOSE = 'http://oss-api-audio.zuidie.net/h5/acitve_26/xs/b9389ffe00d4418c8b7793fa817149a1/4ca29bc2c2f87eb9dac3a8b2f0976174.png';
+    'https://oss-api-audio.zuidie.net/h5/acitve_26/xs/cf2b9f7a2f1744e57078a3cc9021460d/3e711c316f896d7bc9ca5cdd4dc9f469.png';
+  const IMG_SUCCESS = 'https://oss-api-audio.zuidie.net/d1de2e546353e5358d21a16b30075e79/6a573ecbe5cd61dc9b720f462488fb4a.png';
+  const IMG_CLOSE =
+    'https://oss-api-audio.zuidie.net/h5/acitve_26/xs/b9389ffe00d4418c8b7793fa817149a1/4ca29bc2c2f87eb9dac3a8b2f0976174.png';
 
   const visible = ref(true);
   const claimed = ref(false);
@@ -39,7 +40,7 @@
   const handleGoPromo = () => {
     const navigateToPage = (window as Window & { navigateToPage?: (route: string, params?: Record<string, unknown>) => void })
       .navigateToPage;
-    navigateToPage?.('/promotion_center');
+    navigateToPage?.('/h5toDistribution');
   };
 
   onMounted(() => {
