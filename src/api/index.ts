@@ -329,3 +329,29 @@ export function getAnimeGuessYouLike(params?: { page?: number; pageSize?: number
   const pageSize = params?.pageSize ?? 10;
   return http.get('/app/v1/anime/guessYouLike', { params: { page, pageSize } });
 }
+
+/**
+ * 群红包 - 抽取金额
+ */
+export function postDrawHongbao(groupId: string | number) {
+  const formData = new FormData();
+  formData.append('groupId', String(groupId));
+  return http.post<{ data?: { amount?: number }; amount?: number }>('/app/v1/im/group/drawHongbao', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+}
+
+/**
+ * 群红包 - 领取
+ */
+export function postClaimHongbao(groupId: string | number) {
+  const formData = new FormData();
+  formData.append('groupId', String(groupId));
+  return http.post('/app/v1/im/group/claimHongbao', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+}

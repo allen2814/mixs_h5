@@ -1,5 +1,13 @@
 <script lang="ts" setup>
-  import { onMounted, onUnmounted, ref } from 'vue';
+  import { computed, onMounted, onUnmounted, ref } from 'vue';
+  import { useRoute } from 'vue-router';
+  import { postClaimHongbao, postDrawHongbao } from '@/api';
+
+  const route = useRoute();
+  const groupId = computed(() => {
+    const id = route.query.groupId;
+    return id ? String(id) : '';
+  });
 
   const IMG_ENVELOPE_BG =
     'https://oss-api-audio.zuidie.net/h5/acitve_26/xs/a63f68cdc777741482347c52d93b737d/5d0c8b1c115d24cdcc0cda5c249663da.png';
@@ -13,9 +21,32 @@
 
   const visible = ref(true);
   const claimed = ref(false);
+  const amount = ref<number | null>(null);
+  const claiming = ref(false);
 
-  const handleClaim = () => {
-    claimed.value = true;
+  const fetchHongbaoAmount = async () => {
+    try {
+      const res = await postDrawHongbao(groupId.value);
+      const val = res.data?.amount ?? res.amount;
+      if (val != null) {
+        amount.value = val;
+      }
+    } catch {
+      // 错误提示由请求拦截器处理
+    }
+  };
+
+  const handleClaim = async () => {
+    if (claiming.value) return;
+    claiming.value = true;
+    try {
+      await postClaimHongbao(groupId.value);
+      claimed.value = true;
+    } catch {
+      // 错误提示由请求拦截器处理
+    } finally {
+      claiming.value = false;
+    }
   };
 
   const setPageTransparent = (transparent: boolean) => {
@@ -45,6 +76,7 @@
 
   onMounted(() => {
     setPageTransparent(true);
+    fetchHongbaoAmount();
   });
 
   onUnmounted(() => {
@@ -68,7 +100,7 @@
             <div class="envelope-amount-slide">
               <img class="envelope-amount-bg" :src="IMG_AMOUNT_BG" alt="" />
               <div class="envelope-amount">
-                <span class="amount-num">10</span>
+                <span v-if="amount != null" class="amount-num">{{ amount }}</span>
                 <span class="amount-unit">元</span>
               </div>
             </div>
