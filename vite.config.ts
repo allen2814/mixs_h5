@@ -51,6 +51,10 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           find: /#\//,
           replacement: pathResolve('types') + '/',
         },
+        {
+          find: '@TUIKit',
+          replacement: pathResolve('node_modules/tuikit-atomicx-uniapp-wx'),
+        },
       ],
     },
     server: {
@@ -78,6 +82,17 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
           changeOrigin: true,
           ws: true,
           rewrite: (path) => path.replace(new RegExp(`^/wechat-api`), ''),
+        },
+        /** IM 客服接口（与 taro-vue miniapi 一致） */
+        '/v1/im': {
+          target: 'https://miniapi.mixs.cn',
+          changeOrigin: true,
+          ws: true,
+        },
+        '/course': {
+          target: 'https://miniapi.mixs.cn',
+          changeOrigin: true,
+          ws: true,
         },
         '/v1': {
           target: 'http://bunnyweb.mixs.cn',

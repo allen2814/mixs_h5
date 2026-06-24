@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import { computed, onMounted, onUnmounted, ref } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
   import { useRoute } from 'vue-router';
   import { postClaimHongbao, postDrawHongbao } from '@/api';
 
@@ -49,45 +49,24 @@
     }
   };
 
-  const setPageTransparent = (transparent: boolean) => {
-    const bg = transparent ? 'transparent' : '';
-    document.documentElement.style.backgroundColor = bg;
-    document.body.style.backgroundColor = bg;
-
-    const app = document.getElementById('app');
-    if (app) {
-      app.style.backgroundColor = bg;
-    }
-
-    document.querySelectorAll('.app-router-view, .app-route-shell').forEach((el) => {
-      (el as HTMLElement).style.backgroundColor = bg;
-    });
-  };
+  const navigateToPage = (window as Window & { navigateToPage?: (route: string, params?: Record<string, unknown>) => void }).navigateToPage;
 
   const handleClose = () => {
     visible.value = false;
+    navigateToPage?.('/h5toClose');
   };
 
   const handleGoPromo = () => {
-    const navigateToPage = (window as Window & { navigateToPage?: (route: string, params?: Record<string, unknown>) => void })
-      .navigateToPage;
     navigateToPage?.('/h5toDistribution');
   };
 
   onMounted(() => {
-    setPageTransparent(true);
     fetchHongbaoAmount();
-  });
-
-  onUnmounted(() => {
-    setPageTransparent(false);
   });
 </script>
 
 <template>
   <div v-if="visible" class="envelope-page">
-    <div class="envelope-mask"></div>
-
     <div class="envelope-modal">
       <button type="button" class="envelope-close" aria-label="关闭" @click="handleClose">
         <img class="envelope-close-img" :src="IMG_CLOSE" alt="" />
@@ -97,10 +76,10 @@
         <div class="envelope-wrap envelope-shake">
           <div class="envelope-body">
             <img class="envelope-bg" :src="IMG_ENVELOPE_BG" alt="红包" />
-            <div class="envelope-amount-slide">
+            <div v-if="amount != null" class="envelope-amount-slide">
               <img class="envelope-amount-bg" :src="IMG_AMOUNT_BG" alt="" />
               <div class="envelope-amount">
-                <span v-if="amount != null" class="amount-num">{{ amount }}</span>
+                <span class="amount-num">{{ amount }}</span>
                 <span class="amount-unit">元</span>
               </div>
             </div>
@@ -129,15 +108,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px 16px;
-    background: transparent;
     inset: 0;
-  }
-
-  .envelope-mask {
-    position: absolute;
-    inset: 0;
-    background: rgb(0 0 0 / 60%);
-    pointer-events: auto;
   }
 
   .envelope-modal {

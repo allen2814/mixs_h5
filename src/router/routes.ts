@@ -168,6 +168,14 @@ export const routes = [
     },
   },
   {
+    path: '/customer',
+    component: () => import('@/views/customer/index.vue'),
+    meta: {
+      title: '客服中心',
+      keepAlive: false,
+    },
+  },
+  {
     path: '/tiktok_course',
     component: () => import('@/views/tiktok/tiktok_course.vue'),
     meta: {
