@@ -24,6 +24,22 @@ export const routes = [
     },
   },
   {
+    path: '/bcxwl',
+    component: () => import('@/views/appH5/bcxwl.vue'),
+    meta: {
+      title: 'bcxwl',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/memberQy',
+    component: () => import('@/views/appH5/memberQy.vue'),
+    meta: {
+      title: 'memberQy',
+      keepAlive: true,
+    },
+  },
+  {
     path: '/dtstj',
     component: () => import('@/views/appH5/dtstj.vue'),
     meta: {
@@ -132,6 +148,14 @@ export const routes = [
     component: () => import('@/views/appH5/dg.vue'),
     meta: {
       title: 'dg',
+      keepAlive: true,
+    },
+  },
+  {
+    path: '/gbjbx',
+    component: () => import('@/views/appH5/gbjbx.vue'),
+    meta: {
+      title: '广播剧变现训练营',
       keepAlive: true,
     },
   },

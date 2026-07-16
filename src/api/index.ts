@@ -355,3 +355,30 @@ export function postClaimHongbao(groupId: string | number) {
     },
   });
 }
+
+/**
+ * 活动买断 - 查询领取状态
+ */
+export function getAlbumBuyoutStatus(albumId: number) {
+  return http.get('/app/v1/activity/album_buyout/status', { params: { albumId } });
+}
+
+/**
+ * 活动买断 - 领取
+ */
+export function postAlbumBuyoutClaim(albumId: number) {
+  const formData = new FormData();
+  formData.append('albumId', String(albumId));
+  return http.post('/app/v1/activity/album_buyout/claim', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+}
+
+/**
+ * 分销二维码详情
+ */
+export function getDistributionQrcodeDetail(params: { random_code: string }) {
+  return http.get('/distribution/qrcode/detail', { params });
+}

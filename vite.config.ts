@@ -71,6 +71,11 @@ export default function ({ command, mode }: ConfigEnv): UserConfig {
         //   ws: true,
         //   rewrite: (path) => path.replace(/^\/second-anniversary/, ''),
         // },
+        '/distribution': {
+          target: 'http://121.40.198.105:10018',
+          changeOrigin: true,
+          ws: true,
+        },
         '/api': {
           target: 'https://bunny.zuidie.net',
           changeOrigin: true,
