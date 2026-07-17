@@ -8,7 +8,7 @@
 
   const randomCode = computed(() => {
     const code = route.query.random_code;
-    return code ? String(code) : '';
+    return code ? String(code) : '0EIgB7PRlT2TKL2IpAukLeMBUuEEkF7v';
   });
 
   const fetchQrcodeDetail = async () => {
@@ -42,12 +42,15 @@
           <span class="gbjbx-underline gbjbx-underline--yellow"></span>
         </div>
         <div class="gbjbx-line">
-          <p class="gbjbx-subtitle">三天课程见收获</p>
+          <p class="gbjbx-subtitle">月入3000很轻松</p>
           <span class="gbjbx-underline gbjbx-underline--white"></span>
         </div>
       </div>
       <div v-if="qrcodeUrl" class="gbjbx-qr">
         <img :src="qrcodeUrl" alt="二维码" />
+      </div>
+      <div v-else class="gbjbx-qr">
+        <img src="https://rabbit-ai-cut.oss-cn-hangzhou.aliyuncs.com/qrcode/cfe0ad94b3901ff469f5b027aa310750.png" alt="二维码" />
       </div>
     </div>
   </div>
